@@ -9,7 +9,7 @@ export function getLang(url: URL): Lang {
 
 // Rutas con version en los dos idiomas (en espanol, con barra final).
 // Al sumar una pagina traducida, agregarla aca: el layout genera su hreflang solo.
-export const translatedRoutes = ['/', '/blog/'];
+export const translatedRoutes = ['/', '/blog/', '/cookies/'];
 
 function withSlash(p: string): string {
   return p.endsWith('/') ? p : p + '/';
@@ -56,7 +56,20 @@ export const t = {
     cta: 'Escribime',
     menu: { title: 'Menú', open: 'Abrir menú', close: 'Cerrar menú' },
     marquee: ['Diseño UX/UI', 'Figma', 'WordPress', 'Shopify', 'Webflow', 'Diseño gráfico', 'No-code'],
-    footerUi: { nav: 'Navegación', contact: 'Contacto', social: 'Redes' },
+    footerUi: {
+      nav: 'Navegación',
+      contact: 'Contacto',
+      social: 'Redes',
+      cookies: 'Política de cookies',
+      cookiePrefs: 'Preferencias de cookies',
+    },
+    cookieBanner: {
+      title: 'Cookies',
+      text: 'Uso cookies de analítica (Microsoft Clarity) para entender cómo se usa el sitio y mejorarlo. Solo se activan si las aceptás.',
+      more: 'Más información',
+      accept: 'Aceptar',
+      reject: 'Rechazar',
+    },
     hero: {
       eyebrow: 'Diseñadora UX/UI y web',
       status: 'Disponible',
@@ -188,7 +201,20 @@ export const t = {
     cta: 'Get in touch',
     menu: { title: 'Menu', open: 'Open menu', close: 'Close menu' },
     marquee: ['UX/UI design', 'Figma', 'WordPress', 'Shopify', 'Webflow', 'Graphic design', 'No-code'],
-    footerUi: { nav: 'Navigation', contact: 'Contact', social: 'Social' },
+    footerUi: {
+      nav: 'Navigation',
+      contact: 'Contact',
+      social: 'Social',
+      cookies: 'Cookie policy',
+      cookiePrefs: 'Cookie settings',
+    },
+    cookieBanner: {
+      title: 'Cookies',
+      text: 'I use analytics cookies (Microsoft Clarity) to understand how the site is used and improve it. They only run if you accept.',
+      more: 'Learn more',
+      accept: 'Accept',
+      reject: 'Reject',
+    },
     hero: {
       eyebrow: 'UX/UI & Web Designer',
       status: 'Available',

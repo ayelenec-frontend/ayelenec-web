@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.astro';
+import CookiePolicy from '../components/CookiePolicy.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title={`Política de cookies y privacidad · ${site.name}`}
+  description="Qué cookies usa este sitio, para qué sirven y cómo cambiar tu decisión."
+>
+  <Header />
+  <CookiePolicy />
+  <Footer />
+  <ContactModal />
+</BaseLayout>

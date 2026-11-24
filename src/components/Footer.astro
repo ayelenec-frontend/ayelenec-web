@@ -7,6 +7,7 @@ const lang = getLang(Astro.url);
 const s = t[lang];
 const base = lang === 'en' ? '/en/' : '/';
 const blogHref = lang === 'en' ? '/en/blog/' : '/blog/';
+const cookiesHref = lang === 'en' ? '/en/cookies/' : '/cookies/';
 const year = new Date().getFullYear();
 ---
 
@@ -42,6 +43,10 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="footer-wordmark" aria-hidden="true">{site.name}</div>
+  <nav class="footer-legal" aria-label="Legal">
+    <a href={cookiesHref}>{s.footerUi.cookies}</a>
+    <button type="button" data-cookie-prefs>{s.footerUi.cookiePrefs}</button>
+  </nav>
   <p class="footer-copy">{s.footer}{year}</p>
 </footer>
 
@@ -133,6 +138,33 @@ const year = new Date().getFullYear();
     opacity: 0.55;
     user-select: none;
     margin-bottom: -0.1em;
+  }
+
+  .footer-legal {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2) var(--space-6);
+    padding-top: var(--space-4);
+    background-color: #2e2a24;
+  }
+  .footer-legal a,
+  .footer-legal button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: #ece3d3;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s var(--ease);
+  }
+  .footer-legal a:hover,
+  .footer-legal button:hover {
+    color: #d6a9a2;
   }
 
   .footer-copy {
