@@ -157,8 +157,8 @@ export const projects: Project[] = [
         en: 'BCD Travel is the number 1 travel management company (TMC) in Spain and one of the two largest in the world, with a presence in more than 110 countries. Its site for Spain had to be redesigned to faithfully replicate the brand\'s main website, of which it is the local version.',
       },
       role: {
-        es: 'Participé en el diseño, la estructura y la implementación del sitio de BCD Travel España. Diseñé secciones de varias páginas en Figma y las implementé en WordPress con Elementor. Además, recorté y reescribí los textos para que fueran más cortos y directos.',
-        en: 'I took part in the design, structure and implementation of the BCD Travel Spain site. I designed sections of several pages in Figma and built them in WordPress with Elementor. I also trimmed and rewrote the copy to make it shorter and more direct.',
+        es: 'Participé en la implementación del sitio de BCD Travel España: llevé a WordPress, con Elementor, el diseño que ya estaba hecho en Figma. Además, recorté y reescribí los textos para que fueran más cortos y directos.',
+        en: 'I took part in the implementation of the BCD Travel Spain site: I built the design that already existed in Figma in WordPress with Elementor. I also trimmed and rewrote the copy to make it shorter and more direct.',
       },
       decisions: {
         es: 'Respeté el sistema visual del sitio principal para que la versión española se sintiera parte de la misma marca global. También usé textos cortos y directos para mantener un tono corporativo pero cercano y que cada servicio se entienda rápido.',
