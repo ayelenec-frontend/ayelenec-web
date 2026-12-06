@@ -142,6 +142,7 @@
         '.process-visual',
         '#proyectos .section-head > *',
         '.pc',
+        '.door',
         '.about-banner',
         '.contact-intro > *',
         '.contact-form',
@@ -170,5 +171,27 @@
       { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
     );
     targets.forEach((el) => io.observe(el));
+  }
+</script>
+
+<script>
+  /* ---------- 3. Detalles del estilo "Instagram": se animan al entrar en pantalla ---------- */
+  const igTargets = document.querySelectorAll(
+    '.hero-title .accent, .ig-sel, .ig-box, .contact-accent, .ig-block, .ig-note, .ig-tag, .ig-mk, .ig-ul, .ig-strike, .ig-card',
+  );
+  if (igTargets.length) {
+    if (!('IntersectionObserver' in window)) {
+      igTargets.forEach((el) => el.classList.add('ig-on'));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.intersectionRatio >= 0.9) e.target.classList.add('ig-on');
+            else if (!e.isIntersecting) e.target.classList.remove('ig-on');
+          }),
+        { threshold: [0, 0.9] },
+      );
+      igTargets.forEach((el) => io.observe(el));
+    }
   }
 </script>

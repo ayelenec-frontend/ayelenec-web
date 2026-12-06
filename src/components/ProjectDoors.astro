@@ -1,0 +1,396 @@
+---
+// Seccion "Proyectos" de la portada: dos puertas de entrada (diseño web y
+// diseño gráfico): los ejemplos en abanico, sin recuadro, y un boton encima.
+import { projects } from '../data/projects';
+import { getLang, t } from '../i18n';
+import { mark, block } from '../lib/ig';
+
+const lang = getLang(Astro.url);
+const s = t[lang].projects;
+const base = lang === 'en' ? '/en' : '';
+
+const doors = [
+  {
+    kind: 'web',
+    href: `${base}/proyectos/web/`,
+    button: s.web.button,
+    images: projects.slice(0, 3).map((p) => p.image.replace('/work/', '/work/mini/')),
+  },
+  {
+    kind: 'grafico',
+    href: `${base}/proyectos/grafico/`,
+    button: s.design.button,
+    images: ['gallinas', 'pulpos', 'attenborough'].map((f) => `/diseno/${f}/mini.webp`),
+  },
+];
+---
+
+<section class="section" id="proyectos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{s.eyebrow}</span>
+      <h2 set:html={mark(s.head, s.headWord, block)} />
+    </div>
+
+    <ul class="doors">
+      {
+        doors.map((door) => (
+          <li class="door">
+            <a class="door-link" href={door.href}>
+              <div class={`door-preview door-preview--${door.kind}`} aria-hidden="true">
+                {door.images.map((src) => <img src={src} alt="" loading="lazy" />)}
+
+                {door.kind === 'web' ? (
+                  <>
+                    {/* Etiqueta de codigo, pantalla de celular que se arma y cursor que hace clic */}
+                    <span class="deco deco-code">&lt;/&gt;</span>
+                    <span class="deco deco-phone">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span class="deco deco-cursor">
+                      <b />
+                      <svg width="26" height="26" viewBox="0 0 24 24">
+                        <path d="M5 3l14 7.5-6.2 1.6L9.6 18z" />
+                      </svg>
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    {/* Curva de pluma que se dibuja, muestras de color y letras */}
+                    <svg class="deco deco-pen" viewBox="0 0 140 90" fill="none">
+                      <path class="pen-curve" d="M10 70C40 5 90 95 130 22" pathLength="1" />
+                      <path class="pen-handle" d="M10 70L34 30M130 22L104 56" />
+                      <rect x="6" y="66" width="8" height="8" />
+                      <rect x="126" y="18" width="8" height="8" />
+                      <circle cx="34" cy="30" r="3.5" />
+                      <circle cx="104" cy="56" r="3.5" />
+                    </svg>
+                    <span class="deco deco-swatches">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span class="deco deco-type">Aa</span>
+                  </>
+                )}
+              </div>
+              <span class="btn btn-primary door-btn">
+                {door.button} <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .section-head {
+    max-width: none;
+  }
+  .section-head h2 {
+    font-size: var(--title-size);
+    line-height: 1.02;
+  }
+
+  .doors {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 880px) {
+    .doors {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .door-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .door-preview {
+    position: relative;
+    width: 100%;
+    height: clamp(240px, 34vw, 360px);
+  }
+  .door-preview img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 8px;
+    box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.45);
+    transition: transform 0.45s var(--ease);
+  }
+
+  /* El primero queda al frente, al centro; los otros dos asoman a los costados */
+  .door-preview img:nth-child(1) {
+    z-index: 2;
+    transform: translate(-50%, -50%);
+  }
+  .door-preview img:nth-child(2) {
+    transform: translate(-72%, -56%) rotate(-7deg);
+  }
+  .door-preview img:nth-child(3) {
+    transform: translate(-28%, -44%) rotate(7deg);
+  }
+  .door-link:is(:hover, :focus-visible) img:nth-child(2) {
+    transform: translate(-80%, -57%) rotate(-10deg);
+  }
+  .door-link:is(:hover, :focus-visible) img:nth-child(3) {
+    transform: translate(-20%, -43%) rotate(10deg);
+  }
+
+  .door-preview--web img {
+    width: 62%;
+    aspect-ratio: 1200 / 603;
+    object-fit: cover;
+  }
+  .door-preview--grafico img {
+    height: 80%;
+    width: auto;
+    max-width: none;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  /* El boton pisa apenas los ejemplos */
+  .door-btn {
+    position: relative;
+    z-index: 3;
+    margin-top: calc(-1 * var(--space-6));
+    box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.45);
+  }
+  .door-link:hover .door-btn {
+    background-color: var(--plume-deep);
+    border-color: var(--plume-deep);
+  }
+
+  /* ---- Animaciones ---- */
+
+  /* Al entrar en pantalla, el abanico se abre desde una pila */
+  :global(.door.reveal:not(.in)) .door-preview img:nth-child(n + 2) {
+    transform: translate(-50%, -50%);
+  }
+  .door-preview img {
+    animation: door-float 6s ease-in-out infinite;
+  }
+  .door-preview img:nth-child(2) {
+    animation-delay: -2s;
+  }
+  .door-preview img:nth-child(3) {
+    animation-delay: -4s;
+  }
+  /* `translate` es independiente de `transform`: no pisa la posicion del abanico */
+  @keyframes door-float {
+    50% {
+      translate: 0 -7px;
+    }
+  }
+
+  .deco {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .deco-code,
+  .deco-type {
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-raised);
+    color: var(--plume);
+    font-weight: 600;
+    box-shadow: 0 10px 20px -12px rgb(0 0 0 / 0.45);
+    animation: door-float 5s ease-in-out infinite;
+  }
+
+  /* Web */
+  .deco-code {
+    top: 6%;
+    left: 8%;
+    font-family: ui-monospace, Consolas, monospace;
+  }
+  .deco-phone {
+    top: 2%;
+    right: 7%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 54px;
+    height: 94px;
+    padding: 9px 7px;
+    box-shadow: 0 14px 28px -12px rgb(0 0 0 / 0.45);
+    border-radius: 11px;
+    background-color: var(--surface-raised);
+    animation: door-float 7s ease-in-out -3s infinite;
+  }
+  .deco-phone i {
+    height: 8px;
+    border-radius: 3px;
+    background-color: var(--plume-tint);
+    transform-origin: left;
+    animation: door-build 4.5s var(--ease) infinite;
+  }
+  .deco-phone i:nth-child(2) {
+    height: 26px;
+    background-color: var(--sky);
+    animation-delay: 0.25s;
+  }
+  .deco-phone i:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+  .deco-phone i:nth-child(4) {
+    width: 60%;
+    background-color: var(--plume);
+    animation-delay: 0.75s;
+  }
+  @keyframes door-build {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scaleX(0.2);
+    }
+    20%,
+    85% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .deco-cursor {
+    right: 22%;
+    bottom: 14%;
+    animation: door-cursor 5s var(--ease) infinite;
+  }
+  .deco-cursor svg {
+    position: relative;
+    fill: var(--ink);
+    stroke: var(--surface-raised);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .deco-cursor b {
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--plume);
+    border-radius: 50%;
+    opacity: 0;
+    animation: door-click 5s ease-out infinite;
+  }
+  @keyframes door-cursor {
+    0%,
+    100% {
+      translate: 36px 28px;
+    }
+    40%,
+    70% {
+      translate: -30px -18px;
+    }
+  }
+  @keyframes door-click {
+    0%,
+    44% {
+      opacity: 0;
+      scale: 0.2;
+    }
+    48% {
+      opacity: 1;
+    }
+    64%,
+    100% {
+      opacity: 0;
+      scale: 1.4;
+    }
+  }
+
+  /* Grafico */
+  .deco-pen {
+    top: -4%;
+    right: 3%;
+    width: clamp(90px, 12vw, 140px);
+    overflow: visible;
+  }
+  .pen-curve {
+    stroke: var(--plume);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    animation: door-draw 5s var(--ease) infinite;
+  }
+  .pen-handle {
+    stroke: var(--line-strong);
+    stroke-width: 1;
+  }
+  .deco-pen :is(rect, circle) {
+    fill: var(--surface-raised);
+    stroke: var(--plume);
+    stroke-width: 1.5;
+  }
+  @keyframes door-draw {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    45%,
+    85% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+  .deco-swatches {
+    bottom: 16%;
+    left: 5%;
+    display: flex;
+  }
+  .deco-swatches i {
+    width: 26px;
+    height: 26px;
+    margin-left: -6px;
+    box-shadow: 0 6px 12px -6px rgb(0 0 0 / 0.5);
+    border-radius: 50%;
+    background-color: var(--plume);
+    animation: door-float 2.8s ease-in-out infinite;
+  }
+  .deco-swatches i:nth-child(2) {
+    background-color: var(--rust);
+    animation-delay: 0.2s;
+  }
+  .deco-swatches i:nth-child(3) {
+    background-color: var(--egg);
+    animation-delay: 0.4s;
+  }
+  .deco-swatches i:nth-child(4) {
+    background-color: var(--moss);
+    animation-delay: 0.6s;
+  }
+  .deco-type {
+    top: 10%;
+    left: 8%;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    animation-delay: -1.5s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .door-preview img,
+    .deco,
+    .deco * {
+      animation: none !important;
+    }
+    .deco-cursor b {
+      display: none;
+    }
+  }
+</style>

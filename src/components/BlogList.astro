@@ -3,6 +3,7 @@
 // Lo usan /blog y /en/blog.
 import type { CollectionEntry } from 'astro:content';
 import { t, type Lang } from '../i18n';
+import { sel } from '../lib/ig';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
@@ -23,7 +24,7 @@ const hrefOf = (slug: string) => `${lang === 'en' ? '/en' : ''}/blog/${slug}/`;
 <main id="contenido" class="blog-index">
   <div class="container">
     <header class="bl-head">
-      <h1>{s.title}</h1>
+      <h1 set:html={sel(s.title)} />
       <p class="bl-lead">{s.intro}</p>
     </header>
 
@@ -215,7 +216,7 @@ const hrefOf = (slug: string) => `${lang === 'en' ? '/en' : ''}/blog/${slug}/`;
     padding: 6px;
     list-style: none;
     background-color: var(--surface-raised);
-    border: 1px solid var(--line);
+    box-shadow: 0 16px 34px -20px rgb(46 42 36 / 0.45);
     border-radius: 16px;
     opacity: 0;
     visibility: hidden;

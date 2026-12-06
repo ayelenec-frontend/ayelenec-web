@@ -2,6 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { t, type Lang } from '../i18n';
 import CtaButton from './CtaButton.astro';
+import { sel } from '../lib/ig';
+
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -10,6 +12,11 @@ interface Props {
 const { post, lang } = Astro.props;
 const s = t[lang].blog;
 const d = post.data;
+// Ultimas dos palabras del titulo: seleccionadas con tiradores, como en las piezas de Instagram
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const words = d.title.trim().split(/\s+/);
+const tail = words.splice(Math.max(words.length - 2, 1)).join(' ');
+const titleHtml = (words.length ? esc(words.join(' ')) + ' ' : '') + sel(esc(tail));
 const backHref = lang === 'en' ? '/en/blog/' : '/blog/';
 const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
   day: 'numeric',
@@ -22,7 +29,7 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
 <article class="post">
   <header class:list={['post-hero', { 'has-cover': !!d.cover }]} style={d.cover ? `--cover: url('${d.cover}')` : undefined}>
     <div class="container post-head">
-      <h1 class="post-title">{d.title}</h1>
+      <h1 class="post-title" set:html={titleHtml} />
       {d.description && <p class="post-sub">{d.description}</p>}
       <p class="post-meta">
         {d.tags.length > 0 && <span>{d.tags.join(' · ')} · </span>}{date}{d.readingTime ? ` · ${d.readingTime}` : ''}

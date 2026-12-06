@@ -284,4 +284,43 @@ const serviceOptions = [...t[lang].services.titles, ...m.serviceExtra];
   .contact-status.is-error {
     color: #a2342b;
   }
+
+  /* Tema claro: la seccion va sobre blanco hueso y las tarjetas se separan con sombra */
+  :global(:root:not([data-theme='dark'])) .contact {
+    background-color: var(--surface);
+    color: var(--ink);
+  }
+  :global(:root:not([data-theme='dark'])) .contact-eyebrow {
+    color: var(--ink-muted);
+  }
+  :global(:root:not([data-theme='dark'])) .contact-accent,
+  :global(:root:not([data-theme='dark'])) .contact-mail {
+    color: var(--plume);
+  }
+  :global(:root:not([data-theme='dark'])) .contact-text {
+    color: var(--text-body);
+  }
+  :global(:root:not([data-theme='dark'])) .contact-form {
+    background-color: var(--surface-raised);
+    box-shadow: 0 18px 36px -22px rgb(46 42 36 / 0.45);
+  }
+  :global(:root:not([data-theme='dark'])) .field input,
+  :global(:root:not([data-theme='dark'])) .field select,
+  :global(:root:not([data-theme='dark'])) .field textarea {
+    background-color: var(--surface);
+  }
+  :global(:root:not([data-theme='dark'])) .field input:focus,
+  :global(:root:not([data-theme='dark'])) .field select:focus,
+  :global(:root:not([data-theme='dark'])) .field textarea:focus {
+    background-color: #fff;
+  }
+  :global(:root:not([data-theme='dark'])) .contact :global(.socials--ondark a) {
+    color: var(--ink-muted);
+    background-color: var(--surface-raised);
+    box-shadow: 0 8px 18px -12px rgb(46 42 36 / 0.45);
+  }
+  :global(:root:not([data-theme='dark'])) .contact :global(.socials--ondark a:hover) {
+    color: var(--on-plume);
+    background-color: var(--plume);
+  }
 </style>

@@ -2,11 +2,16 @@
 // Toggle de tema sol/luna. Adaptado de un componente MIT de Uiverse
 // (RiccardoRapelli) a la paleta de marca y atado a data-theme.
 // Reutilizable: va en el header del portfolio y en la portada "en construccion".
+import { getLang } from '../i18n';
+
+const en = getLang(Astro.url) === 'en';
+const labelShort = en ? 'Change theme' : 'Cambiar tema';
+const labelLong = en ? 'Switch between light and dark theme' : 'Cambiar entre tema claro y oscuro';
 ---
 
-<label class="theme-switch" title="Cambiar tema">
-  <span class="sr-only">Cambiar entre tema claro y oscuro</span>
-  <input id="theme-switch" type="checkbox" aria-label="Cambiar tema" />
+<label class="theme-switch" title={labelShort}>
+  <span class="sr-only">{labelLong}</span>
+  <input id="theme-switch" type="checkbox" aria-label={labelShort} />
   <span class="slider round">
     <span class="sun-moon">
       <svg id="moon-dot-1" class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" /></svg>

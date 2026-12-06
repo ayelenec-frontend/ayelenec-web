@@ -1,0 +1,558 @@
+/* Vista previa: estetica de Instagram sobre la web actual.
+   Solo cambia la apariencia. No esta enlazado desde el sitio. */
+
+:root, :root[data-theme='light'] { --surface-sunken: #F1E4E7; }
+
+/* Grano + columnas finas, un solo fondo claro para todo el sitio */
+body {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(90deg, rgb(200 190 205 / .42) 0 1px, transparent 1px 142px) 50% 0,
+    #FCFBF9 !important;
+}
+.hero-stage, .section, .process, .contact, #servicios, #proyectos { background: transparent !important; }
+.hero-stage::before, .hero-stage::after,
+.process::before, .process::after, .contact::before,
+#servicios::before, #proyectos::before { display: none !important; }
+
+/* Titulares grandes en serif */
+.hero-title { font-size: clamp(2.5rem, 4.2vw, 3.75rem) !important; line-height: 1.08 !important; letter-spacing: -.025em !important; }
+.services-head h2, .process-title, .section-head h2 {
+  font-family: var(--font-display) !important; font-weight: 400 !important;
+  font-size: var(--title-size) !important; line-height: 1.08 !important;
+  letter-spacing: -.025em !important; color: #1E1620 !important;
+}
+.contact-title { font-size: var(--title-size) !important; line-height: 1.08 !important; letter-spacing: -.025em !important; }
+
+/* Seleccion de texto con tiradores (una vez: el hero) */
+.hero-title .accent, .ig-sel {
+  position: relative; display: inline-block; padding: 0 .09em; line-height: 1.02;
+  font-style: italic; font-weight: 400 !important; color: #5C1F2E !important;
+  background:
+    linear-gradient(#5C1F2E, #5C1F2E) left / 4px 100% no-repeat,
+    linear-gradient(#5C1F2E, #5C1F2E) right / 4px 100% no-repeat,
+    #EBD3D9;
+}
+.hero-title .accent::before, .hero-title .accent::after, .ig-sel::before, .ig-sel::after {
+  content: ''; position: absolute; width: .19em; height: .19em; border-radius: 50%; background: #5C1F2E;
+}
+.hero-title .accent::before, .ig-sel::before { left: calc(2px - .095em); top: -.17em; }
+.hero-title .accent::after, .ig-sel::after { right: calc(2px - .095em); bottom: -.17em; }
+
+/* Palabra en italica + circulo a mano */
+.process-title em { font-style: italic !important; color: #1E1620 !important; }
+.ig-circle { position: relative; display: inline-block; font-style: italic; margin-inline: .12em; }
+.ig-circle svg { position: absolute; left: -.22em; top: .02em; width: calc(100% + .44em); height: 108%; overflow: visible; max-width: none; }
+
+/* Bloque resaltador */
+.contact-accent, .ig-block {
+  display: inline-block; background: #5C1F2E !important; color: #FCFBF9 !important;
+  padding: 0 .18em .05em !important; transform: rotate(-1deg); border-radius: 0 !important;
+}
+
+/* Etiquetas flotantes */
+.hero-visual { position: relative; }
+.ig-tag {
+  position: absolute; z-index: 5; padding: 11px 22px; border-radius: 99px; background: #F1E4E7; color: #1E1620;
+  font: 500 1rem/1.3 var(--font-sans); box-shadow: 0 8px 18px rgb(30 22 32 / .2); white-space: nowrap;
+}
+.ig-tag.dark { background: #5C1F2E; color: #FCFBF9; }
+.ig-note { display: flex; align-items: flex-start; gap: 12px; margin-top: 28px; font: 700 1.125rem/1.3 var(--font-sans); }
+.ig-note svg { flex: none; }
+.ig-note span { margin-top: 30px; }
+
+/* La cinta, los pasos y Sobre mi quedan como hoy */
+.process-title { color: #1E1620 !important; }
+.process-eyebrow { color: #5C1F2E !important; }
+
+/* Bandas: cada seccion se distingue de la siguiente (sin lineas) */
+#servicios, #sobre-mi, #proceso, #contacto { position: relative; }
+#servicios, #sobre-mi, #proceso, #contacto { background-image: var(--paper-grain) !important; }
+#servicios, #sobre-mi { background-color: #FCFBF9 !important; }
+#proceso, #contacto { background-color: #F1E4E7 !important; }
+
+/* ---------- Detalles animados: una vez, al entrar en pantalla ---------- */
+@property --ig-w { syntax: '<percentage>'; inherits: true; initial-value: 100%; }
+@property --ig-a { syntax: '<angle>'; inherits: true; initial-value: 360deg; }
+:root { --ig-ease: cubic-bezier(.3, .7, .2, 1); }
+
+/* Seleccion: se arrastra de izquierda a derecha */
+.hero-title .accent, .ig-sel {
+  --ig-tint: #EBD3D9; --ig-bar: #5C1F2E; --ig-w: 4%;
+  background:
+    linear-gradient(var(--ig-bar), var(--ig-bar)) 0 0 / 4px 100% no-repeat,
+    linear-gradient(var(--ig-bar), var(--ig-bar)) var(--ig-w) 0 / 4px 100% no-repeat,
+    linear-gradient(var(--ig-tint), var(--ig-tint)) 0 0 / var(--ig-w) 100% no-repeat !important;
+}
+.hero-title .accent::before, .ig-sel::before, .hero-title .accent::after, .ig-sel::after { background: var(--ig-bar); }
+.hero-title .accent::after, .ig-sel::after { right: auto; left: calc(var(--ig-w) - .095em); }
+.hero-title .accent.ig-on, .ig-sel.ig-on { animation: ig-fill .55s var(--ig-ease) .1s both; }
+@keyframes ig-fill { from { --ig-w: 4%; } to { --ig-w: 100%; } }
+
+/* Circulo: se dibuja */
+.ig-circle svg {
+  --ig-a: 0deg;
+  -webkit-mask-image: conic-gradient(from -90deg, #000 var(--ig-a), transparent 0);
+  mask-image: conic-gradient(from -90deg, #000 var(--ig-a), transparent 0);
+}
+.ig-circle.ig-on svg { animation: ig-draw .6s ease-out .1s both; }
+@keyframes ig-draw { from { --ig-a: 0deg; } to { --ig-a: 360deg; } }
+
+/* Resaltador: se pinta, y el texto cambia de color justo donde pasa */
+.contact-accent, .ig-block {
+  --ig-w: 0%;
+  background:
+    linear-gradient(90deg, #FCFBF9 var(--ig-w), #5C1F2E var(--ig-w)),
+    linear-gradient(#5C1F2E, #5C1F2E) 0 0 / var(--ig-w) 100% no-repeat !important;
+  -webkit-background-clip: text, border-box !important;
+  background-clip: text, border-box !important;
+  -webkit-text-fill-color: transparent;
+  transition: none !important;
+}
+.ig-block em { color: inherit !important; }
+.contact-accent.ig-on, .ig-block.ig-on { animation: ig-paint .5s var(--ig-ease) .1s both; }
+@keyframes ig-paint { from { --ig-w: 0%; } to { --ig-w: 100%; } }
+
+/* Flecha que se traza y etiquetas que aparecen */
+.ig-note svg { clip-path: inset(0 100% 0 0); }
+.ig-note.ig-on svg { animation: ig-trace .6s ease-out .2s both; }
+@keyframes ig-trace { to { clip-path: inset(0 0 0 0); } }
+.ig-tag { opacity: 0; }
+.ig-tag.ig-on { animation: ig-pop .45s cubic-bezier(.3, 1.5, .5, 1) .15s both; }
+@keyframes ig-pop { from { opacity: 0; scale: .8; translate: 0 8px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .accent, .ig-sel, .contact-accent, .ig-block { --ig-w: 100%; animation: none !important; }
+  .ig-circle svg { --ig-a: 360deg; animation: none !important; }
+  .ig-note svg { clip-path: none; animation: none !important; }
+  .ig-tag { opacity: 1; animation: none !important; }
+}
+
+/* ---------- Sobre mi: mismo contenedor oscuro, con los recursos ---------- */
+.about-banner::after {
+  background-image: var(--paper-grain-light),
+    repeating-linear-gradient(90deg, rgb(252 251 249 / .08) 0 1px, transparent 1px 142px) !important;
+}
+.about-aside { position: relative; }
+.about-banner .ig-circle { margin-inline: .2em; }
+.about-banner .ig-circle svg path { stroke: #9DB3D3; }
+.about-phrase { font-size: clamp(1.75rem, 2.6vw, 2.25rem) !important; line-height: 1.4 !important; }
+.about-banner .ig-sel { --ig-tint: #5C1F2E; --ig-bar: #9DB3D3; position: relative; display: inline-block; padding: 0 .12em; line-height: 1.15; }
+.about-banner .ig-sel::before, .about-banner .ig-sel::after { content: ''; position: absolute; width: .28em; height: .28em; border-radius: 50%; }
+.about-banner .ig-sel::before { left: calc(2px - .14em); top: -.24em; }
+.about-banner .ig-sel::after { left: calc(var(--ig-w) - .14em); bottom: -.24em; }
+.about-banner .ig-tag { background: #9DB3D3; color: #1E1620; }
+.about-banner .ig-tag.dark { background: #5C1F2E; color: #FCFBF9; }
+
+.about-banner .ig-sel { color: #FCFBF9 !important; }
+
+
+/* Sin flores: el contenedor queda en color ciruela liso */
+.about-banner { background-image: none !important; background-color: #2E1F33 !important; }
+
+/* Aire entre la palabra y las barras de seleccion */
+.hero-title .accent, .ig-sel { display: inline-block; position: relative; padding: 0 .2em !important; margin-inline: .06em; }
+.ig-sel::before, .ig-sel::after { content: ''; position: absolute; width: .19em; height: .19em; border-radius: 50%; }
+
+/* Sobre mi: texto y recurso en colores distintos, y mas separados */
+.about-banner .about-mark { color: #FCFBF9 !important; }
+.about-banner .ig-circle { margin-inline: .5em .55em; }
+.about-banner .ig-circle svg { left: -.42em; top: -.12em; width: calc(100% + .84em); height: 132%; }
+.about-banner .ig-sel { --ig-tint: #9DB3D3; --ig-bar: #FCFBF9; color: #2E1F33 !important; padding: 0 .28em !important; margin-inline: .12em .16em; }
+.about-banner .ig-sel::before, .about-banner .ig-sel::after { width: .28em; height: .28em; }
+/* El punto final queda cerca de la palabra */
+.about-banner .ig-circle { margin-inline: .45em .3em; }
+.about-banner .ig-circle svg { left: -.36em; width: calc(100% + .62em); }
+.about-banner .ig-sel { margin-right: .06em; }
+
+/* El tirador de abajo queda centrado sobre la barra (barra de 4px: su eje esta 2px adentro) */
+.hero-title .accent::after, .ig-sel::after { left: calc(var(--ig-w) - 2px - .095em) !important; }
+.about-banner .ig-sel::after { left: calc(var(--ig-w) - 2px - .14em) !important; }
+
+/* Proceso: las ventanas se distinguen del fondo pergamino */
+.stage .wf-bar { background-color: #5C1F2E !important; }
+.stage .wf-bar i { background-color: #EBD3D9 !important; }
+.stage .scene[data-pos='0'] > * { box-shadow: 0 22px 44px -18px rgb(30 22 32 / .5) !important; }
+/* La de atras es una hoja rosa lisa */
+.stage .scene[data-pos='1'] { opacity: 1 !important; }
+.stage .scene[data-pos='1'] > *,
+.stage .scene[data-pos='1'] .wf-bar,
+.stage .scene[data-pos='1'] .wf-page { background-color: #AFC1DC !important; }
+.stage .scene[data-pos='1'] > * * { opacity: 0 !important; }
+.stage .scene[data-pos='1'] .wf-bar, .stage .scene[data-pos='1'] .wf-page { opacity: 1 !important; }
+
+/* Prueba de fondo F3F8F2, sin grano para ver el color tal cual */
+:root, :root[data-theme='light'] { --surface: #F7F6F3; }
+body {
+  background:
+    repeating-linear-gradient(90deg, rgb(200 190 205 / .42) 0 1px, transparent 1px 142px) 50% 0,
+    #F7F6F3 !important;
+}
+#servicios, #sobre-mi { background-color: #F7F6F3 !important; background-image: none !important; }
+
+/* ---------- Paleta fresca: mismos claros y oscuros, sin tonos tierra ---------- */
+:root, :root[data-theme='light'] {
+  --surface: #F7F6F3; --surface-raised: #FCFBF9; --surface-sunken: #F1E4E7;
+  --ink: #1E1620; --ink-muted: #655A6B; --text-body: #1E1620;
+  --line: #E2DCE0; --line-strong: #B7AFBE;
+  --plume: #5C1F2E; --plume-deep: #471522; --plume-tint: #EBD3D9; --on-plume: #FCFBF9;
+  --accent: #5C1F2E; --sky: #9DB3D3; --egg: #7C8FB0; --rust: #8E2F44; --moss: #3E7A4B;
+  --paper-grain: none; --paper-grain-light: none;
+}
+.hero-title .accent, .ig-sel { --ig-tint: #EBD3D9; --ig-bar: #5C1F2E; }
+.about-banner .ig-sel { --ig-tint: #9DB3D3; --ig-bar: #FCFBF9; color: #2E1F33 !important; }
+
+/* ---------- Proceso con la paleta fresca ---------- */
+:root:not([data-theme='dark']) .process-eyebrow, :root:not([data-theme='dark']) .step-num,
+:root:not([data-theme='dark']) .stage-label { color: #5C1F2E !important; }
+:root:not([data-theme='dark']) .step { box-shadow: 0 18px 36px -22px rgb(30 22 32 / .4) !important; }
+:root:not([data-theme='dark']) .step.is-active { background-color: #5C1F2E !important; }
+:root:not([data-theme='dark']) .step.is-active .step-num { color: #F1E4E7 !important; }
+:root:not([data-theme='dark']) .step.is-active h3, :root:not([data-theme='dark']) .step.is-active p { color: #FCFBF9 !important; }
+.note--a { background-color: #F1E4E7 !important; }
+.note--b { background-color: #AFC1DC !important; }
+.note--c { background-color: #CBD3DE !important; }
+.note i { background-color: rgb(30 22 32 / .35) !important; }
+.lens { stroke: #8E2F44 !important; }
+.lens circle { fill: rgb(142 47 68 / .12) !important; }
+:root:not([data-theme='dark']) .wf { --wire: #E3E0E6 !important; }
+:root:not([data-theme='dark']) .wf--wire .wf-img svg { stroke: #BCC8DC !important; }
+.wf--design .wf-page, :root:not([data-theme='dark']) .wf--design .wf-page { background-color: #FCFBF9 !important; }
+.wf--design .wf-logo { background-color: #5C1F2E !important; }
+.wf--design .wf-link { background-color: #BCC8DC !important; }
+.wf--design .wf-btn { background-color: #8E2F44 !important; }
+.wf--design .wf-img { background: linear-gradient(150deg, #5C1F2E, #8E2F44) !important; }
+.wf-sun { background-color: #F1E4E7 !important; }
+.wf--design .wf-cards span:nth-child(1) { background-color: #F1E4E7 !important; }
+.wf--design .wf-cards span:nth-child(2) { background-color: #AFC1DC !important; }
+.wf--design .wf-cards span:nth-child(3) { background-color: #5C1F2E !important; }
+:root:not([data-theme='dark']) .sc-5:is([data-pos='2'], [data-pos='3']) .chart-bars span { background-color: #D5DCE9 !important; }
+.sc-5:is([data-pos='0'], [data-pos='1']) .chart-bars span { background-color: #5C1F2E !important; }
+.sc-5:is([data-pos='0'], [data-pos='1']) .chart-bars span:nth-child(6) { background-color: #8E2F44 !important; }
+:root:not([data-theme='dark']) .chart-line { stroke: #1E1620 !important; }
+
+/* ---------- Footer, Contacto, Servicios y Hero con la paleta ---------- */
+.site-footer { background-color: #2E1F33 !important; color: #F7F6F3 !important; }
+.site-footer .footer-about, .site-footer .footer-copy { color: #C9C2CC !important; }
+.site-footer .footer-col h3 { color: #9DB3D3 !important; }
+.site-footer .footer-col a:not(.footer-mail), .site-footer .footer-mail, .site-footer .footer-legal a, .site-footer .footer-legal button { color: #F7F6F3 !important; }
+.site-footer .footer-col a:hover, .site-footer .footer-mail:hover, .site-footer .footer-legal a:hover, .site-footer .footer-legal button:hover { color: #F1E4E7 !important; }
+.site-footer .footer-wordmark { color: #5C1F2E !important; opacity: .85 !important; }
+.site-footer .footer-legal, .site-footer .footer-copy { background-color: #2E1F33 !important; }
+
+.service-card--4 { background-color: #2E1F33 !important; color: #F7F6F3 !important; }
+.service-art .service-icon--code { stroke: #9DB3D3 !important; }
+.art-sun { fill: #9DB3D3 !important; }
+
+.contact-submit { background-color: #5C1F2E !important; color: #FCFBF9 !important; }
+.contact-submit:hover { background-color: #471522 !important; }
+.contact-submit:disabled { background-color: #9B8590 !important; }
+.field input:focus, .field select:focus, .field textarea:focus { background-color: #FCFBF9 !important; box-shadow: 0 0 0 2px #5C1F2E !important; }
+.field label, .contact-privacy, .contact-status { color: #655A6B !important; }
+.field input::placeholder, .field textarea::placeholder, .select-chevron { color: #8A7F91 !important; }
+.field input, .field select, .field textarea { background-color: #F7F6F3 !important; color: #1E1620 !important; }
+
+.hb-btn { background-color: #5C1F2E !important; }
+.hb-btn em { color: #FCFBF9 !important; }
+.hb-img { background: linear-gradient(150deg, #5C1F2E, #8E2F44) !important; }
+.hb-sun { background-color: #9DB3D3 !important; }
+.hb-card--1 { background-color: #F1E4E7 !important; }
+.hb-card--2 { background-color: #9DB3D3 !important; }
+.hb-card--3 { background-color: #5C1F2E !important; }
+.hb-cursor { fill: #2E1F33 !important; stroke: #FCFBF9 !important; }
+.hb { box-shadow: 0 30px 60px -28px rgb(30 22 32 / .55) !important; }
+
+.site-footer .socials--ondark a { color: #9DB3D3 !important; background-color: #3F2C45 !important; }
+.site-footer .socials--ondark a:hover { color: #2E1F33 !important; background-color: #F1E4E7 !important; }
+
+/* ---------- Paginas de proyectos (web y grafico) ---------- */
+.work-hero { background: transparent !important; }
+.work-hero::before, .work-hero::after { display: none !important; }
+.work-hero .doodle { stroke: #5C1F2E !important; }
+.work-hero h1 em { color: #5C1F2E !important; }
+.sticker, .tools li { background-color: #FCFBF9 !important; color: #1E1620 !important; box-shadow: 0 10px 22px -14px rgb(30 22 32 / .45) !important; }
+
+/* ---------- Mas celeste en lo claro; berenjena solo en bloques grandes ---------- */
+.service-card--3 { background-color: #9DB3D3 !important; color: #1E1620 !important; }
+.service-card--3 .service-num { background-color: rgb(30 22 32 / .1) !important; }
+.chip { background-color: #DCE5F2 !important; color: #2E1F33 !important; }
+.pcard-tag { background-color: #9DB3D3 !important; color: #1E1620 !important; }
+
+/* Tarjeta celeste: mas contraste para que no se pierda */
+.service-card--3 { background-color: #8FA9D0 !important; }
+.service-card--3 h3, .service-card--3 p { color: #1E1620 !important; opacity: 1 !important; }
+.service-card--3 p { font-weight: 500 !important; }
+.service-card--3 .service-num { background-color: #2E1F33 !important; color: #DCE5F2 !important; }
+.service-card--3 .service-icon { stroke: #2E1F33 !important; }
+.service-card--3 .icon-fill { fill: #2E1F33 !important; }
+
+/* Tarjeta celeste claro: el texto oscuro se lee con comodidad */
+.service-card--3 { background-color: #D3DFF0 !important; }
+.service-card--3 h3 { color: #2E1F33 !important; }
+.service-card--3 p { color: #1E1620 !important; font-weight: 500 !important; }
+.service-card--3 .service-num { background-color: #2E1F33 !important; color: #E7EEF8 !important; }
+
+/* =====================================================================
+   TEMA OSCURO con la paleta: negro suave, berenjena, celeste polvo, rosa bordo
+   ===================================================================== */
+:root[data-theme='dark'] {
+  --surface: #1E1620; --surface-raised: #2E1F33; --surface-sunken: #271B2C;
+  --ink: #F7F6F3; --ink-muted: #B9AEBF; --text-body: #EDE8EE;
+  --line: #3A2B40; --line-strong: #54405C;
+  --plume: #9DB3D3; --plume-deep: #B7C8E2; --plume-tint: #3A2545; --on-plume: #1E1620;
+  --accent: #9DB3D3; --sky: #9DB3D3; --egg: #7C8FB0; --rust: #E8A8BA; --moss: #9DB3D3;
+}
+:root[data-theme='dark'] body {
+  background:
+    repeating-linear-gradient(90deg, rgb(247 246 243 / .06) 0 1px, transparent 1px 142px) 50% 0,
+    #1E1620 !important;
+  color: #F7F6F3;
+}
+:root[data-theme='dark'] #servicios, :root[data-theme='dark'] #sobre-mi { background-color: #1E1620 !important; }
+:root[data-theme='dark'] #proceso, :root[data-theme='dark'] #contacto { background-color: #271B2C !important; }
+
+:root[data-theme='dark'] .hero-stage { --hero-text: #F7F6F3; --hero-accent: #9DB3D3; --hero-eyebrow: #B9AEBF; --hero-status: #9DB3D3; --hero-dot: #9DB3D3; }
+:root[data-theme='dark'] .services-head h2, :root[data-theme='dark'] .process-title,
+:root[data-theme='dark'] .section-head h2, :root[data-theme='dark'] .contact-title { color: #F7F6F3 !important; }
+:root[data-theme='dark'] .process-title em { color: #F7F6F3 !important; }
+:root[data-theme='dark'] .process-eyebrow, :root[data-theme='dark'] .stage-label { color: #9DB3D3 !important; }
+
+/* Seleccion, circulos, resaltador, flecha, etiquetas */
+:root[data-theme='dark'] .hero-title .accent, :root[data-theme='dark'] .ig-sel { --ig-tint: #5C1F2E; --ig-bar: #9DB3D3; color: #F1E4E7 !important; }
+:root[data-theme='dark'] .ig-circle svg path { stroke: #F1E4E7; }
+:root[data-theme='dark'] .contact-accent, :root[data-theme='dark'] .ig-block {
+  background:
+    linear-gradient(90deg, #F1E4E7 var(--ig-w), #8E2F44 var(--ig-w)),
+    linear-gradient(#8E2F44, #8E2F44) 0 0 / var(--ig-w) 100% no-repeat !important;
+  -webkit-background-clip: text, border-box !important; background-clip: text, border-box !important;
+}
+:root[data-theme='dark'] .ig-note svg { stroke: #F1E4E7; }
+:root[data-theme='dark'] .ig-tag.dark { background: #8E2F44; color: #F7F6F3; }
+:root[data-theme='dark'] .ig-tag { box-shadow: 0 8px 18px rgb(0 0 0 / .4); }
+
+/* Proceso */
+:root[data-theme='dark'] .step { background-color: #2E1F33 !important; box-shadow: none !important; }
+:root[data-theme='dark'] .step.is-active { background-color: #9DB3D3 !important; }
+:root[data-theme='dark'] .step-num { color: #9DB3D3 !important; }
+:root[data-theme='dark'] .step.is-active .step-num { color: #2E1F33 !important; }
+:root[data-theme='dark'] .step h3 { color: #F7F6F3 !important; }
+:root[data-theme='dark'] .step p { color: #C9C2CC !important; }
+:root[data-theme='dark'] .step.is-active h3, :root[data-theme='dark'] .step.is-active p { color: #1E1620 !important; }
+:root[data-theme='dark'] .board, :root[data-theme='dark'] .chart { background-color: #2E1F33 !important; }
+:root[data-theme='dark'] .wf { --wire: #54405C; }
+:root[data-theme='dark'] .wf-page { background-color: #2E1F33; }
+:root[data-theme='dark'] .wf--design .wf-page { background-color: #FCFBF9 !important; }
+:root[data-theme='dark'] .lens { stroke: #9DB3D3 !important; }
+:root[data-theme='dark'] .lens circle { fill: rgb(157 179 211 / .14) !important; }
+:root[data-theme='dark'] .chart-bars span { background-color: #54405C; }
+:root[data-theme='dark'] .sc-5:is([data-pos='0'], [data-pos='1']) .chart-bars span { background-color: #9DB3D3 !important; }
+:root[data-theme='dark'] .sc-5:is([data-pos='0'], [data-pos='1']) .chart-bars span:nth-child(6) { background-color: #F1E4E7 !important; }
+:root[data-theme='dark'] .chart-line { stroke: #F7F6F3 !important; }
+:root[data-theme='dark'] .stage .scene[data-pos='0'] > * { box-shadow: 0 22px 44px -18px rgb(0 0 0 / .6) !important; }
+
+/* Servicios */
+:root[data-theme='dark'] .service-card--4 { background-color: #120C15 !important; }
+:root[data-theme='dark'] .service-card--3 { background-color: #D3DFF0 !important; }
+
+/* Contacto */
+:root[data-theme='dark'] .contact-eyebrow { color: #B9AEBF !important; }
+:root[data-theme='dark'] .contact-mail { color: #9DB3D3 !important; text-decoration-color: #54405C !important; }
+:root[data-theme='dark'] .contact-form { background-color: #2E1F33 !important; box-shadow: none !important; }
+:root[data-theme='dark'] .field label, :root[data-theme='dark'] .contact-privacy, :root[data-theme='dark'] .contact-status { color: #B9AEBF !important; }
+:root[data-theme='dark'] .field input, :root[data-theme='dark'] .field select, :root[data-theme='dark'] .field textarea { background-color: #1E1620 !important; color: #F7F6F3 !important; }
+:root[data-theme='dark'] .field input:focus, :root[data-theme='dark'] .field select:focus, :root[data-theme='dark'] .field textarea:focus { background-color: #251A2A !important; box-shadow: 0 0 0 2px #9DB3D3 !important; }
+:root[data-theme='dark'] .field input::placeholder, :root[data-theme='dark'] .field textarea::placeholder, :root[data-theme='dark'] .select-chevron { color: #8A7F91 !important; }
+:root[data-theme='dark'] .contact-submit { background-color: #9DB3D3 !important; color: #1E1620 !important; }
+:root[data-theme='dark'] .contact-submit:hover { background-color: #B7C8E2 !important; }
+:root[data-theme='dark'] .contact .socials a { background-color: #2E1F33; color: #9DB3D3; }
+
+/* Hero (ventana) */
+:root[data-theme='dark'] .hb { background-color: #2E1F33; box-shadow: 0 30px 60px -28px rgb(0 0 0 / .7) !important; }
+:root[data-theme='dark'] .hb-btn { background-color: #9DB3D3 !important; }
+:root[data-theme='dark'] .hb-btn em { color: #1E1620 !important; }
+:root[data-theme='dark'] .hb-cursor { fill: #F7F6F3 !important; stroke: #1E1620 !important; }
+
+/* Footer, sobre mi, proyectos */
+:root[data-theme='dark'] .site-footer, :root[data-theme='dark'] .site-footer .footer-legal, :root[data-theme='dark'] .site-footer .footer-copy { background-color: #150F17 !important; }
+:root[data-theme='dark'] .site-footer .socials--ondark a { background-color: #2E1F33 !important; }
+:root[data-theme='dark'] .about-banner { background-color: #2E1F33 !important; }
+:root[data-theme='dark'] .work-hero h1 em, :root[data-theme='dark'] .work-hero .doodle { color: #9DB3D3 !important; stroke: #9DB3D3 !important; }
+:root[data-theme='dark'] .sticker, :root[data-theme='dark'] .tools li { background-color: #2E1F33 !important; color: #F7F6F3 !important; box-shadow: none !important; }
+:root[data-theme='dark'] .chip { background-color: #3A2545 !important; color: #DCE5F2 !important; }
+:root[data-theme='dark'] .field select:hover, :root[data-theme='dark'] .field input:hover, :root[data-theme='dark'] .field textarea:hover { background-color: #251A2A !important; }
+:root[data-theme='dark'] .field select option { background-color: #2E1F33; color: #F7F6F3; }
+
+/* Formulario emergente: campos en gris calido neutro, no rosados */
+:root:not([data-theme='dark']) .cm-field input, :root:not([data-theme='dark']) .cm-field select, :root:not([data-theme='dark']) .cm-field textarea,
+:root:not([data-theme='dark']) .cm-close { background-color: #F1EFEC !important; }
+:root:not([data-theme='dark']) .cm-field input:focus, :root:not([data-theme='dark']) .cm-field select:focus, :root:not([data-theme='dark']) .cm-field textarea:focus { background-color: #F7F6F3 !important; }
+:root:not([data-theme='dark']) .cm-select select, :root:not([data-theme='dark']) .cm-select select:focus, :root:not([data-theme='dark']) .cm-select select:hover { background-color: #F1EFEC !important; }
+:root:not([data-theme='dark']) .cm-select select:focus { background-color: #F7F6F3 !important; }
+:root:not([data-theme='dark']) .cm-field select option { background-color: #FCFBF9; color: #1E1620; }
+:root:not([data-theme='dark']) .cm-field select option:checked { background-color: #E9E6E1; }
+
+/* Desplegable personalizado (modal y seccion de contacto), con la paleta */
+.cm-select { --dd-bg: #F1EFEC; --dd-list-bg: #FCFBF9; --dd-fg: #1E1620; --dd-hover: #EEEBE6; --dd-ring: #5C1F2E; }
+.select-wrap { --dd-bg: #F7F6F3; --dd-list-bg: #FCFBF9; --dd-fg: #1E1620; --dd-hover: #EEEBE6; --dd-ring: #5C1F2E; }
+:root[data-theme='dark'] .cm-select, :root[data-theme='dark'] .select-wrap { --dd-bg: #1E1620; --dd-list-bg: #2E1F33; --dd-fg: #F7F6F3; --dd-hover: #3A2545; --dd-ring: #9DB3D3; }
+.dd-btn:focus-visible, .dd-btn[aria-expanded='true'] { background-color: var(--dd-bg); }
+
+/* ================= Ideas nuevas (vista previa) ================= */
+.hero-stage { position: relative; }
+
+/* 1. Marcador de resaltador: franja irregular que se pinta */
+.ig-mk {
+  --ig-w: 0%; --mk: #EBD3D9;
+  display: inline-block; padding: 0 .2em; margin: 0 .04em;
+  border-radius: 6px 16px 8px 18px / 12px 8px 14px 6px;
+  background: linear-gradient(var(--mk), var(--mk)) 0 62% / var(--ig-w) 82% no-repeat;
+  font-weight: 600; color: #1E1620; transform: rotate(-1deg);
+}
+.ig-mk:nth-of-type(2n) { transform: rotate(.8deg); }
+.ig-mk.blue { --mk: #B7C8E2; }
+.ig-mk.wine { --mk: #5C1F2E; color: #FCFBF9; }
+.ig-mk.ig-on { animation: ig-paint .55s var(--ig-ease) .1s both; }
+
+/* 2. Subrayado a mano, con la palabra en serif italica */
+.ig-ul { position: relative; display: inline-block; font-family: var(--font-display); font-style: italic; font-size: 1.12em; line-height: 1; }
+.ig-ul::after {
+  content: ''; position: absolute; left: -2%; right: -2%; bottom: -.3em; height: .42em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8C20 2 40 11 60 5S90 4 98 7' fill='none' stroke='%235C1F2E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+}
+.ig-ul.ig-on::after { animation: ig-trace .6s ease-out .15s both; }
+
+/* 3. Tachado + correccion */
+.ig-swap { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4em 1em; margin: 28px 0 0; font: 400 clamp(1.5rem, 2.6vw, 2.1rem)/1.15 var(--font-display); color: #1E1620; }
+.ig-strike { position: relative; display: inline-block; color: rgb(30 22 32 / .5); }
+.ig-strike::after { content: ''; position: absolute; left: -3%; right: -3%; top: 54%; height: 3px; background: #5C1F2E; border-radius: 2px; transform: rotate(-3deg) scaleX(0); transform-origin: left; }
+.ig-strike.ig-on::after { animation: ig-cross .45s ease-out .1s both; }
+@keyframes ig-cross { to { transform: rotate(-3deg) scaleX(1); } }
+.ig-swap em { font-style: italic; color: #5C1F2E; }
+
+/* 4. Etiquetas de esquina */
+.ig-corner { position: absolute; bottom: 14px; font: 600 .7rem/1.2 var(--font-sans); letter-spacing: .24em; text-transform: uppercase; color: rgb(30 22 32 / .62); }
+.ig-corner.l { left: clamp(16px, 4vw, 56px); }
+.ig-corner.r { right: clamp(16px, 4vw, 56px); }
+
+
+/* 6. Mito / Realidad con sellos */
+.ig-mr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 28px; max-width: 820px; margin: 36px 0 8px; }
+.ig-card { position: relative; padding: 34px 28px 26px; border-radius: 26px; background: #fff; color: #1E1620; box-shadow: 0 14px 32px -16px rgb(30 22 32 / .28); opacity: 0; }
+.ig-card.ig-on { animation: ig-pop .5s cubic-bezier(.3, 1.5, .5, 1) .1s both; }
+.ig-card b { display: block; margin-bottom: 6px; font: 700 .85rem/1 var(--font-sans); letter-spacing: .14em; }
+.ig-card p { margin: 0; font: 400 1.05rem/1.4 var(--font-sans); }
+.ig-fact { background: #EBD3D9; color: #3E1420; }
+.ig-seal { position: absolute; left: -14px; top: -20px; width: 54px; height: 54px; transform: rotate(-8deg); }
+.ig-seal svg { width: 100%; height: 100%; display: block; overflow: visible; }
+@media (max-width: 640px) { .ig-mr { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .ig-mk { --ig-w: 100%; animation: none !important; }
+  .ig-ul::after { clip-path: none; animation: none !important; }
+  .ig-strike::after { transform: rotate(-3deg) scaleX(1); animation: none !important; }
+  .ig-card { opacity: 1; animation: none !important; }
+}
+.ig-mr { margin-bottom: 48px; }
+.ig-swap { margin-top: 32px; }
+
+/* Mito / Realidad centrado en la pagina, con el texto centrado en cada tarjeta */
+.ig-mr { margin-inline: auto !important; width: min(820px, calc(100% - 48px)); padding-inline: 0 !important; }
+.ig-card { text-align: center; }
+
+/* Proceso: Mito / Realidad al lado del titulo, apilados en la columna derecha */
+@media (min-width: 1020px) {
+  .process-grid > .ig-mr {
+    grid-column: 2; grid-row: 1; grid-template-columns: 1fr; gap: 36px;
+    width: auto !important; max-width: none; margin: 0 !important; align-self: center; padding: 8px 0 8px 14px !important;
+  }
+}
+@media (max-width: 1019px) { .process-grid > .ig-mr { width: 100% !important; margin: 0 !important; } }
+
+/* Proceso: tarjetas una al lado de la otra */
+@media (min-width: 1020px) {
+  .process-grid > .ig-mr { grid-template-columns: 1fr 1fr; gap: 22px; padding-left: 12px !important; }
+  .process-grid > .ig-mr .ig-card { padding: 30px 16px 22px; }
+  .process-grid > .ig-mr .ig-card p { font-size: .95rem; }
+  .process-grid > .ig-mr .ig-seal { left: -12px; width: 46px; height: 46px; }
+}
+
+/* Proceso: Mito / Realidad debajo de pasos y grafico, centrados */
+@media (min-width: 1020px) {
+  .process-grid > .ig-mr {
+    grid-column: 1 / -1; grid-row: 3; grid-template-columns: 1fr 1fr; gap: 28px;
+    width: min(760px, 100%) !important; margin: 64px auto 0 !important; justify-self: center; align-self: start; padding: 8px 0 !important;
+  }
+  .process-grid > .ig-mr .ig-card { padding: 34px 28px 26px; }
+  .process-grid > .ig-mr .ig-card p { font-size: 1.05rem; }
+  .process-grid > .ig-mr .ig-seal { left: -14px; width: 54px; height: 54px; }
+}
+@media (max-width: 1019px) { .process-grid > .ig-mr { margin-top: 24px !important; } }
+
+/* Proceso: Mito / Realidad a lo largo, del ancho de todo el contenido */
+@media (min-width: 1020px) {
+  .process-grid > .ig-mr { width: 100% !important; max-width: none; margin: 56px 0 0 !important; padding-inline: 14px !important; gap: 32px; }
+  .process-grid > .ig-mr .ig-card { padding: 38px 40px 30px; }
+  .process-grid > .ig-mr .ig-card p { font-size: 1.15rem; }
+  .process-grid > .ig-mr .ig-card b { font-size: .9rem; margin-bottom: 8px; }
+}
+
+/* Proceso: el titulo sigue en una sola linea, sin cortarse */
+.process-title br { display: none; }
+@media (min-width: 1020px) {
+  .process-head { grid-column: 1 / -1 !important; }
+  .process-title { white-space: nowrap; }
+}
+
+/* Caja de seleccion estilo editor (reemplaza el circulo de "hago") */
+.ig-box { position: relative; display: inline-block; font-style: italic; padding: 0 .2em; margin-inline: .16em; }
+.ig-box::before { content: ''; position: absolute; inset: .02em 0 .02em 0; border: 2px dashed #5C1F2E; clip-path: inset(0 100% 0 0); pointer-events: none; }
+.ig-box i { position: absolute; width: .2em; height: .2em; min-width: 9px; min-height: 9px; background: #FCFBF9; box-shadow: 0 0 0 2px #5C1F2E; translate: -50% -50%; scale: 0; }
+.ig-box i:nth-of-type(1) { left: 0; top: .02em; }
+.ig-box i:nth-of-type(2) { left: 100%; top: .02em; }
+.ig-box i:nth-of-type(3) { left: 0; top: calc(100% - .02em); }
+.ig-box i:nth-of-type(4) { left: 100%; top: calc(100% - .02em); }
+.ig-box.ig-on::before { animation: ig-trace .55s ease-out .1s both; }
+.ig-box.ig-on i { animation: ig-hpop .3s cubic-bezier(.3, 1.6, .5, 1) .55s both; }
+.ig-box.ig-on i:nth-of-type(2) { animation-delay: .62s; }
+.ig-box.ig-on i:nth-of-type(4) { animation-delay: .69s; }
+.ig-box.ig-on i:nth-of-type(3) { animation-delay: .76s; }
+@keyframes ig-hpop { from { scale: 0; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .ig-box::before { clip-path: none; animation: none !important; }
+  .ig-box i { scale: 1; animation: none !important; }
+}
+
+/* Caja de seleccion sobre fondos oscuros (Sobre mi y tema oscuro) */
+.about-banner .ig-box { margin-inline: .45em .4em; }
+.about-banner .ig-box::before { border-color: #9DB3D3; }
+.about-banner .ig-box i { background: #2E1F33; box-shadow: 0 0 0 2px #9DB3D3; }
+:root[data-theme='dark'] .ig-box::before { border-color: #9DB3D3; }
+:root[data-theme='dark'] .ig-box i { background: #1E1620; box-shadow: 0 0 0 2px #9DB3D3; }
+.about-banner .ig-box { margin-inline: .4em .1em; }
+
+/* =====================================================================
+   BLOG: mismo estilo que el resto del sitio
+   ===================================================================== */
+/* Listado */
+.bl-head h1 { font-weight: 400 !important; letter-spacing: -.025em !important; }
+.bl-head h1 .ig-sel { font-size: 1em; }
+
+/* Articulo: titulo claro con la ultima palabra seleccionada */
+.post-hero {
+  background: transparent !important; color: var(--ink) !important;
+  min-height: 0 !important; padding: 170px 0 56px !important;
+}
+.post-hero::before, .post-hero::after { display: none !important; }
+.post-title {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem) !important; font-weight: 400 !important;
+  line-height: 1.1 !important; letter-spacing: -.025em !important; color: var(--ink) !important;
+}
+.post-sub { color: var(--text-body) !important; }
+.post-meta { color: var(--ink-muted) !important; }
+
+/* Cierre del articulo: berenjena como el pie del sitio */
+.post-foot { background-color: #2E1F33 !important; color: #F7F6F3 !important; }
+.post-cta p { color: #F7F6F3 !important; }
+.post-cta p + p { color: #C9C2CC !important; }
+:root[data-theme='dark'] .post-foot { background-color: #150F17 !important; }
+.post-title .ig-sel { white-space: nowrap; }

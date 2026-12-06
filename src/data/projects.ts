@@ -20,6 +20,8 @@ export interface Project {
   image?: string;
   /** Sitio en vivo */
   href?: string;
+  /** Caso ampliado (pagina de diseño web). Solo datos reales. */
+  detail?: { context?: Loc; role?: Loc; decisions?: Loc; result?: Loc };
 }
 
 export const kindLabel: Record<Kind, Loc> = {
@@ -47,6 +49,20 @@ export const projects: Project[] = [
       { es: 'WordPress', en: 'WordPress' },
     ],
     href: 'https://termaschillan.cl/',
+    detail: {
+      context: {
+        es: 'Hotel de montaña en los Nevados de Chillán que ofrece cosas muy distintas según la temporada: ski y nieve en invierno, termas y naturaleza en verano. El sitio tenía que mostrar todo eso y llevar a la reserva sin que la persona se pierda.',
+        en: 'A mountain hotel in Nevados de Chillán that offers very different things depending on the season: ski and snow in winter, hot springs and nature in summer. The site had to show all of it and lead to booking without people getting lost.',
+      },
+      role: {
+        es: 'El rediseño en WordPress con Elementor y algunas piezas a medida. Una es un widget flotante con el clima en tiempo real, conectado a la API de Open-Meteo. También armo reportes periódicos de Search Console para el equipo del hotel.',
+        en: 'The redesign in WordPress with Elementor and a few custom pieces. One is a floating widget with real-time weather, connected to the Open-Meteo API. I also put together regular Search Console reports for the hotel\'s team.',
+      },
+      decisions: {
+        es: 'Usé fotos grandes de experiencias para mostrar primero la montaña y después el hotel. El buscador de reservas se ve desde el hero. El clima va en un botón flotante: está a mano pero no tapa nada.',
+        en: 'I used large photos of experiences to show the mountain first and the hotel second. The booking search is visible right from the hero. The weather sits in a floating button: it\'s at hand but doesn\'t cover anything.',
+      },
+    },
   },
   {
     slug: 'la-butiq',
@@ -67,6 +83,20 @@ export const projects: Project[] = [
       { es: 'WooCommerce', en: 'WooCommerce' },
     ],
     href: 'https://labutiq.cl/',
+    detail: {
+      context: {
+        es: 'E-commerce de vinos, champagnes y whisky con despacho a todo Chile y un catálogo grande que cambia con cada promoción. Además del diseño había problemas técnicos: la tienda se caía con Error 524 y el buscador mostraba resultados poco relevantes.',
+        en: 'A wine, champagne and whisky e-commerce site that ships all over Chile, with a large catalog that changes with every promotion. Besides the design there were technical problems: the store went down with Error 524 and the search showed results that were not very relevant.',
+      },
+      role: {
+        es: 'El rediseño en WooCommerce y la gestión continua. Encontré la causa de las caídas: bots del plugin BlueX que saturaban el servidor. Arreglé la relevancia de FiboSearch, acompañé la migración de hosting fuera de Kinsta e hice una auditoría SEO.',
+        en: 'The redesign in WooCommerce and ongoing management. I found the cause of the outages: bots from the BlueX plugin that were overloading the server. I fixed the relevance of FiboSearch, supported the hosting migration away from Kinsta and ran an SEO audit.',
+      },
+      decisions: {
+        es: 'Las promociones van arriba y las categorías se ordenan por tipo de bebida. El buscador es el protagonista porque muchos clientes llegan sabiendo qué botella quieren.',
+        en: 'Promotions go at the top and categories are organized by type of drink. The search takes center stage because many customers arrive knowing which bottle they want.',
+      },
+    },
   },
   {
     slug: 'yoprofe',
@@ -87,6 +117,20 @@ export const projects: Project[] = [
       { es: 'WordPress', en: 'WordPress' },
     ],
     href: 'https://yoprofe.cl/',
+    detail: {
+      context: {
+        es: 'Plataforma chilena que conecta docentes con colegios para trabajos por horas, jornadas o semanas. El sitio tenía que convencer a profesores de registrarse y bajar la app, explicando un modelo que muchos no conocían.',
+        en: 'A Chilean platform that connects teachers with schools for work by the hour, day or week. The site had to convince teachers to sign up and download the app, explaining a model many of them did not know.',
+      },
+      role: {
+        es: 'Rediseño completo en WordPress. Ordené el contenido como un recorrido: qué es, cómo funciona, beneficios, testimonios y pasos para registrarse, con una sección aparte para que los colegios pidan una demo.',
+        en: 'A complete redesign in WordPress. I organized the content as a journey: what it is, how it works, benefits, testimonials and sign-up steps, with a separate section for schools to request a demo.',
+      },
+      decisions: {
+        es: 'El hero destaca la flexibilidad, que es lo que más le importa a un docente, y el botón de registro se repite en toda la página. Testimonios reales, datos de escasez docente, colores vivos y fotos de personas dan confianza y cercanía.',
+        en: 'The hero highlights flexibility, which is what matters most to a teacher, and the sign-up button repeats throughout the page. Real testimonials, data on the teacher shortage, vivid colors and photos of people build trust and warmth.',
+      },
+    },
   },
   {
     slug: 'bcd-travel',
@@ -107,6 +151,20 @@ export const projects: Project[] = [
       { es: 'WordPress', en: 'WordPress' },
     ],
     href: 'https://bcdtravel.es/',
+    detail: {
+      context: {
+        es: 'BCD Travel es la empresa de gestión de viajes corporativos (TMC) número 1 en España y una de las dos más grandes del mundo, con presencia en más de 110 países. Su sitio para España tenía que rediseñarse para replicar fielmente la web principal de la marca, de la que es la versión local.',
+        en: 'BCD Travel is the number 1 travel management company (TMC) in Spain and one of the two largest in the world, with a presence in more than 110 countries. Its site for Spain had to be redesigned to faithfully replicate the brand\'s main website, of which it is the local version.',
+      },
+      role: {
+        es: 'Participé en el diseño, la estructura y la implementación del sitio de BCD Travel España. Diseñé secciones de varias páginas en Figma y las implementé en WordPress con Elementor. Además, recorté y reescribí los textos para que fueran más cortos y directos.',
+        en: 'I took part in the design, structure and implementation of the BCD Travel Spain site. I designed sections of several pages in Figma and built them in WordPress with Elementor. I also trimmed and rewrote the copy to make it shorter and more direct.',
+      },
+      decisions: {
+        es: 'Respeté el sistema visual del sitio principal para que la versión española se sintiera parte de la misma marca global. También usé textos cortos y directos para mantener un tono corporativo pero cercano y que cada servicio se entienda rápido.',
+        en: 'I followed the main site\'s visual system so the Spanish version would feel part of the same global brand. I also used short, direct copy to keep a corporate but approachable tone and make each service quick to understand.',
+      },
+    },
   },
   {
     slug: 'tw-logistica',
@@ -127,6 +185,20 @@ export const projects: Project[] = [
       { es: 'WordPress', en: 'WordPress' },
     ],
     href: 'https://www.tw.cl/',
+    detail: {
+      context: {
+        es: 'Operador logístico chileno con casi 30 años y sitios en Chile y Perú. Quería generar contactos, pero casi no aparecía en búsquedas generales y la versión peruana repetía la chilena.',
+        en: 'A Chilean logistics operator with almost 30 years of experience and sites in Chile and Peru. It wanted to generate leads, but it barely showed up in general searches and the Peruvian version repeated the Chilean one.',
+      },
+      role: {
+        es: 'Rediseño en WordPress y estrategia SEO y de contenidos para los dos países. Reordené la navegación y el inicio, armé el blog a partir de Search Console y palabras clave, y reescribí el sitio de Perú.',
+        en: 'A WordPress redesign plus SEO and content strategy for both countries. I reorganized the navigation and home page, built the blog from Search Console data and keywords, and rewrote the Peru site.',
+      },
+      decisions: {
+        es: 'Organicé el sitio por servicios e industrias y repetí el llamado a cotizar, porque el objetivo era generar contactos. El blog va ordenado por etapa de compra, y Perú tiene texto propio para no competir con Chile.',
+        en: 'I organized the site by services and industries and repeated the call to request a quote, because the goal was to generate leads. The blog is ordered by buying stage, and Peru has its own copy so it does not compete with Chile.',
+      },
+    },
   },
   {
     slug: 'aldea-nativa',
@@ -147,6 +219,20 @@ export const projects: Project[] = [
       { es: 'Shopify', en: 'Shopify' },
     ],
     href: 'https://aldeanativa.cl/',
+    detail: {
+      context: {
+        es: 'Tienda en Shopify de productos naturales con un catálogo amplio (caldos, superalimentos, suplementos, cuidado personal) y opciones según el tipo de dieta. Necesitaba mantenimiento constante más que un rediseño puntual.',
+        en: 'A Shopify store for natural products with a broad catalog (broths, superfoods, supplements, personal care) and options by type of diet. It needed constant maintenance more than a one-off redesign.',
+      },
+      role: {
+        es: 'Cargo y actualizo productos, hago ajustes de diseño en el tema y trabajo el SEO. También preparo reportes periódicos de Search Console escritos para que el cliente los entienda.',
+        en: 'I add and update products, make design tweaks to the theme and work on SEO. I also prepare regular Search Console reports written so the client can understand them.',
+      },
+      decisions: {
+        es: 'En la home se navega por tipo de dieta, para que cada persona encuentre lo suyo rápido. Hay banners por categoría para destacar líneas de producto. Los reportes van en lenguaje simple, sin jerga técnica.',
+        en: 'On the home page you browse by type of diet, so everyone finds what suits them quickly. There are category banners to highlight product lines. The reports use plain language, with no technical jargon.',
+      },
+    },
   },
   {
     slug: 'auto360',
@@ -167,5 +253,19 @@ export const projects: Project[] = [
       { es: 'WordPress', en: 'WordPress' },
     ],
     href: 'https://www.auto360.cl/',
+    detail: {
+      context: {
+        es: 'Plataforma chilena de compra y venta de autos usados. El sitio tiene que ir cambiando al ritmo del negocio: publicaciones nuevas, secciones nuevas y servicios como el taller.',
+        en: 'A Chilean platform for buying and selling used cars. The site has to change at the pace of the business: new listings, new sections and services such as the workshop.',
+      },
+      role: {
+        es: 'Mantenimiento en WordPress: actualizo contenidos, ajusto el diseño y sumo secciones nuevas cuando el negocio las necesita.',
+        en: 'WordPress maintenance: I update content, adjust the design and add new sections when the business needs them.',
+      },
+      decisions: {
+        es: 'El hero tiene dos acciones bien separadas, comprar o vender, y los autos publicados hace poco se ven enseguida. Cada sección nueva respeta el sistema visual que ya existía, para que el sitio crezca sin perder coherencia.',
+        en: 'The hero has two clearly separate actions, buy or sell, and recently listed cars are visible right away. Each new section follows the existing visual system, so the site grows without losing consistency.',
+      },
+    },
   },
 ];

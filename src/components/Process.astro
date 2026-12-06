@@ -1,5 +1,6 @@
 ---
 import { getLang, t } from '../i18n';
+import { mark, sel, seal } from '../lib/ig';
 
 const lang = getLang(Astro.url);
 const s = t[lang].process;
@@ -18,7 +19,7 @@ const second = rest.join(', ');
         <span class="process-eyebrow">{s.eyebrow}</span>
         <h2 class="process-title">
           {first},<br />
-          <em>{second}</em>
+          <em set:html={mark(second, s.headWord, sel)} />
         </h2>
       </div>
 
@@ -106,6 +107,19 @@ const second = rest.join(', ');
         <div class="stage-label">
           {steps.map((step) => <span>{step.title}</span>)}
         </div>
+      </div>
+    </div>
+
+    <div class="ig-mr container">
+      <div class="ig-card">
+        <Fragment set:html={seal('x')} />
+        <b>{s.myth}</b>
+        <p>{s.mythText}</p>
+      </div>
+      <div class="ig-card ig-fact">
+        <Fragment set:html={seal('ok')} />
+        <b>{s.fact}</b>
+        <p>{s.factText}</p>
       </div>
     </div>
   </div>
@@ -660,6 +674,68 @@ const second = rest.join(', ');
     .step {
       transition: none !important;
     }
+  }
+
+  /* Tema claro: la seccion va sobre blanco hueso y las tarjetas se separan con sombra */
+  :global(:root:not([data-theme='dark'])) .process {
+    background-color: var(--surface);
+    color: var(--ink);
+  }
+  :global(:root:not([data-theme='dark'])) .process-title,
+  :global(:root:not([data-theme='dark'])) .step h3 {
+    color: var(--ink);
+  }
+  :global(:root:not([data-theme='dark'])) .process-eyebrow,
+  :global(:root:not([data-theme='dark'])) .process-title em,
+  :global(:root:not([data-theme='dark'])) .step-num,
+  :global(:root:not([data-theme='dark'])) .stage-label {
+    color: #a4502a;
+  }
+  :global(:root:not([data-theme='dark'])) .step {
+    background-color: var(--surface-raised);
+    box-shadow: 0 18px 36px -22px rgb(46 42 36 / 0.45);
+  }
+  :global(:root:not([data-theme='dark'])) .step p {
+    color: var(--text-body);
+  }
+  :global(:root:not([data-theme='dark'])) .step.is-active {
+    background-color: #6e4a4f;
+  }
+  :global(:root:not([data-theme='dark'])) .step.is-active .step-num {
+    color: #f2b891;
+  }
+  :global(:root:not([data-theme='dark'])) .step.is-active h3,
+  :global(:root:not([data-theme='dark'])) .step.is-active p {
+    color: #f6f1e4;
+  }
+  :global(:root:not([data-theme='dark'])) .board,
+  :global(:root:not([data-theme='dark'])) .chart,
+  :global(:root:not([data-theme='dark'])) .wf--wire .wf-page {
+    background-color: var(--surface-raised);
+  }
+  :global(:root:not([data-theme='dark'])) .board,
+  :global(:root:not([data-theme='dark'])) .chart,
+  :global(:root:not([data-theme='dark'])) .wf {
+    box-shadow: 0 18px 36px -22px rgb(46 42 36 / 0.45);
+  }
+  :global(:root:not([data-theme='dark'])) .wf {
+    --wire: #ddd5c4;
+    border-radius: 14px;
+  }
+  :global(:root:not([data-theme='dark'])) .wf-bar {
+    background-color: #ebe5d8;
+  }
+  :global(:root:not([data-theme='dark'])) .wf--wire .wf-img svg {
+    stroke: #b3a68f;
+  }
+  :global(:root:not([data-theme='dark'])) .wf--design .wf-page {
+    background-color: #fdfbf6;
+  }
+  :global(:root:not([data-theme='dark'])) .sc-5:is([data-pos='2'], [data-pos='3']) .chart-bars span {
+    background-color: #ddd5c4;
+  }
+  :global(:root:not([data-theme='dark'])) .chart-line {
+    stroke: #2e2a24;
   }
 </style>
 

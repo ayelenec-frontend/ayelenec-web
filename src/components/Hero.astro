@@ -1,12 +1,20 @@
 ---
 import { getLang, t } from '../i18n';
 import CtaButton from './CtaButton.astro';
+import { mark, mk, ul } from '../lib/ig';
 
 const s = t[getLang(Astro.url)].hero;
 // "Interfaces claras, diseñadas con " -> "Interfaces claras," / "diseñadas con"
 const [line1, ...restLead] = s.titleLead.split(", ");
 const line2 = restLead.join(", ").trim();
 const cta = t[getLang(Astro.url)].cta;
+
+// Presentacion con marcadores en las herramientas y la frase subrayada a mano
+const variants = ['', 'blue', ''];
+let leadHtml = mark(s.lead, s.under, ul);
+s.tools.forEach((tool, i) => {
+  leadHtml = leadHtml.replace(tool, mk(tool, variants[i % variants.length]));
+});
 
 // Animacion "armando una pagina": cada pieza entra en su momento del ciclo (11 s).
 // [clase, inicio %, tipo]
@@ -45,13 +53,17 @@ const buildCss = steps
         <h1 class="hero-title">
           <span class="hero-line">{line1},</span>
           <span class="hero-line">{line2}</span>
-          <span class="hero-line"><span class="accent">{s.titleAccent}</span>.</span>
+          <span class="hero-line"><span class="accent">{s.titleAccent}.</span></span>
         </h1>
-        <p class="hero-lead">{s.lead}</p>
+        <p class="hero-lead" set:html={leadHtml} />
         <div class="hero-actions">
           <CtaButton label={s.projectsBtn} href="#proyectos" icon="arrow" />
           <CtaButton label={s.cvBtn} href={s.cv} icon="download" secondary download={s.cv.split('/').pop()} />
         </div>
+        <p class="ig-note" aria-hidden="true">
+          <svg width="92" height="60" viewBox="0 0 230 150" fill="none" stroke="#8E2F44" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6C20 55 65 70 98 58C128 46 118 18 98 30C74 46 100 112 205 112M176 88L208 112L174 134" /></svg>
+          <span>{s.note}</span>
+        </p>
       </div>
 
       <div class="hero-visual" aria-hidden="true">
@@ -73,8 +85,12 @@ const buildCss = steps
             <path d="M3 2 L3 22 L8.5 17 L12.5 26 L16 24.5 L12 15.5 L19.5 15.5 Z" />
           </svg>
         </div>
+        <span class="ig-tag" style="right:-6px;top:-18px;transform:rotate(4deg)">{s.tag1}</span>
+        <span class="ig-tag dark" style="left:-14px;bottom:38px;transform:rotate(-5deg)">{s.tag2}</span>
       </div>
     </div>
+    <span class="ig-corner l" aria-hidden="true">{s.cornerL}</span>
+    <span class="ig-corner r" aria-hidden="true">{s.cornerR}</span>
   </div>
 </section>
 
@@ -100,7 +116,7 @@ const buildCss = steps
   }
 
   :global(:root[data-theme='light']) .hero-stage {
-    --hero-veil: 230, 220, 198;
+    --hero-veil: 245, 241, 232;
     --hero-text: #2e2a24;
     --hero-accent: #6e4a4f;
     --hero-eyebrow: #7a6656;
@@ -117,7 +133,7 @@ const buildCss = steps
     pointer-events: none;
   }
   .hero-stage::before {
-    background: url('/hero/botanica.jpg') center / cover no-repeat;
+    background: url('/hero/flores.webp') center / cover no-repeat;
     opacity: 0.42;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 86%);
     mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 86%);

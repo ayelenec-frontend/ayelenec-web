@@ -1,6 +1,7 @@
 ---
 import { about, site } from '../data/site';
 import { getLang, t } from '../i18n';
+import { mark, box, sel } from '../lib/ig';
 
 const lang = getLang(Astro.url);
 const s = t[lang].about;
@@ -11,11 +12,11 @@ const s = t[lang].about;
     <div class="about-banner">
       <div class="about-text">
         <span class="about-eyebrow">{s.eyebrow}</span>
-        <h2 class="about-hi">{s.hiLead}<mark class="about-mark">{s.hiName}</mark>.</h2>
+        <h2 class="about-hi">{s.hiLead}<mark class="about-mark" set:html={box(s.hiName)} />.</h2>
 
         {s.bio.map((paragraph) => <p class="about-bio">{paragraph}</p>)}
 
-        <p class="about-phrase">{s.phrase}</p>
+        <p class="about-phrase" set:html={mark(s.phrase, s.phraseWord, sel)} />
       </div>
 
       <div class="about-aside">
@@ -28,6 +29,7 @@ const s = t[lang].about;
             <img class="about-badge" src="/ac-badge.svg" alt="" width="240" height="240" loading="lazy" />
           )
         }
+        <span class="ig-tag dark" style="left:0;bottom:12%;transform:rotate(-5deg)" aria-hidden="true">{s.tag}</span>
       </div>
     </div>
   </div>
@@ -42,7 +44,12 @@ const s = t[lang].about;
     padding: var(--space-8);
     border-radius: 28px;
     /* Colores fijos: el banner es ciruela profundo en claro y en oscuro */
-    background-color: #4a3236;
+    background-color: #2a1b1f;
+    /* Las flores van en el mismo fondo: en una capa aparte dejaban un filo claro */
+    background-image: linear-gradient(rgb(42 27 31 / 0.45), rgb(42 27 31 / 0.45)), url("/hero/flores.webp");
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: normal, multiply;
     color: #f2ece0;
     box-shadow: 0 30px 60px -36px rgb(46 42 36 / 0.6);
   }
@@ -109,7 +116,8 @@ const s = t[lang].about;
     aspect-ratio: 3 / 4;
     border-radius: 150px 150px 18px 18px;
     overflow: hidden;
-    background-color: #ECE3D3; /* la foto es un recorte: este es su fondo (crema claro de la marca) */
+    /* La foto es un recorte: crema arriba; abajo oscuro para que no asome un filo claro */
+    background: linear-gradient(180deg, #ece3d3 84%, #0b0a0c 84%);
   }
   .portrait img {
     width: 100%;

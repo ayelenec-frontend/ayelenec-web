@@ -1,0 +1,121 @@
+---
+// Pagina de diseño web: portada y el detalle de cada proyecto.
+// Los textos de `detail` se cargan en data/projects.ts; lo que falta se muestra
+// como "por completar" SOLO en desarrollo, nunca en el sitio publicado.
+import WorkHeader from './WorkHeader.astro';
+import { projects, kindLabel } from '../data/projects';
+import { getLang, t } from '../i18n';
+
+const lang = getLang(Astro.url);
+const s = t[lang].projects;
+const labels = s.detail;
+const fields = ['context', 'role', 'decisions', 'result'] as const;
+const dev = import.meta.env.DEV;
+---
+
+<main id="contenido">
+  <WorkHeader current="web" />
+  <div class="container cases">
+    {
+      projects.map((p) => (
+        <article class="case" id={p.slug}>
+          <img src={p.image} alt={`${p.client}: ${p.title[lang]}`} loading="lazy" width="1200" height="603" />
+          <div class="case-body">
+            <ul class="case-tags">
+              {p.tags.map((tag) => <li class="chip">{tag[lang]}</li>)}
+            </ul>
+            <span class="eyebrow">
+              {p.client} · {kindLabel[p.kind][lang]}
+            </span>
+            <h2>{p.title[lang]}</h2>
+            <p>{p.description[lang]}</p>
+            {p.href && (
+              <a class="btn btn-primary btn-small" href={p.href} target="_blank" rel="noopener noreferrer">
+                {s.cta} ↗
+              </a>
+            )}
+          </div>
+
+          {/* La ficha va abajo, a todo el ancho; sin textos no ocupa lugar */}
+          {(dev || fields.some((f) => p.detail?.[f]?.[lang])) && (
+            <dl class="case-detail">
+              {fields.map((f) => {
+                const value = p.detail?.[f]?.[lang];
+                // El resultado es opcional: solo aparece si hay un dato real
+                if (!value && (!dev || f === 'result')) return null;
+                return (
+                  <div>
+                    <dt>{labels[f]}</dt>
+                    <dd class:list={{ pending: !value }}>{value ?? labels.pending}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</main>
+
+<style>
+  .cases {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-24);
+  }
+  .case {
+    display: grid;
+    align-items: center;
+    gap: var(--space-8);
+    padding-block: var(--space-12);
+  }
+  @media (min-width: 880px) {
+    .case {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+  .case > img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  .case-detail {
+    grid-column: 1 / -1;
+  }
+  .case-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .case h2 {
+    font-size: 1.875rem;
+  }
+  .case dl {
+    display: grid;
+    gap: var(--space-6);
+  }
+  /* Tantas columnas como textos haya (3, o 4 si se suma el resultado) */
+  @media (min-width: 880px) {
+    .case dl {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .case dt {
+    font-weight: 600;
+  }
+  .case dd {
+    color: var(--text-body);
+  }
+  .case dd.pending {
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+  .case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

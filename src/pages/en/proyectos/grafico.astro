@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import ContactModal from '../../../components/ContactModal.astro';
+import DesignWork from '../../../components/DesignWork.astro';
+import { site } from '../../../data/site';
+---
+
+<BaseLayout title={`Graphic design · ${site.name}`} description="Social media and campaign design for animal rights organizations.">
+  <Header />
+  <DesignWork />
+  <Footer />
+  <ContactModal />
+</BaseLayout>

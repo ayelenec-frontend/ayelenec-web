@@ -1,0 +1,288 @@
+---
+// Pagina de diseño gráfico: carruseles (se deslizan dentro de su contenedor)
+// y posts individuales. Todo se puede ampliar en un <dialog>.
+import WorkHeader from './WorkHeader.astro';
+import { carousels, posts, designClients, slideSrc } from '../data/design';
+import { getLang, t } from '../i18n';
+
+const lang = getLang(Astro.url);
+const s = t[lang].projects.design;
+const ui =
+  lang === 'en'
+    ? { carousels: 'Carousels', posts: 'Single posts', prev: 'Previous slide', next: 'Next slide', slides: 'slides' }
+    : { carousels: 'Carruseles', posts: 'Posts individuales', prev: 'Lámina anterior', next: 'Lámina siguiente', slides: 'láminas' };
+
+const groups = [
+  { id: 'carruseles', title: ui.carousels, pieces: carousels },
+  { id: 'posts', title: ui.posts, pieces: posts },
+];
+---
+
+<main id="contenido">
+  <WorkHeader current="design" />
+
+  <div class="container series-list">
+    {
+      groups.map((group) => (
+        <section class="group" id={group.id}>
+          <h2>{group.title}</h2>
+          <ul class={`pieces pieces--${group.id}`}>
+            {group.pieces.map((piece) => {
+              const title = piece.title[lang];
+              const numbers = piece.only ? [piece.only] : Array.from({ length: piece.slides }, (_, i) => i + 1);
+              const many = numbers.length > 1;
+              return (
+                <li class="piece" data-piece>
+                  <div class="frame">
+                    <ul class="track" data-track tabindex={many ? 0 : undefined} aria-label={title}>
+                      {numbers.map((n, i) => (
+                        <li>
+                          <button type="button" data-zoom={i} aria-label={`${s.zoom}: ${title}`}>
+                            <img src={slideSrc(piece.folder, n)} alt={many ? `${title} (${i + 1}/${numbers.length})` : title} loading="lazy" width="1080" height="1350" />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                    {many && (
+                      <>
+                        <button class="arrow arrow--prev" type="button" data-step="-1" aria-label={ui.prev}>‹</button>
+                        <button class="arrow arrow--next" type="button" data-step="1" aria-label={ui.next}>›</button>
+                        <span class="count" data-count>1 / {numbers.length}</span>
+                      </>
+                    )}
+                  </div>
+                  <h3>{title}</h3>
+                  {many && <p>{numbers.length} {ui.slides}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+    <p class="credits">{s.clients} {designClients.join(' · ')}</p>
+  </div>
+
+  <dialog class="zoom" aria-label={s.zoom}>
+    <img alt="" />
+    <button class="zoom-btn zoom-close" type="button" aria-label={t[lang].modal.close}>✕</button>
+    <button class="zoom-btn zoom-prev" type="button" data-zoom-step="-1" aria-label={ui.prev}>‹</button>
+    <button class="zoom-btn zoom-next" type="button" data-zoom-step="1" aria-label={ui.next}>›</button>
+  </dialog>
+</main>
+
+<style>
+  .series-list {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-24);
+  }
+  .group {
+    padding-block: var(--space-12);
+  }
+  .group h2 {
+    font-size: 1.875rem;
+  }
+  .pieces {
+    display: grid;
+    align-items: start;
+    gap: var(--space-8) var(--space-6);
+    margin-top: var(--space-6);
+  }
+  .pieces--carruseles {
+    grid-template-columns: 1fr;
+  }
+  .pieces--posts {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6) var(--space-4);
+  }
+  @media (min-width: 620px) {
+    .pieces--carruseles {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 880px) {
+    .pieces--posts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .piece {
+    min-width: 0;
+  }
+  .piece h3 {
+    margin-top: var(--space-3);
+    font-size: 1rem;
+  }
+  .piece p {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .track > li {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+  .track button {
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+  }
+  .track img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .arrow,
+  .zoom-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--surface-raised);
+    color: var(--ink);
+    font-size: 1.375rem;
+    line-height: 1;
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.5);
+  }
+  /* En oscuro van claros: si no, se pierden sobre las piezas y el fondo */
+  :global(:root[data-theme='dark']) .arrow,
+  :global(:root[data-theme='dark']) .zoom-btn {
+    background-color: #f5f1e8;
+    color: #2e2a24;
+  }
+  .arrow {
+    position: absolute;
+    top: calc(50% - 20px);
+  }
+  .arrow:disabled,
+  .zoom-btn:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .arrow--prev {
+    left: var(--space-2);
+  }
+  .arrow--next {
+    right: var(--space-2);
+  }
+  .count {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: rgb(23 19 27 / 0.75);
+    color: #fff;
+    font-size: 0.75rem;
+  }
+  .credits {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .zoom {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: 94vw;
+    max-height: 94vh;
+  }
+  .zoom::backdrop {
+    background: rgb(23 19 27 / 0.9);
+  }
+  .zoom img {
+    max-width: 94vw;
+    max-height: 92vh;
+    border-radius: 8px;
+  }
+  .zoom-btn {
+    position: fixed;
+  }
+  .zoom-close {
+    top: var(--space-4);
+    right: var(--space-4);
+    font-size: 1rem;
+  }
+  .zoom-prev,
+  .zoom-next {
+    top: calc(50% - 20px);
+  }
+  .zoom-prev {
+    left: var(--space-3);
+  }
+  .zoom-next {
+    right: var(--space-3);
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.zoom')!;
+  const big = dialog.querySelector('img')!;
+  const zoomSteps = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-zoom-step]'));
+  let images: HTMLImageElement[] = [];
+  let current = 0;
+
+  function show(i: number) {
+    current = Math.max(0, Math.min(images.length - 1, i));
+    big.src = images[current].src;
+    big.alt = images[current].alt;
+    zoomSteps.forEach((b) => {
+      const to = current + Number(b.dataset.zoomStep);
+      b.disabled = to < 0 || to >= images.length;
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-piece]').forEach((piece) => {
+    const track = piece.querySelector<HTMLElement>('[data-track]')!;
+    const count = piece.querySelector<HTMLElement>('[data-count]');
+    const arrows = Array.from(piece.querySelectorAll<HTMLButtonElement>('[data-step]'));
+    const own = Array.from(track.querySelectorAll('img'));
+    const index = () => Math.round(track.scrollLeft / (track.clientWidth || 1));
+
+    function paint() {
+      const i = index();
+      if (count) count.textContent = `${i + 1} / ${own.length}`;
+      arrows.forEach((a) => (a.disabled = Number(a.dataset.step) < 0 ? i === 0 : i === own.length - 1));
+    }
+    track.addEventListener('scroll', paint, { passive: true });
+    arrows.forEach((a) =>
+      a.addEventListener('click', () =>
+        track.scrollTo({ left: (index() + Number(a.dataset.step)) * track.clientWidth, behavior: 'smooth' })
+      )
+    );
+    paint();
+
+    piece.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        images = own;
+        show(Number(btn.dataset.zoom));
+        dialog.showModal();
+      })
+    );
+  });
+
+  zoomSteps.forEach((b) => b.addEventListener('click', () => show(current + Number(b.dataset.zoomStep))));
+  // La cruz, el fondo o la imagen cierran (Esc tambien); las flechas no
+  dialog.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-zoom-step]')) dialog.close();
+  });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+</script>

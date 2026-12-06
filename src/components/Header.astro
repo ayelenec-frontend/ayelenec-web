@@ -18,14 +18,14 @@ const base = lang === 'en' ? '/en/' : '/';
       <ThemeToggle />
     </div>
 
-    <a class="brand" href={`${base}#top`} aria-label={`${site.name}, inicio`}>{site.name}</a>
+    <a class="brand" href={`${base}#top`} aria-label={lang === 'en' ? `${site.name}, home` : `${site.name}, inicio`}>{site.name}</a>
 
     <button class="burger" type="button" aria-label={s.menu.open} aria-expanded="false" aria-controls="mobile-menu" data-burger>
       <span></span><span></span><span></span>
     </button>
 
     <div class="header-bar">
-      <nav class="nav" aria-label="Principal">
+      <nav class="nav" aria-label={lang === 'en' ? 'Main' : 'Principal'}>
         {s.nav.map((item) => <a href={`${base}${item.href}`}>{item.label}</a>)}
       </nav>
       <div class="header-actions">
@@ -69,8 +69,7 @@ const base = lang === 'en' ? '/en/' : '/';
     z-index: 100;
     color: #f2ece0;
     background-color: transparent;
-    border-bottom: 1px solid transparent;
-    transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease),
+    transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease),
       color 0.3s var(--ease);
   }
 
@@ -78,7 +77,7 @@ const base = lang === 'en' ? '/en/' : '/';
   .site-header.is-solid {
     color: var(--ink);
     background-color: var(--surface);
-    border-bottom-color: var(--line);
+    box-shadow: 0 10px 24px -20px rgb(46 42 36 / 0.5);
   }
 
   /* En claro el hero es claro, asi que el texto del header va oscuro */

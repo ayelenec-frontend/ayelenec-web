@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ContactModal from '../../components/ContactModal.astro';
+import WebWork from '../../components/WebWork.astro';
+import { site } from '../../data/site';
+---
+
+<BaseLayout title={`Diseño web · ${site.name}`} description="Rediseños y mejora continua de sitios institucionales y tiendas en línea.">
+  <Header />
+  <WebWork />
+  <Footer />
+  <ContactModal />
+</BaseLayout>

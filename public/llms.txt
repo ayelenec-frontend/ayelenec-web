@@ -12,7 +12,7 @@ Portfolio bilingüe: la versión en español está en la raíz y la versión en 
 ## Servicios
 
 - Diseño UX/UI: investigación, arquitectura de información, wireframes y prototipos en Figma
-- Diseño y desarrollo web: sitios institucionales y e-commerce en WordPress, Webflow o Shopify
+- Diseño y desarrollo web: sitios institucionales y e-commerce en WordPress o Shopify
 - Diseño gráfico: identidad visual y piezas para redes y campañas
 - Producto no-code: MVPs y herramientas internas con no-code e IA
 

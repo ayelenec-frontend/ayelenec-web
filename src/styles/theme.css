@@ -102,9 +102,9 @@
 :root,
 :root[data-theme='light'] {
   /* Paleta "ilustracion naturalista" */
-  --surface: #E6DCC6;        /* Nube */
-  --surface-raised: #F1EADB; /* elevado (tarjetas) */
-  --surface-sunken: #D3CAB3; /* Pergamino (bandas) */
+  --surface: #F5F1E8;        /* Blanco hueso (antes #E6DCC6, en prueba) */
+  --surface-raised: #FDFBF6; /* elevado (tarjetas) */
+  --surface-sunken: #E9E3D4; /* Pergamino (bandas) */
   --ink: #2E2A24;            /* Tinta */
   --ink-muted: #7A6656;      /* Plumaje */
   --text-body: #2E2A24;      /* texto de cuerpo (parrafos): tinta, oscuro */
@@ -601,6 +601,9 @@ strong {
   --dd-hover: #efe4d0;
   --dd-ring: #6e4a4f;
 }
+:root:not([data-theme='dark']) #contacto .select-wrap {
+  --dd-bg: var(--surface);
+}
 .select-wrap .select-chevron {
   color: #7a6f5f;
 }
@@ -686,6 +689,12 @@ strong {
   opacity: 0.6;
 }
 
+/* Tema claro: blanco hueso parejo, sin grano que lo oscurezca */
+:root:not([data-theme='dark']) :is(#servicios, #proyectos, #proceso, #contacto)::before,
+:root:not([data-theme='dark']) .process::after {
+  display: none;
+}
+
 /* Grano claro + hojas botanicas apenas visibles en las bandas oscuras */
 .process::before,
 .contact::before,
@@ -698,15 +707,13 @@ strong {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url('/hero/botanica.jpg') center / cover no-repeat;
+  background: url('/hero/flores.webp') center / cover no-repeat;
   opacity: 0.07;
   mix-blend-mode: screen;
 }
 /* Banner de Sobre mi: el color de fondo manda; las hojas se insinuan encima */
 .about-banner::before {
-  background: url('/hero/botanica.jpg') center / cover no-repeat;
-  opacity: 0.55;
-  mix-blend-mode: multiply;
+  display: none;
 }
 .about-banner::after {
   content: '';

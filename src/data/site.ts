@@ -69,7 +69,7 @@ export const hero = {
   // El titulo se arma en el componente para resaltar "intención" en cursiva plume.
   titleLead: 'Interfaces claras, diseñadas con ',
   titleAccent: 'intención',
-  lead: 'Diseño interfaces claras para productos digitales y sitios web. Acompaño a marcas y equipos desde la investigación hasta la entrega en Figma, WordPress, Shopify o Webflow.',
+  lead: 'Diseño interfaces claras para productos digitales y sitios web. Acompaño a marcas y equipos desde la investigación hasta la entrega en Figma, WordPress o Shopify.',
   scope: 'AR · CL · ES · Remoto',
 } as const;
 
@@ -85,7 +85,7 @@ export const services: Service[] = [
     number: '02',
     title: 'Diseño y desarrollo web',
     description: 'Sitios institucionales y e-commerce.',
-    tools: ['WordPress', 'Elementor', 'Webflow', 'Shopify', 'WooCommerce'],
+    tools: ['WordPress', 'Elementor', 'Shopify', 'WooCommerce'],
   },
   {
     number: '03',
@@ -142,7 +142,6 @@ export const about = {
     'Elementor',
     'WooCommerce',
     'Shopify',
-    'Webflow',
     'Bubble',
     'Lovable',
     'Supabase',

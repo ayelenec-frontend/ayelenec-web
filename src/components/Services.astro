@@ -1,5 +1,6 @@
 ---
 import { getLang, t } from '../i18n';
+import { mark, box } from '../lib/ig';
 
 const lang = getLang(Astro.url);
 const s = t[lang].services;
@@ -17,15 +18,15 @@ const labels =
 <section class="section services" id="servicios">
   <div class="container">
     <div class="services-head">
-      <h2>{s.head}</h2>
+      <h2 set:html={mark(s.head, s.headWord, box)} />
       <p class="services-lead">{s.lead}</p>
     </div>
 
     <div class="sv" data-sv>
-      <ul class="sv-track" data-sv-track tabindex="0" role="group" aria-roledescription="carrusel" aria-label={labels.group}>
+      <div class="sv-track" data-sv-track tabindex="0" role="group" aria-roledescription="carrusel" aria-label={labels.group}>
         {
           items.map((item, i) => (
-            <li class={`service-card service-card--${i + 1}`}>
+            <div class={`service-card service-card--${i + 1}`}>
               <span class="service-num">{item.number}</span>
 
               <div class="service-art" aria-hidden="true">
@@ -99,10 +100,10 @@ const labels =
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
               </div>
-            </li>
+            </div>
           ))
         }
-      </ul>
+      </div>
 
       <div class="sv-controls">
         <button class="sv-nav" type="button" aria-label={labels.prev} data-sv-prev>
@@ -150,8 +151,8 @@ const labels =
     --gap: var(--space-4);
     display: flex;
     gap: var(--gap);
-    margin-block: -8px; /* aire para el movimiento al pasar el mouse */
-    padding-block: 8px;
+    margin-block: -8px -28px; /* aire para el movimiento al pasar el mouse y la sombra */
+    padding-block: 8px 28px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -409,6 +410,11 @@ const labels =
     .service-card:hover {
       transform: none;
     }
+  }
+
+  /* Tema claro: la seccion va sobre blanco hueso y las tarjetas se separan con sombra */
+  :global(:root:not([data-theme='dark'])) .service-card {
+    box-shadow: 0 18px 36px -22px rgb(46 42 36 / 0.45);
   }
 </style>
 

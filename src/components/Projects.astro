@@ -5,16 +5,26 @@
 import { projects, kindLabel } from '../data/projects';
 import { getLang, t } from '../i18n';
 
+interface Props {
+  /** Sin encabezado propio, para usarlo dentro de la pagina de diseño web */
+  bare?: boolean;
+}
+
+const { bare = false } = Astro.props;
 const lang = getLang(Astro.url);
 const s = t[lang].projects;
 ---
 
-<section class="section" id="proyectos">
+<section class="section carousel-section" id={bare ? 'carrusel' : 'proyectos'}>
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">{s.eyebrow}</span>
-      <h2>{s.head}</h2>
-    </div>
+    {
+      !bare && (
+        <div class="section-head">
+          <span class="eyebrow">{s.eyebrow}</span>
+          <h2>{s.head}</h2>
+        </div>
+      )
+    }
 
     <div
       class="pc"
@@ -107,7 +117,7 @@ const s = t[lang].projects;
 
 <style>
   /* Las tarjetas fuera de vista (invisibles) no deben estirar el ancho de la pagina */
-  #proyectos {
+  .carousel-section {
     overflow-x: clip;
   }
 
