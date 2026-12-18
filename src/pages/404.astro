@@ -1,41 +1,48 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogShell from '../figma/BlogShell.astro';
 import { site } from '../data/site';
 ---
 
-<BaseLayout title={`Página no encontrada · ${site.name}`} description="La página que buscás no existe.">
-  <main id="contenido" class="notfound">
-    <div class="container">
-      <span class="eyebrow">Error 404</span>
-      <h1>Esta página no existe.</h1>
-      <p>Puede que el enlace esté roto o que la página se haya movido.</p>
-      <a class="btn btn-primary" href="/">Volver al inicio</a>
-    </div>
+<BlogShell title={`Página no encontrada · ${site.name}`} description="La página que buscás no existe.">
+  <main id="contenido" class="notfound blog-dots">
+    <div class="lab">Error 404</div>
+    <h1>
+      Esta página <span class="mark">no existe.<span class="sel" aria-hidden="true" style="inset:0 -8px"><i></i><i></i><i></i><i></i></span></span>
+    </h1>
+    <p>Puede que el enlace esté roto o que la página se haya movido.</p>
+    <a class="btn" href="/">Volver al inicio</a>
   </main>
-</BaseLayout>
+</BlogShell>
 
 <style>
   .notfound {
-    min-height: 80vh;
-    display: flex;
-    align-items: center;
-  }
-
-  .notfound .container {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-4);
+    align-items: center;
+    gap: 24px;
+    padding: 88px 32px 128px;
+    text-align: center;
   }
-
+  .notfound .lab {
+    color: var(--mute);
+  }
   .notfound h1 {
-    font-size: clamp(2.5rem, 7vw, 4rem);
-    margin-top: var(--space-2);
+    font-weight: 800;
+    font-size: clamp(40px, 5.2vw, 76px);
+    line-height: 1.05;
   }
-
+  .mark {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.1em;
+    color: var(--accent);
+  }
   .notfound p {
-    color: var(--text-body);
-    font-size: 1.1875rem;
-    margin-bottom: var(--space-4);
+    color: var(--mute);
+    font-size: 19px;
+  }
+  .notfound .btn {
+    background: var(--maroon);
+    color: #fcfbf9;
   }
 </style>
