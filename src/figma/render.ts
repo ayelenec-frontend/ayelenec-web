@@ -5,6 +5,7 @@ import web from './web.html?raw';
 import grafico from './grafico.html?raw';
 import cookies from './cookies.html?raw';
 import { site } from '../data/site';
+import { popup } from './popup';
 import { t, type Lang } from '../i18n';
 
 const CLARITY_ID = 'zgn29u60lh';
@@ -107,7 +108,7 @@ if(location.hash==='#escribime'){var b=document.querySelector('header a.btn');if
     .replaceAll('data-cp="rejected"', 'data-cp="denied"')
     .replaceAll("v==='accepted'", "v==='granted'")
     .replaceAll("v==='rejected'", "v==='denied'")
-    .replace('</body>', () => `${tail}\n</body>`);
+    .replace('</body>', () => `${page === 'index' ? '' : popup}${tail}\n</body>`);
 
   return out;
 }
