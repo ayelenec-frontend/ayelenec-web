@@ -1,6 +1,13 @@
 /* ES/EN del concepto. El español es el texto de la página; acá están las versiones en inglés. */
 (function () {
   var D = {
+    '© 2026 Ayelen Caceres / Diseño UX/UI / Web': '© 2026 Ayelen Caceres / UX/UI Design / Web',
+    'Tienda online de vinos y licores La Butiq': 'La Butiq wine and spirits online store',
+    'Sitio web del Hotel Termas Chillán': 'Hotel Termas Chillán website',
+    'Sitio web de YoProfe para docentes y colegios': 'YoProfe website for teachers and schools',
+    'Carrusel para redes del mes del respeto por las gallinas': 'Social carousel for the month of respect for hens',
+    'Carrusel para redes sobre los pulpos': 'Social carousel about octopuses',
+    'Pieza para redes sobre David Attenborough': 'Social media piece about David Attenborough',
     'No se pudo enviar. Probá de nuevo o escribime a hola@ayelenec.com.': 'Could not send. Try again or write to hola@ayelenec.com.',
     'Ayelen Caceres — concepto estética Figma': 'Ayelen Caceres — Figma-style concept',
     'Diseño web · Ayelen Caceres — estética Figma': 'Web design · Ayelen Caceres — Figma style',

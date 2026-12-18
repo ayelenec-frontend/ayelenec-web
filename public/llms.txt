@@ -8,6 +8,9 @@ Portfolio bilingüe: la versión en español está en la raíz y la versión en 
 
 - [Portfolio en español](https://ayelenec.com/): servicios, proceso, proyectos, sobre mí y contacto
 - [Portfolio in English](https://ayelenec.com/en/): same content in English
+- [Diseño web](https://ayelenec.com/proyectos/web/): casos de sitios institucionales y tiendas en línea
+- [Diseño gráfico](https://ayelenec.com/proyectos/grafico/): piezas para redes y campañas
+- [Blog](https://ayelenec.com/blog/): notas sobre UX, diseño web y datos
 
 ## Servicios
 

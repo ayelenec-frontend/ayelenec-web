@@ -12,6 +12,6 @@ const posts = (await getCollection('blog', (e) => e.data.lang === lang && !e.dat
 );
 ---
 
-<BlogShell title={`${s.title} · ${site.name}`} description={s.intro}>
+<BlogShell noindex={posts.length === 0} title={`${s.title} · ${site.name}`} description={s.intro}>
   <BlogList posts={posts} lang={lang} />
 </BlogShell>

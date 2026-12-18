@@ -24,12 +24,12 @@ const meta: Record<Page, Record<Lang, [string, string]>> = {
     en: [t.en.seo.title, t.en.seo.description],
   },
   web: {
-    es: [`Diseño web · ${site.name}`, 'Rediseños y mejora continua de sitios institucionales y tiendas en línea.'],
-    en: [`Web design · ${site.name}`, 'Redesigns and ongoing improvement of company websites and online stores.'],
+    es: [`Diseño y rediseño web en WordPress y Shopify · ${site.name}`, 'Rediseños y mejora continua de sitios institucionales y tiendas en línea: hotelería, vinos, educación, logística y más. Mirá los casos.'],
+    en: [`WordPress and Shopify web design and redesign · ${site.name}`, 'Redesigns and ongoing improvement of company websites and online stores: hospitality, wine, education, logistics and more. See the cases.'],
   },
   grafico: {
-    es: [`Diseño gráfico · ${site.name}`, 'Piezas para redes sociales, carruseles y campañas.'],
-    en: [`Graphic design · ${site.name}`, 'Social media pieces, carousels and campaigns.'],
+    es: [`Diseño gráfico para redes y campañas · ${site.name}`, 'Carruseles, publicaciones y campañas para redes sociales, con foco en que el mensaje se entienda rápido. Mirá las piezas.'],
+    en: [`Graphic design for social media and campaigns · ${site.name}`, 'Carousels, posts and campaigns for social media, designed so the message is understood quickly. See the pieces.'],
   },
   cookies: {
     es: [`Política de cookies y privacidad · ${site.name}`, 'Qué cookies usa este sitio, para qué sirven y cómo cambiar tu decisión.'],
@@ -39,6 +39,38 @@ const meta: Record<Page, Record<Lang, [string, string]>> = {
 
 const localize = (path: string, lang: Lang) => (lang === 'en' ? '/en' + path : path);
 
+function structuredData(page: Page, lang: Lang, pageUrl: string, title: string): string {
+  const root = new URL('/', site.url).href;
+  const person = {
+    '@type': 'Person',
+    '@id': `${root}#person`,
+    name: site.name,
+    jobTitle: lang === 'en' ? site.roleEn : site.role,
+    url: root,
+    image: new URL('/ayelen.webp', root).href,
+    email: `mailto:${site.email}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Resistencia', addressRegion: 'Chaco', addressCountry: 'AR' },
+    sameAs: site.social.map((l) => l.href),
+  };
+  const graph =
+    page === 'index'
+      ? [
+          { '@type': 'WebSite', '@id': `${root}#website`, url: root, name: site.name, inLanguage: ['es', 'en'], publisher: { '@id': person['@id'] } },
+          person,
+          { '@type': 'ProfessionalService', '@id': `${root}#service`, name: site.name, url: root, image: person.image, founder: { '@id': person['@id'] }, address: person.address, areaServed: ['AR', 'CL', 'ES'] },
+        ]
+      : [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Inicio', item: new URL(localize('/', lang), root).href },
+              { '@type': 'ListItem', position: 2, name: title.split(' · ')[0], item: pageUrl },
+            ],
+          },
+        ];
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+}
+
 export function render(page: Page, lang: Lang = 'es'): Response {
   return new Response(renderHtml(page, lang), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
@@ -47,7 +79,9 @@ export function renderHtml(page: Page, lang: Lang, customHead?: string): string 
   const { html, path } = pages[page];
   const [title, description] = meta[page][lang];
   const url = (p: string, l: Lang) => new URL(localize(p, l), site.url).href;
-  const image = new URL(site.ogImage, site.url).href;
+  const own = page === 'web' || page === 'grafico';
+  const image = new URL(own ? `/og-${page}.png` : site.ogImage, site.url).href;
+  const ld = structuredData(page, lang, url(path, lang), title);
 
   const head = `<title>${title}</title>
 <meta name="description" content="${description}">
@@ -64,6 +98,10 @@ export function renderHtml(page: Page, lang: Lang, customHead?: string): string 
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${url(path, lang)}">
 <meta property="og:image" content="${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'es_AR'}">
+<script type="application/ld+json">${ld}</script>
 <meta name="twitter:card" content="summary_large_image">
 <script>window.ALT_PATH=${JSON.stringify(localize(path, lang === 'en' ? 'es' : 'en'))};window.WEB3FORMS_KEY=${JSON.stringify(site.web3formsKey)}</script>`;
 

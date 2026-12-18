@@ -14,7 +14,7 @@ const lang = getLang(Astro.url);
 const { Content } = await post.render();
 ---
 
-<BlogShell title={post.data.title} description={post.data.description}>
+<BlogShell published={post.data.pubDate} image={`/og-blog-${post.slug}.png`} title={post.data.title} description={post.data.description}>
   <BlogArticle post={post} lang={lang}>
     <Content />
   </BlogArticle>

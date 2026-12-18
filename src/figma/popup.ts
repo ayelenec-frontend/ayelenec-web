@@ -12,7 +12,7 @@ export const popup = `<style>
 <button type="button" class="x" aria-label="Cerrar">×</button>
 <form novalidate>
 <div class="lab" style="color:var(--accent)">Escribime</div>
-<h2 id="es-title" class="hd" style="margin:8px 0;font-size:36px;line-height:1.05">Conversemos.</h2>
+<div id="es-title" class="hd" style="margin:8px 0;font-size:36px;line-height:1.05">Conversemos.</div>
 <p style="margin:0 0 20px;color:var(--mute);font-size:15px">Contame sobre tu proyecto y te respondo en menos de 48 horas.</p>
 <div class="campo"><label for="es-nombre">Nombre</label><input class="fi" id="es-nombre" name="name" type="text" required autocomplete="name"></div>
 <div class="campo"><label for="es-email">Email</label><input class="fi" id="es-email" name="email" type="email" required autocomplete="email"></div>

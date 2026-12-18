@@ -8,14 +8,45 @@ import { altPath, getLang } from '../i18n';
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
+  image?: string;
+  published?: Date;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false, image = site.ogImage, published } = Astro.props;
 const lang = getLang(Astro.url);
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const pageUrl = new URL(Astro.url.pathname.replace(/\/?$/, '/'), site.url).href;
+const home = new URL(lang === 'en' ? '/en/' : '/', site.url).href;
+const crumbs = [
+  { name: lang === 'en' ? 'Home' : 'Inicio', item: home },
+  { name: 'Blog', item: new URL('blog/', home).href },
+  ...(published ? [{ name: title, item: pageUrl }] : []),
+];
+const author = { '@type': 'Person', '@id': `${site.url.replace(/\/$/, '')}/#person`, name: site.name, url: site.url };
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) },
+    ...(published
+      ? [{ '@type': 'BlogPosting', headline: title, description, url: pageUrl, image: new URL(image, site.url).href, datePublished: published.toISOString(), dateModified: published.toISOString(), inLanguage: lang, author, publisher: author }]
+      : []),
+  ],
+}).replace(/</g, '\\u003c');
+
 const head = `<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="robots" content="noindex">
+${noindex ? '<meta name="robots" content="noindex">' : ''}
+<link rel="canonical" href="${pageUrl}">
+<meta property="og:type" content="${published ? 'article' : 'website'}">
+<meta property="og:site_name" content="${site.name}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${pageUrl}">
+<meta property="og:image" content="${new URL(image, site.url).href}">
+<meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'es_AR'}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${ld}</script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
