@@ -1,15 +1,5 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Header from '../../../components/Header.astro';
-import Footer from '../../../components/Footer.astro';
-import ContactModal from '../../../components/ContactModal.astro';
-import WebWork from '../../../components/WebWork.astro';
-import { site } from '../../../data/site';
----
+import { render } from '../../../figma/render';
 
-<BaseLayout title={`Web design · ${site.name}`} description="Website redesigns and ongoing support for corporate sites and online stores.">
-  <Header />
-  <WebWork />
-  <Footer />
-  <ContactModal />
-</BaseLayout>
+return render('web', 'en');
+---

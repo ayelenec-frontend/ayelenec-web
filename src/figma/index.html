@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<title>Ayelen Caceres — concepto estética Figma</title>
+
+<style>
+@font-face{font-family:"Adwaita Sans";font-weight:200 800;src:url(/fonts/adwaita-sans-Regular.ttf) format("truetype")}
+:root{--bg:#fcfbf9;--card:#ffffff;--soft:#f1e4e7;--soft2:#f7eef1;--pink:#ebd3d9;--bluesoft:#dce5f2;--maroon:#5c1f2e;--g1:#ece9ea;--g2:#d9d4d6;--g3:#cfc9cc;--g4:#e3dfe0;--line:#e3d3d8;--line2:#d9c1c9;--line3:#eadde1;--ink:#1e1620;--mute:#54405c;--mute2:#6b5a70;--accent:#5c1f2e;--accentline:#5c1f2e;--dot1:#d4c4cb;--dot2:#d9c1c9;--dot3:#e0cbd2}
+:root[data-theme=dark]{--bg:#17101a;--card:#241a28;--soft:#2d2030;--soft2:#271c2b;--pink:#4b2b39;--bluesoft:#26334d;--maroon:#8a2d47;--g1:#30263a;--g2:#3a3040;--g3:#4a3e50;--g4:#3a3040;--line:#3b2a40;--line2:#4a3550;--line3:#33243a;--ink:#f1e4e7;--mute:#b9a6c0;--mute2:#a893b0;--accent:#e7a9b8;--accentline:#b5526b;--dot1:#2d2231;--dot2:#34263a;--dot3:#2f2335;color-scheme:dark}
+html{background:var(--bg);scroll-behavior:smooth}
+html.theming *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+:root[data-theme=dark] [style*="background:#9db3d3"]{color:#1e1620!important}
+:root[data-theme=dark] header .btn{background:#fcfbf9!important;color:#1e1620!important}
+:root[data-theme=dark] svg[stroke="#5c1f2e"],:root[data-theme=dark] svg [stroke="#5c1f2e"]{stroke:#e7a9b8}
+:root[data-theme=dark] svg[fill="#5c1f2e"],:root[data-theme=dark] svg [fill="#5c1f2e"]{fill:#e7a9b8}
+:root[data-theme=dark] header{box-shadow:0 0 0 1px #3b2a40}
+:root[data-theme=dark] img{filter:brightness(.92)}
+body{margin:0}
+.root{width:100%;overflow:hidden;color:var(--ink);font:400 16px/1.6 "Adwaita Sans",Arial,sans-serif;background:var(--bg)}
+.root *{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accentline);outline-offset:3px}
+.hd{font-weight:800;letter-spacing:-.04em}
+.lab{font:700 12px/16px "Adwaita Sans",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.sart{height:160px;display:flex;align-items:center;justify-content:center}.sart svg{display:block;width:100%;max-width:250px;height:auto}
+.sart .sart-ic{max-width:130px;stroke:var(--hi);stroke-width:2;fill:none}.sart .sart-code{max-width:130px;stroke-width:6}
+.sart .icon-handle{stroke-width:2;opacity:.7}.sart .icon-fill{fill:var(--hi);stroke:none}
+.sart .art-screen,.sart .art-window{fill:color-mix(in srgb,currentColor 7%,transparent);stroke:color-mix(in srgb,currentColor 28%,transparent);stroke-width:1.5}
+.sart .art-screen--hi{fill:color-mix(in srgb,currentColor 14%,transparent);stroke:var(--hi);stroke-width:2}
+.sart .art-bar{fill:color-mix(in srgb,currentColor 12%,transparent)}.sart .art-dot{fill:color-mix(in srgb,currentColor 40%,transparent)}
+.sart .art-line{fill:color-mix(in srgb,currentColor 24%,transparent)}.sart .art-line--t{fill:color-mix(in srgb,currentColor 55%,transparent)}.sart .art-line--hi{fill:color-mix(in srgb,currentColor 65%,transparent)}
+.sart .art-block{fill:color-mix(in srgb,currentColor 18%,transparent)}.sart .art-block--hi,.sart .art-btn,.sart .art-cursor,.sart .art-sun{fill:var(--hi)}
+.sart .art-link{stroke:var(--hi);stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round;fill:none}
+.sart.luz .art-window,.sart.luz .art-screen{fill:rgba(255,255,255,.72);stroke:#fff}
+.sart.luz .art-bar{fill:#fff}.sart.luz .art-dot{fill:#9db3d3}
+.sart.luz .art-line{fill:#d3deef}.sart.luz .art-line--t{fill:#9db3d3}.sart.luz .art-block{fill:#dce5f2}
+.sart.luz .art-block--hi{fill:#ebd3d9}.sart.luz .art-sun{fill:#fff}
+.svc{display:flex;flex-direction:column}.svc>article{flex:1}
+.svc>article{box-shadow:0 16px 34px -24px rgba(30,22,32,.45)}
+.sart.luz .art-screen--hi{fill:#fff;stroke:#9db3d3;stroke-width:2.5}
+.sart:not(.luz) .art-window,.sart:not(.luz) .art-screen{fill:color-mix(in srgb,currentColor 14%,transparent);stroke:color-mix(in srgb,currentColor 70%,transparent);stroke-width:2}
+.sart:not(.luz) .art-screen--hi{fill:color-mix(in srgb,currentColor 24%,transparent);stroke:var(--hi);stroke-width:2.5}
+.sart:not(.luz) .art-bar{fill:color-mix(in srgb,currentColor 32%,transparent)}.sart:not(.luz) .art-dot{fill:#fcfbf9}
+.sart:not(.luz) .art-line{fill:color-mix(in srgb,currentColor 62%,transparent)}.sart:not(.luz) .art-line--t,.sart:not(.luz) .art-line--hi{fill:#fcfbf9}
+.sart:not(.luz) .art-block{fill:color-mix(in srgb,currentColor 40%,transparent)}.sart:not(.luz) .art-block--hi,.sart:not(.luz) .art-btn{fill:var(--hi)}
+.nl{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-weight:600;font-size:15px;color:#fcfbf9}
+.nl .sel,.nl .sel::before,.nl .sel::after{transition:opacity .18s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.nl .sel{transform:scale(.9)}.nl:hover .sel,.nl:focus-visible .sel{transform:none}
+.nl .sel::before,.nl .sel::after{display:none}
+.nl.on::after{content:"";position:absolute;left:16px;right:16px;bottom:5px;height:2px;border-radius:2px;background:#ebd3d9;transition:opacity .2s}
+.nl.on:hover::after{opacity:0}
+.so{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:transform .2s}.so:hover{transform:translateY(-3px)}
+.fl3{color:#fcfbf9;font-size:15px;opacity:.85}.fl3:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.lang-switch{position:relative;display:inline-block;width:64px;height:30px;flex:none;border-radius:999px;background:rgba(252,251,249,.14);cursor:pointer}
+.lang-switch input,.theme-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:5}
+.lang-track{position:relative;display:flex;width:100%;height:100%}
+.lang-thumb{position:absolute;top:3px;left:3px;width:calc(50% - 3px);height:calc(100% - 6px);border-radius:999px;background:#fcfbf9;transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:0}
+.lang-opt{position:relative;z-index:1;flex:1;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;letter-spacing:.08em;color:#d8c9d2;transition:color .4s cubic-bezier(.2,.8,.2,1)}
+.lo-es{color:#1e1620}
+.lang-switch input:checked + .lang-track .lang-thumb{transform:translateX(100%)}
+.lang-switch input:checked + .lang-track .lo-es{color:#d8c9d2}
+.lang-switch input:checked + .lang-track .lo-en{color:#1e1620}
+.lang-switch input:focus-visible + .lang-track,.theme-switch input:focus-visible + .slider{outline:2px solid #9db3d3;outline-offset:2px;border-radius:999px}
+.theme-switch{position:relative;display:inline-block;width:56px;height:30px;flex:none}
+.slider{position:absolute;inset:0;border-radius:999px;background:#8197c9;transition:background-color .4s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.sun-moon{position:absolute;height:22px;width:22px;left:4px;bottom:4px;border-radius:50%;background:#f2ce73;box-shadow:0 0 0 3px rgba(242,206,115,.3);transition:transform .4s cubic-bezier(.2,.8,.2,1),background-color .4s cubic-bezier(.2,.8,.2,1)}
+.slider svg{position:absolute;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.moon-dot{opacity:0;fill:#a99cb5;z-index:4}.md1{left:10px;top:3px;width:6px;height:6px}.md2{left:2px;top:10px;width:10px;height:10px}.md3{left:16px;top:18px;width:3px;height:3px}
+.light-ray{z-index:-1;fill:#fff;opacity:.12}.lr1{left:-8px;top:-8px;width:38px;height:38px}.lr2{left:-50%;top:-50%;width:48px;height:48px}.lr3{left:-18px;top:-18px;width:52px;height:52px}
+.cloud-d,.cloud-l{animation:cmove 6s infinite}.cloud-d{fill:rgba(255,255,255,.5);animation-delay:1s}.cloud-l{fill:rgba(255,255,255,.85)}
+.c1{left:30px;top:15px;width:24px}.c2{left:42px;top:11px;width:12px}.c3{left:22px;top:22px;width:18px}.c4{left:34px;top:19px;width:24px}.c5{left:46px;top:14px;width:12px}.c6{left:26px;top:25px;width:18px}
+@keyframes cmove{0%{transform:translateX(0)}40%{transform:translateX(4px)}80%{transform:translateX(-4px)}100%{transform:translateX(0)}}
+.stars{position:absolute;inset:0;transform:translateY(-32px);opacity:0;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.star{fill:#f7f9ec;animation:twk 2s infinite}.s1{width:18px;top:2px;left:3px;animation-delay:.3s}.s2{width:6px;top:14px;left:3px}.s3{width:11px;top:18px;left:9px;animation-delay:.6s}.s4{width:16px;top:0;left:16px;animation-delay:1.3s}
+@keyframes twk{0%{transform:scale(1)}40%{transform:scale(1.2)}80%{transform:scale(.8)}100%{transform:scale(1)}}
+.theme-switch input:checked + .slider{background:#1c1726}
+.theme-switch input:checked + .slider .sun-moon{transform:translateX(26px);background:#f4f2e6;box-shadow:0 0 0 3px rgba(244,242,230,.18)}
+.theme-switch input:checked + .slider .moon-dot{opacity:1}
+.theme-switch input:checked + .slider .stars{transform:none;opacity:1}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font-weight:700;font-size:16px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:active{transform:scale(.98)}
+.sel{position:absolute;border:2px solid #5c1f2e;pointer-events:none}
+.sel i{position:absolute;width:10px;height:10px;background:var(--card);border:1.5px solid #5c1f2e;border-radius:2px}
+.sel i:nth-child(1){left:-6px;top:-6px}.sel i:nth-child(2){right:-6px;top:-6px}.sel i:nth-child(3){left:-6px;bottom:-6px}.sel i:nth-child(4){right:-6px;bottom:-6px}
+.sel b,.sel::before{letter-spacing:0}
+.sel b{position:absolute;padding:2px 8px;background:var(--maroon);color:#fcfbf9;border-radius:4px;font:700 12px/18px "Adwaita Sans",sans-serif;white-space:nowrap}
+.hv .sel{opacity:0;transition:opacity .15s;border:1px solid #0d99ff;border-radius:0!important}
+.hv:hover .sel,.hv:focus-visible .sel{opacity:1}
+.slab{transition:opacity .15s}div:has(> .hv:hover) > .slab,div:has(> .hv:focus-visible) > .slab{opacity:0}
+.hv .sel i{width:8px;height:8px;border:1px solid #0d99ff;border-radius:0;background:var(--card)}
+.hv .sel i:nth-child(1){left:-5px;top:-5px}.hv .sel i:nth-child(2){right:-5px;top:-5px}.hv .sel i:nth-child(3){left:-5px;bottom:-5px}.hv .sel i:nth-child(4){right:-5px;bottom:-5px}
+.hv .sel::before{content:attr(data-n);position:absolute;left:-1px;top:-23px;color:#0d99ff;font:500 12px/16px "Adwaita Sans",Arial,sans-serif;white-space:nowrap}
+.hv .sel::after{content:"";position:absolute;right:-1px;top:-22px;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d99ff' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.hv .sel b{left:50%!important;right:auto!important;top:calc(100% + 8px)!important;transform:translateX(-50%);background:#0d99ff;border-radius:3px;font-weight:600;font-size:11px;padding:1px 7px}
+.dec{position:absolute;animation:fl 6s ease-in-out infinite}
+.hbp{animation:hbp 9s cubic-bezier(.34,1.3,.5,1) var(--dl,0s) infinite backwards}
+.cur{position:absolute;display:flex;align-items:flex-start;z-index:6;pointer-events:none}
+.tag{position:absolute;z-index:5;padding:10px 20px;border-radius:99px;font-weight:700;font-size:15px;white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.in{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.card:hover{transform:translateY(-6px)}
+.fa{animation:act 8s ease-in-out var(--dl,0s) infinite}
+.fan img{position:absolute;border-radius:10px;border:3px solid #fff;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 14px 28px -12px rgba(30,22,32,.5)}
+.fanw img{width:64%;top:2%;left:0}.fanw img:nth-child(2){top:30%;left:18%;z-index:2}.fanw img:nth-child(3){top:58%;left:36%;z-index:3}
+.fanw img:nth-child(1){transform:rotate(-2deg)}.fanw img:nth-child(3){transform:rotate(2deg)}
+.door:hover .fanw img:nth-child(1){transform:translate(-10px,-6px) rotate(-3deg)}.door:hover .fanw img:nth-child(2){transform:translateY(-6px) scale(1.03)}.door:hover .fanw img:nth-child(3){transform:translate(10px,6px) rotate(3deg)}
+.fang img{width:42%;top:50%;margin-top:-26%}.fang img:nth-child(1){left:0;transform:rotate(-7deg);margin-top:-22%}.fang img:nth-child(2){left:29%;z-index:2;margin-top:-30%}.fang img:nth-child(3){right:0;transform:rotate(7deg);margin-top:-22%}
+.door:hover .fang img:nth-child(1){transform:rotate(-12deg) translate(-12px,0)}.door:hover .fang img:nth-child(2){transform:translateY(-12px) scale(1.04)}.door:hover .fang img:nth-child(3){transform:rotate(12deg) translate(12px,0)}
+.fi{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--card);font:400 16px/1.4 "Adwaita Sans",Arial,sans-serif;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.fi:focus{outline:none;border-color:#5c1f2e;box-shadow:0 0 0 3px rgba(92,31,46,.18)}
+.ddb{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer}
+.ddl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;margin:0;padding:6px;list-style:none;max-height:300px;overflow:auto;background:var(--bg);border-radius:12px;box-shadow:0 18px 36px -12px rgba(30,22,32,.35);animation:ddin .2s cubic-bezier(.2,.8,.2,1);transform-origin:top center}
+.ddo{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer;font-size:15px;color:var(--ink);transition:background .15s}
+.ddo:hover{background:var(--soft)!important}
+@keyframes ddin{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.fl2{display:block;margin:0 0 6px;font-weight:700;font-size:14px}
+@keyframes mdl{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-22px) rotate(calc(var(--r,0deg) + 9deg))}}
+@keyframes hbp{0%,3%{opacity:0;transform:translateY(16px) scale(.94)}9%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes pf0{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes pf1{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+@keyframes cm1{0%,100%{transform:translate(0,0)}30%{transform:translate(-120px,-60px)}60%{transform:translate(-30px,70px)}}
+@keyframes cm2{0%,100%{transform:translate(0,0)}35%{transform:translate(120px,-90px)}70%{transform:translate(40px,-30px)}}
+@keyframes cm3{0%,100%{transform:translate(0,0)}30%{transform:translate(150px,46px)}60%{transform:translate(70px,160px)}80%{transform:translate(-46px,70px)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes act{0%,22%{outline:2px solid #5c1f2e;outline-offset:5px;transform:translateY(-5px)}25%,100%{outline:2px solid transparent;outline-offset:5px;transform:none}}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@keyframes blink{50%{opacity:0}}
+@keyframes wig{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(2deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(47,122,85,.18)}}
+@media(max-width:900px){.dec{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hbp{opacity:1}}
+</style>
+
+</head><body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="root">
+
+<!-- HERO con header -->
+<section id="top" style="position:relative;overflow:hidden;background-image:radial-gradient(var(--dot1) 1.3px,transparent 1.4px);background-size:24px 24px;padding:24px 32px 170px">
+  <header style="position:relative;z-index:8;max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 24px;background:#1e1620;border-radius:999px;color:#fcfbf9"><i class="hh h1" aria-hidden="true"></i><i class="hh h2" aria-hidden="true"></i><i class="hh h3" aria-hidden="true"></i><i class="hh h4" aria-hidden="true"></i>
+    <a href="#top" style="font-weight:800;font-size:17px;letter-spacing:-.02em;min-height:44px;display:flex;align-items:center">Ayelen Caceres</a>
+    <nav aria-label="Principal" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px">
+      <a class="nl hv" href="#sobre-mi">Sobre mí<span class="sel" aria-hidden="true" style="inset:8px 6px"><i></i><i></i><i></i><i></i></span></a><a class="nl hv" href="#servicios">Servicios<span class="sel" aria-hidden="true" style="inset:8px 6px"><i></i><i></i><i></i><i></i></span></a><a class="nl hv" href="#proceso">Proceso<span class="sel" aria-hidden="true" style="inset:8px 6px"><i></i><i></i><i></i><i></i></span></a><a class="nl hv" href="#proyectos">Proyectos<span class="sel" aria-hidden="true" style="inset:8px 6px"><i></i><i></i><i></i><i></i></span></a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px">
+      <label class="lang-switch" title="Idioma / Language"><input type="checkbox" aria-label="Cambiar idioma / Switch language"><span class="lang-track"><span class="lang-opt lo-es">ES</span><span class="lang-opt lo-en">EN</span><span class="lang-thumb" aria-hidden="true"></span></span></label>
+      <label class="theme-switch" title="Cambiar tema"><input type="checkbox" aria-label="Cambiar entre tema claro y oscuro"><span class="slider"><span class="sun-moon"><svg class="moon-dot md1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="moon-dot md2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="moon-dot md3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="light-ray lr1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="light-ray lr2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="light-ray lr3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-d c1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-d c2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-d c3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-l c4" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-l c5" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-l c6" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg></span><span class="stars"><svg class="star s1" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"/></svg><svg class="star s2" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"/></svg><svg class="star s3" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"/></svg><svg class="star s4" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"/></svg></span></span></label>
+      <a class="btn" href="#contacto" onClick="{{openForm}}" style="min-height:44px;padding:0 22px;border-radius:999px;background:var(--bg);color:var(--ink);font-size:15px">Escribime</a>
+    </div>
+  </header>
+
+  <!-- formas flotantes -->
+  <div class="dec" aria-hidden="true" style="right:3%;top:150px;width:120px;height:120px;border-radius:50%;background:var(--maroon)"></div>
+  <div class="dec" aria-hidden="true" style="--r:12deg;left:47%;bottom:200px;width:84px;height:84px;border-radius:20px;background:#9db3d3;animation-delay:-2s"></div>
+  <div class="dec" aria-hidden="true" style="--r:-8deg;left:3%;bottom:180px;animation-delay:-3.5s"><svg width="100" height="90" viewBox="0 0 110 100"><path d="M55 4l52 92H3z" fill="#ebd3d9"/></svg></div>
+  <div class="dec" aria-hidden="true" style="left:42%;top:120px;width:48px;height:48px;border-radius:50%;background:#9db3d3;animation-delay:-1s"></div>
+
+  <div style="position:relative;z-index:3;max-width:1200px;margin:0 auto;padding-top:72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+    <div style="flex:1 1 520px;min-width:0">
+      <div class="in" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <span class="lab" style="padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg)">UX/UI / Web / Producto</span>
+        <span class="lab" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg)"><span style="width:8px;height:8px;border-radius:50%;background:#2f7a55;animation:pulse 2s infinite"></span>Disponible</span>
+      </div>
+      <h1 class="hd in" style="animation-delay:.12s;margin:28px 0 0;font-size:clamp(32px,6.1vw,77px);line-height:1;letter-spacing:-.045em;white-space:nowrap">
+        Interfaces claras,<br>diseñadas con<br>
+        <span style="position:relative;display:inline-block;padding:0 .1em;color:var(--accent)">intención.
+          <span class="sel" aria-hidden="true" style="inset:6px 0 -2px 0"><i></i><i></i><i></i><i></i></span>
+        </span>
+      </h1>
+      <p class="in" style="animation-delay:.28s;margin:28px 0 0;max-width:540px;font-size:19px;line-height:1.6;color:var(--mute)">Diseño interfaces claras para productos digitales y sitios web. Acompaño a marcas y equipos desde la investigación hasta la entrega en Figma, WordPress o Shopify.</p>
+      <div class="in" style="animation-delay:.4s;display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+        <a class="btn" href="#proyectos" style="background:var(--maroon);color:#fcfbf9">Ver proyectos →</a>
+        <a class="btn" href="#contacto" style="background:var(--card);color:var(--ink);border:1.5px solid var(--ink)">Descargar CV ↓</a>
+      </div>
+    </div>
+
+    <!-- ventana que se arma + cursores -->
+    <div aria-hidden="true" style="flex:1 1 420px;min-width:320px;position:relative;padding:36px 0">
+      <div style="position:relative;z-index:2;background:var(--card);border-radius:16px;padding:0 0 20px;overflow:hidden;box-shadow:0 24px 48px -24px rgba(30,22,32,.35)">
+        <div style="display:flex;gap:6px;padding:12px 14px;background:var(--maroon)"><i style="width:9px;height:9px;border-radius:50%;background:var(--pink)"></i><i style="width:9px;height:9px;border-radius:50%;background:var(--pink)"></i><i style="width:9px;height:9px;border-radius:50%;background:var(--pink)"></i></div>
+        <div style="padding:18px 22px 0">
+          <div class="hbp" style="--dl:0s;display:flex;align-items:center;gap:12px"><span style="width:26px;height:26px;border-radius:50% 50% 50% 4px;background:var(--maroon)"></span><span style="flex:1"></span><i style="width:44px;height:6px;border-radius:3px;background:var(--pink)"></i><i style="width:44px;height:6px;border-radius:3px;background:var(--pink)"></i><i style="width:44px;height:6px;border-radius:3px;background:var(--pink)"></i></div>
+          <div class="hbp hd" style="--dl:.8s;margin-top:22px;font-size:30px;line-height:1.05">Interfaces claras,</div>
+          <div class="hbp" style="--dl:1.6s;margin-top:12px;height:8px;width:86%;border-radius:4px;background:var(--line)"></div>
+          <div class="hbp" style="--dl:2s;margin-top:8px;height:8px;width:62%;border-radius:4px;background:var(--line)"></div>
+          <div class="hbp" style="--dl:2.6s;margin-top:18px;display:inline-block;padding:9px 18px;border-radius:10px;background:var(--maroon);color:#fff;font-size:13px;font-weight:700">Escribime</div>
+          <div class="hbp" style="--dl:3.4s;margin-top:18px;height:120px;border-radius:12px;background:var(--bluesoft);position:relative;overflow:hidden"><span style="position:absolute;right:28px;top:22px;width:44px;height:44px;border-radius:50%;background:var(--pink)"></span><span style="position:absolute;left:0;right:0;bottom:0;height:46px;background:#9db3d3;border-radius:60% 60% 0 0"></span></div>
+          <div style="display:flex;gap:10px;margin-top:14px">
+            <div class="hbp" style="--dl:4.2s;flex:1;height:62px;border-radius:10px;background:var(--soft)"></div>
+            <div class="hbp" style="--dl:4.6s;flex:1;height:62px;border-radius:10px;background:var(--bluesoft)"></div>
+            <div class="hbp" style="--dl:5s;flex:1;height:62px;border-radius:10px;background:var(--maroon)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cur" style="right:30%;top:200px;animation:cm1 8s ease-in-out infinite"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M3 2l15 8-7 2-3 8z" fill="#5c1f2e" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span style="margin:14px 0 0 -2px;background:var(--maroon);color:#fcfbf9;font-weight:700;font-size:12px;padding:4px 10px;border-radius:2px 12px 12px 12px">Ayelen</span></div>
+      <div class="cur" style="left:6%;top:330px;animation:cm2 10s ease-in-out infinite"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M3 2l15 8-7 2-3 8z" fill="#7c9bc8" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span style="margin:14px 0 0 -2px;background:#9db3d3;color:var(--ink);font-weight:700;font-size:12px;padding:4px 10px;border-radius:2px 12px 12px 12px">Tu equipo</span></div>
+      <div style="position:absolute;z-index:7;left:-18px;bottom:-10px;width:300px;background:var(--card);border-radius:20px;padding:16px 60px 16px 18px;box-shadow:0 18px 36px -12px rgba(30,22,32,.35);font-size:15px;line-height:1.4;font-weight:500">Ordená la navegación y destacá el botón principal.<span style="position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:var(--maroon);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+      <span style="position:absolute;z-index:7;left:292px;bottom:22px;width:42px;height:42px;border-radius:12px;background:#9db3d3;display:grid;place-items:center;animation:bob 4s ease-in-out infinite"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="#1e1620"/></svg></span>
+      <div style="position:absolute;z-index:7;right:-14px;top:40px;width:178px;background:var(--card);border-radius:10px;padding:10px 12px;box-shadow:0 12px 28px -10px rgba(30,22,32,.35);font-size:12px;line-height:1.7"><div style="display:flex;justify-content:space-between"><span style="color:var(--mute)">Fuente</span><b>Adwaita Sans</b></div><div style="display:flex;justify-content:space-between"><span style="color:var(--mute)">Peso</span><b>800</b></div><div style="display:flex;justify-content:space-between"><span style="color:var(--mute)">Relleno</span><b><i style="display:inline-block;width:10px;height:10px;background:var(--maroon);margin-right:5px;vertical-align:-1px"></i>#5C1F2E</b></div></div>
+      <span style="position:absolute;z-index:7;left:58px;top:176px;padding:2px 7px;border-radius:4px;background:var(--maroon);color:#fff;font:700 11px/16px 'Adwaita Sans',sans-serif">468 × 104</span>
+      <span style="position:absolute;z-index:7;left:-6px;top:112px;padding:2px 7px;border-radius:4px;background:#8e2f44;color:#fff;font:700 11px/16px 'Adwaita Sans',sans-serif">24</span>
+
+    </div>
+  </div>
+
+  <!-- barra de herramientas -->
+  <div style="position:absolute;z-index:6;left:50%;bottom:36px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:#1e1620;border-radius:14px;box-shadow:0 14px 28px -10px rgba(30,22,32,.5)">
+    <sc-for list="{{tools}}" as="t" hint-placeholder-count="6">
+      <button onClick="{{t.pick}}" aria-label="{{t.name}}" aria-pressed="{{t.on}}" style="width:44px;height:44px;border:0;border-radius:10px;background:{{t.bg}};cursor:pointer;display:grid;place-items:center;transition:background .2s">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.fg}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"/></svg>
+      </button>
+    </sc-for>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section aria-label="Especialidades" style="background:var(--maroon);color:#f1e4e7;padding:22px 0;overflow:hidden">
+  <div style="display:flex;width:max-content;animation:mq 50s linear infinite">
+    <sc-for list="{{marquee}}" as="m" hint-placeholder-count="12">
+      <span style="display:flex;align-items:center;gap:28px;padding-right:28px;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.2;white-space:nowrap">{{m}}<span aria-hidden="true" style="color:#9db3d3;font-weight:400">/</span></span>
+    </sc-for>
+    <sc-for list="{{marquee}}" as="m" hint-placeholder-count="12">
+      <span aria-hidden="true" style="display:flex;align-items:center;gap:28px;padding-right:28px;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.2;white-space:nowrap">{{m}}<span style="color:#9db3d3;font-weight:400">/</span></span>
+    </sc-for>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" style="max-width:1200px;margin:0 auto;padding:112px 32px 96px">
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:48px">
+    <div><div class="lab" style="color:var(--accent)">Servicios</div><h2 class="hd" style="margin:12px 0 0;font-size:clamp(36px,4.4vw,64px);line-height:1.02">Qué <span style="color:var(--accent)">hago</span></h2></div>
+    <p style="margin:0;max-width:380px;font-size:18px;line-height:1.5;color:var(--mute)">Cuatro áreas que se combinan en un mismo proceso, de la investigación a la entrega.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+    <sc-for list="{{services}}" as="s" hint-placeholder-count="4">
+      <div class="svc"><div class="lab slab" style="margin-bottom:10px;color:var(--mute);font-size:11px;transition:opacity .15s">◇ Servicios / {{s.n}}</div>
+      <article class="card hv" style="position:relative;border-radius:24px;padding:32px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;background:{{s.bg}};color:{{s.fg}}">
+        <div class="sart {{s.sk}}" aria-hidden="true" style="--hi:{{s.c1}}"><sc-if value="{{s.a1}}"><svg viewBox="0 0 320 190" fill="none"> <rect class="art-screen" x="8" y="30" width="82" height="128" rx="10" /> <rect class="art-line" x="20" y="46" width="40" height="6" rx="3" /> <rect class="art-block" x="20" y="64" width="58" height="34" rx="6" /> <rect class="art-line" x="20" y="108" width="58" height="5" rx="2.5" /> <rect class="art-line" x="20" y="120" width="36" height="5" rx="2.5" /> <rect class="art-screen art-screen--hi" x="118" y="14" width="82" height="128" rx="10" /> <rect class="art-line art-line--hi" x="130" y="30" width="40" height="6" rx="3" /> <rect class="art-block art-block--hi" x="130" y="48" width="58" height="34" rx="6" /> <rect class="art-line art-line--hi" x="130" y="92" width="58" height="5" rx="2.5" /> <rect class="art-btn" x="130" y="110" width="30" height="12" rx="6" /> <rect class="art-screen" x="228" y="40" width="82" height="128" rx="10" /> <rect class="art-line" x="240" y="56" width="40" height="6" rx="3" /> <rect class="art-block" x="240" y="74" width="26" height="26" rx="6" /> <rect class="art-block" x="272" y="74" width="26" height="26" rx="6" /> <rect class="art-line" x="240" y="112" width="58" height="5" rx="2.5" /> <path class="art-link" d="M90 86 C 100 86 108 80 118 76" /> <path class="art-link" d="M200 78 C 212 78 218 92 228 98" /> <path class="art-cursor" d="M176 112 l0 20 l6 -5 l5 11 l5 -2 l-5 -11 l8 0 z" /> </svg></sc-if><sc-if value="{{s.a2}}"><svg viewBox="0 0 320 190" fill="none"> <rect class="art-window" x="8" y="12" width="304" height="166" rx="12" /> <path class="art-bar" d="M8 24a12 12 0 0 1 12-12h280a12 12 0 0 1 12 12v14H8z" /> <circle class="art-dot" cx="22" cy="25" r="3.5" /> <circle class="art-dot" cx="34" cy="25" r="3.5" /> <circle class="art-dot" cx="46" cy="25" r="3.5" /> <rect class="art-line" x="28" y="54" width="34" height="8" rx="4" /> <rect class="art-line" x="220" y="56" width="22" height="4" rx="2" /> <rect class="art-line" x="252" y="56" width="22" height="4" rx="2" /> <rect class="art-line" x="284" y="56" width="16" height="4" rx="2" /> <rect class="art-line art-line--t" x="28" y="80" width="120" height="12" rx="6" /> <rect class="art-line art-line--t" x="28" y="100" width="84" height="12" rx="6" /> <rect class="art-btn" x="28" y="124" width="52" height="16" rx="8" /> <rect class="art-block art-block--hi" x="176" y="76" width="124" height="68" rx="9" /> <circle class="art-sun" cx="272" cy="98" r="9" /> <rect class="art-block" x="28" y="152" width="82" height="16" rx="5" /> <rect class="art-block" x="119" y="152" width="82" height="16" rx="5" /> <rect class="art-block" x="210" y="152" width="90" height="16" rx="5" /> </svg></sc-if><sc-if value="{{s.a3}}"><svg class="sart-ic" viewBox="0 0 80 64" fill="none"> <path d="M10 52 C 20 4, 60 4, 70 52" /> <path class="icon-handle" d="M10 52 L22 14 M70 52 L58 14" /> <circle cx="22" cy="14" r="3.5" class="icon-fill" /> <circle cx="58" cy="14" r="3.5" class="icon-fill" /> <rect x="5" y="47" width="10" height="10" class="icon-fill" /> <rect x="65" y="47" width="10" height="10" class="icon-fill" /> </svg></sc-if><sc-if value="{{s.a4}}"><svg class="sart-ic sart-code" viewBox="0 0 120 60" fill="none"> <path d="M28 12 L6 30 L28 48" /> <path d="M92 12 L114 30 L92 48" /> <circle cx="60" cy="30" r="17" /> <path d="M48 18 L72 42" /> </svg></sc-if></div>
+        <div>
+          <div class="lab" style="opacity:.85">{{s.n}}</div>
+          <h3 class="hd" style="margin:8px 0;font-weight:700;font-size:30px;line-height:1.08;letter-spacing:-.03em">{{s.t}}</h3>
+          <p style="margin:0 0 16px;font-size:16px;line-height:1.5;opacity:.92">{{s.d}}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{s.tools}}" as="tl" hint-placeholder-count="3"><span style="padding:5px 11px;border-radius:99px;border:1px solid {{s.chip}};font-size:13px;font-weight:600">{{tl}}</span></sc-for>
+          </div>
+        </div>
+        <span class="sel" data-n="Servicios / {{s.n}}" aria-hidden="true" style="inset:-7px;border-radius:28px"><i></i><i></i><i></i><i></i><b style="right:-1px;top:calc(100% + 8px)">Fill × 400</b></span>
+      </article></div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" style="background:var(--soft);background-image:radial-gradient(var(--dot2) 1.2px,transparent 1.3px);background-size:24px 24px;padding:112px 32px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="lab" style="color:var(--accent)">Proceso</div>
+    <h2 class="hd" style="margin:12px 0 0;font-size:clamp(36px,4.4vw,64px);line-height:1.02">Primero la estructura,<br><span style="color:var(--accent)">después el detalle.</span></h2>
+
+    <div style="margin-top:48px;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(30,22,32,.4)">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line3);background:var(--bg)">
+        <span style="display:flex;gap:6px"><i style="width:10px;height:10px;border-radius:50%;background:var(--pink)"></i><i style="width:10px;height:10px;border-radius:50%;background:var(--pink)"></i><i style="width:10px;height:10px;border-radius:50%;background:var(--pink)"></i></span>
+        <b style="font-size:14px">Proceso</b><span style="color:var(--mute);font-size:13px">/ Ayelen Caceres</span>
+        <span style="flex:1"></span>
+        <span style="padding:5px 12px;border-radius:8px;background:var(--soft);font-weight:700;font-size:13px">Diseño</span><span style="padding:5px 12px;font-size:13px;color:var(--mute)">Prototipo</span>
+        <a class="btn" href="#proyectos" style="min-height:34px;padding:0 14px;font-size:13px;border-radius:8px;background:var(--maroon);color:#fff">Ver proyectos</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:stretch">
+        <!-- capas -->
+        <div style="flex:1 1 220px;max-width:260px;padding:16px 12px;border-right:1px solid var(--line3);background:var(--bg)">
+          <div class="lab" style="color:var(--mute);font-size:11px;padding:0 8px 10px">Capas</div>
+          <sc-for list="{{layers}}" as="l" hint-placeholder-count="4">
+            <button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:{{l.bg}};cursor:pointer;text-align:left;font:600 14px 'Adwaita Sans',Arial,sans-serif;color:var(--ink);transition:background .45s ease">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c1f2e" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>
+              <span style="flex:1">{{l.t}}</span><span style="font-size:12px;color:var(--mute)">{{l.n}}</span>
+            </button>
+          </sc-for>
+          <div style="margin-top:18px;padding:12px 10px 0;border-top:1px solid var(--line3);font-size:12px;color:var(--mute);line-height:1.5">Elegí una capa o dejá que avance sola.</div>
+        </div>
+        <!-- lienzo -->
+        <div style="flex:3 1 440px;min-width:0;padding:36px 36px 40px;background:var(--soft2);background-image:radial-gradient(var(--dot3) 1.2px,transparent 1.3px);background-size:24px 24px">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px">
+            <sc-for list="{{frames}}" as="f" hint-placeholder-count="4">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--mute);margin-bottom:10px">◇ Proceso / {{f.n}} / {{f.t}}</div>
+                <button onClick="{{f.pick}}" aria-label="Frame {{f.n}}: {{f.t}}" style="position:relative;display:block;width:100%;height:190px;padding:0;border:0;border-radius:10px;background:var(--card);cursor:pointer;opacity:{{f.op}};transform:scale({{f.sc}});transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);text-align:left">
+                  <span class="sel" aria-hidden="true" style="inset:-7px;border-radius:2px;opacity:{{f.sop}};transform:scale({{f.ssc}});transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)"><i></i><i></i><i></i><i></i><b style="right:-1px;top:calc(100% + 8px)">320 × 190</b></span>
+                  <sc-if value="{{f.k1}}" hint-placeholder-val="{{ true }}"><span style="position:absolute;inset:0;overflow:hidden;border-radius:10px"><i style="position:absolute;left:18px;top:20px;width:80px;height:62px;border-radius:6px;background:var(--pink);transform:rotate(-4deg)"></i><i style="position:absolute;left:112px;top:32px;width:80px;height:62px;border-radius:6px;background:var(--bluesoft);transform:rotate(3deg)"></i><i style="position:absolute;left:50px;top:100px;width:92px;height:62px;border-radius:6px;background:var(--soft);box-shadow:0 10px 28px -16px rgba(30,22,32,.32);transform:rotate(2deg)"></i><i style="position:absolute;right:42px;bottom:34px;width:40px;height:40px;border:4px solid #5c1f2e;border-radius:50%"></i><i style="position:absolute;right:26px;bottom:22px;width:18px;height:4px;background:var(--maroon);border-radius:2px;transform:rotate(45deg)"></i></span></sc-if>
+                  <sc-if value="{{f.k2}}" hint-placeholder-val="{{ true }}"><span style="position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;gap:9px;overflow:hidden;border-radius:10px"><span style="display:flex;gap:8px;align-items:center"><i style="width:18px;height:18px;border-radius:4px;background:var(--g2)"></i><i style="flex:1"></i><i style="width:30px;height:5px;border-radius:3px;background:var(--g2)"></i><i style="width:30px;height:5px;border-radius:3px;background:var(--g2)"></i></span><i style="height:10px;width:70%;border-radius:5px;background:var(--g3)"></i><i style="height:6px;width:50%;border-radius:3px;background:var(--g4)"></i><i style="flex:1;border-radius:8px;background:var(--g1)"></i><i style="height:18px;width:40%;border-radius:6px;background:var(--g3)"></i></span></sc-if>
+                  <sc-if value="{{f.k3}}" hint-placeholder-val="{{ true }}"><span style="position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;gap:9px;overflow:hidden;border-radius:10px"><span style="display:flex;gap:8px;align-items:center"><i style="width:18px;height:18px;border-radius:50% 50% 50% 3px;background:var(--maroon)"></i><i style="flex:1"></i><i style="width:30px;height:5px;border-radius:3px;background:var(--pink)"></i><i style="width:30px;height:5px;border-radius:3px;background:var(--pink)"></i></span><i style="height:10px;width:70%;border-radius:5px;background:#1e1620"></i><i style="height:6px;width:50%;border-radius:3px;background:var(--line)"></i><i style="flex:1;border-radius:8px;background:var(--bluesoft);position:relative;overflow:hidden"><b style="position:absolute;right:18px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--pink)"></b><b style="position:absolute;left:0;right:0;bottom:0;height:26px;background:#9db3d3;border-radius:60% 60% 0 0"></b></i><i style="height:18px;width:40%;border-radius:6px;background:var(--maroon)"></i></span></sc-if>
+                  <sc-if value="{{f.k4}}" hint-placeholder-val="{{ true }}"><span style="position:absolute;left:20px;right:20px;top:20px;bottom:22px;display:flex;align-items:flex-end;gap:9px;border-bottom:2px solid var(--line)"><i style="flex:1;height:30%;border-radius:4px 4px 0 0;background:var(--pink)"></i><i style="flex:1;height:44%;border-radius:4px 4px 0 0;background:var(--pink)"></i><i style="flex:1;height:40%;border-radius:4px 4px 0 0;background:#9db3d3"></i><i style="flex:1;height:62%;border-radius:4px 4px 0 0;background:#9db3d3"></i><i style="flex:1;height:78%;border-radius:4px 4px 0 0;background:#8e2f44"></i><i style="flex:1;height:92%;border-radius:4px 4px 0 0;background:var(--maroon)"></i></span></sc-if>
+                </button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <!-- propiedades -->
+        <div style="flex:1 1 260px;max-width:300px;padding:18px;border-left:1px solid var(--line3);background:var(--bg)">
+          <div style="display:flex;gap:6px;font-size:13px;font-weight:700"><span style="padding:5px 10px;border-radius:6px;background:var(--soft)">Diseño</span><span style="padding:5px 10px;color:var(--mute)">Inspect</span></div>
+          <div style="margin-top:18px;font-size:17px;font-weight:800;letter-spacing:-.02em;animation:pf{{cur.par}} .55s cubic-bezier(.2,.8,.2,1) both">Proceso / {{cur.n}} / {{cur.t}}</div>
+          <div style="margin-top:2px;font-size:12px;color:var(--mute);animation:pf{{cur.par}} .55s .05s cubic-bezier(.2,.8,.2,1) both">Frame / paso {{cur.n}} de 04</div>
+          <div class="lab" style="margin-top:20px;color:var(--mute);font-size:11px">Descripción</div>
+          <p style="margin:8px 0 0;font-size:15px;line-height:1.55;min-height:96px;animation:pf{{cur.par}} .6s .12s cubic-bezier(.2,.8,.2,1) both">{{cur.d}}</p>
+          <div class="lab" style="margin-top:16px;color:var(--mute);font-size:11px">Relleno</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;font-weight:600;animation:pf{{cur.par}} .6s .2s cubic-bezier(.2,.8,.2,1) both"><span style="width:26px;height:26px;border-radius:6px;box-shadow:0 10px 28px -16px rgba(30,22,32,.32);background:{{cur.fill}};transition:background .6s ease"></span>{{cur.hex}}</div>
+          <div class="lab" style="margin-top:16px;color:var(--mute);font-size:11px">Tipografía</div>
+          <div style="margin-top:8px;font-size:14px;font-weight:600">Adwaita Sans / Bold</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <div style="flex:1 1 360px;background:var(--card);border-radius:20px 20px 20px 4px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start"><div aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:50%;background:var(--bluesoft);display:grid;place-items:center;font-weight:800">?</div><div><div class="lab" style="color:var(--mute)">Mito</div><p style="margin:6px 0 0;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.02em;text-decoration:line-through;text-decoration-color:#5c1f2e">Una web se hace una vez y listo.</p></div></div>
+      <div style="flex:1 1 360px;background:var(--maroon);color:#fcfbf9;border-radius:20px 20px 4px 20px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start"><div aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:50%;background:var(--pink);color:var(--accent);display:grid;place-items:center;font-weight:800">AC</div><div><div class="lab" style="color:#ebd3d9">Realidad</div><p style="margin:6px 0 0;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.02em">Se mide, se ajusta y mejora con el tiempo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos" style="max-width:1200px;margin:0 auto;padding:112px 32px">
+  <div class="lab" style="color:var(--accent)">Proyectos</div>
+  <h2 class="hd" style="margin:12px 0 48px;font-size:clamp(36px,4.4vw,64px);line-height:1.02">Trabajo <span style="background:var(--maroon);color:#fcfbf9;padding:0 .18em .05em;display:inline-block;transform:rotate(-1deg)">seleccionado</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px">
+    <a class="door hv" href="web.html" style="position:relative;display:flex;flex-direction:column;gap:20px;border-radius:28px;padding:36px;background:var(--bluesoft)">
+      <div class="lab" style="color:var(--accent);display:flex;justify-content:space-between"><span>◇ Proyectos / Web</span><span>1440 × 900</span></div>
+      <h3 class="hd" style="margin:0;font-weight:700;font-size:34px;line-height:1.08;letter-spacing:-.03em">Sitios claros<br>que dan ganas de usar</h3>
+      <p style="margin:0;color:var(--mute);max-width:420px">Sitios institucionales y tiendas en línea: rediseños y mejora continua.</p>
+      <div class="fan fanw" style="position:relative;flex:1;min-height:340px;margin-top:8px"><img src="assets/butiq.webp" alt=""><img src="assets/termas.webp" alt=""><img src="assets/yoprofe.webp" alt=""></div>
+      <span class="btn" style="align-self:flex-start;background:var(--maroon);color:#fcfbf9">Ver proyectos web →</span>
+      <span class="sel" data-n="Proyectos / Web" aria-hidden="true" style="inset:-7px;border-radius:32px"><i></i><i></i><i></i><i></i><b>1440 × 900</b></span>
+    </a>
+    <a class="door hv" href="grafico.html" style="position:relative;display:flex;flex-direction:column;gap:20px;border-radius:28px;padding:36px;background:var(--soft)">
+      <div class="lab" style="color:var(--accent);display:flex;justify-content:space-between"><span>◇ Proyectos / Gráfico</span><span>1080 × 1350</span></div>
+      <h3 class="hd" style="margin:0;font-weight:700;font-size:34px;line-height:1.08;letter-spacing:-.03em">Piezas que frenan<br>el scroll</h3>
+      <p style="margin:0;color:var(--mute);max-width:420px">Piezas para redes y campañas de organizaciones por los derechos de los animales.</p>
+      <div class="fan fang" style="position:relative;flex:1;min-height:340px;margin-top:8px"><img src="assets/gallinas.webp" alt=""><img src="assets/pulpos.webp" alt=""><img src="assets/attenborough.webp" alt=""></div>
+      <span class="btn" style="align-self:flex-start;background:var(--maroon);color:#fcfbf9">Ver proyectos gráficos →</span>
+      <span class="sel" data-n="Proyectos / Gráfico" aria-hidden="true" style="inset:-7px;border-radius:32px"><i></i><i></i><i></i><i></i><b>1080 × 1350</b></span>
+    </a>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi" style="max-width:1200px;margin:0 auto;padding:0 32px 112px">
+  <div style="background:#2e1f33;color:#fcfbf9;border-radius:28px;padding:56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+    <div style="flex:999 1 480px;min-width:0">
+      <div class="lab" style="color:#9db3d3">Sobre mí</div>
+      <h2 class="hd" style="margin:12px 0 24px;font-size:clamp(40px,5vw,68px);line-height:1.02">Hola, soy <span style="position:relative;display:inline-block;padding:0 .12em;outline:2px solid #9db3d3;outline-offset:3px">Ayelen<i style="position:absolute;left:-8px;top:-8px;width:9px;height:9px;background:#2e1f33;border:1.5px solid #9db3d3"></i><i style="position:absolute;right:-8px;top:-8px;width:9px;height:9px;background:#2e1f33;border:1.5px solid #9db3d3"></i><i style="position:absolute;left:-8px;bottom:-8px;width:9px;height:9px;background:#2e1f33;border:1.5px solid #9db3d3"></i><i style="position:absolute;right:-8px;bottom:-8px;width:9px;height:9px;background:#2e1f33;border:1.5px solid #9db3d3"></i></span>.</h2>
+      <p style="margin:0 0 16px;max-width:620px;color:#d8c9d2">Soy Ayelen Caceres, diseñadora UX/UI y web. Vivo en Resistencia, Chaco, y trabajo de forma remota con personas y equipos de Argentina, Chile y España. Me gusta acompañar proyectos desde la idea hasta que están en línea, y entender qué necesita cada uno antes de diseñar.</p>
+      <p style="margin:0 0 16px;max-width:620px;color:#d8c9d2">Me interesa el punto donde la estructura se encuentra con el detalle: que un sitio sea fácil de usar, rápido y que además se sienta cuidado. Por eso combino diseño de interfaces, desarrollo y diseño gráfico en un mismo proceso.</p>
+      <p style="margin:0 0 28px;max-width:620px;color:#d8c9d2">Fuera de los proyectos, diseño piezas gráficas y de redes como voluntaria para organizaciones por los derechos de los animales.</p>
+      <p style="margin:0;font-weight:700;font-size:clamp(24px,2.5vw,32px);line-height:1.3;letter-spacing:-.02em">La intención antecede a la <span style="background:#9db3d3;color:#2e1f33;padding:0 8px">forma.</span></p>
+    </div>
+    <div style="flex:1 1 300px;position:relative;max-width:380px">
+      <div data-picture-slot style="width:100%;aspect-ratio:4/5;background:#3b2a40;border-radius:190px 190px 24px 24px;display:flex;align-items:center;justify-content:center;font:600 14px 'Adwaita Sans',Arial,sans-serif;color:#ebd3d9">Retrato</div>
+      <span class="tag" aria-hidden="true" style="--r:-5deg;left:-10px;bottom:12%;background:var(--maroon);color:#fcfbf9">UX/UI y web</span>
+      <div class="cur" aria-hidden="true" style="right:-6px;top:22%;animation:cm2 9s ease-in-out infinite"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M3 2l15 8-7 2-3 8z" fill="#9db3d3" stroke="#2e1f33" stroke-width="1.5" stroke-linejoin="round"/></svg><span style="margin:14px 0 0 -2px;background:#9db3d3;color:var(--ink);font-weight:700;font-size:12px;padding:4px 10px;border-radius:2px 12px 12px 12px">Ayelen</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="position:relative;min-height:960px;background:var(--soft);background-image:radial-gradient(var(--dot2) 1.2px,transparent 1.3px);background-size:24px 24px;padding:112px 32px">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+    <div style="flex:1 1 440px;min-width:0">
+      <div class="lab" style="color:var(--accent)">Contacto</div>
+      <h2 class="hd" style="margin:12px 0 24px;font-size:clamp(36px,4.6vw,64px);line-height:1.04">¿Tenés un proyecto en mente? <span style="background:var(--maroon);color:#fcfbf9;padding:0 .18em .05em;display:inline-block;transform:rotate(-1deg)">Conversemos.</span></h2>
+      <p style="margin:0 0 28px;font-size:18px;color:var(--mute)">Respondo en menos de 48 horas. Trabajo en español y en inglés.</p>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:20px"><a href="mailto:hola@ayelenec.com" style="font-weight:700;text-decoration:underline;text-underline-offset:4px">hola@ayelenec.com</a></div>
+      <div aria-hidden="true" style="display:flex;gap:12px;justify-content:flex-start;align-items:flex-end;margin-top:40px;min-height:100px">
+      <span style="width:64px;height:64px;border-radius:50%;background:var(--maroon);animation:bob 5s ease-in-out infinite"></span>
+      <span style="width:64px;height:64px;border-radius:16px;background:#9db3d3;animation:bob 6s ease-in-out -1s infinite"></span>
+      <span style="width:64px;height:64px;border-radius:64px 64px 0 0;background:var(--pink);box-shadow:0 10px 28px -16px rgba(30,22,32,.32);animation:bob 7s ease-in-out -3s infinite"></span>
+    </div>
+    </div>
+    <div style="flex:1 1 440px;min-width:0">
+      <form class="hv" id="contact-form" onSubmit="{{submitInline}}" novalidate style="position:relative;width:100%;background:var(--bg);border-radius:20px;padding:28px;box-shadow:0 18px 36px -14px rgba(30,22,32,.3)">
+        <div style="margin-bottom:14px"><label class="fl2" for="cf-name">Nombre</label><input class="fi" id="cf-name" name="name" type="text" required autocomplete="name"></div>
+        <div style="margin-bottom:14px"><label class="fl2" for="cf-email">Email</label><input class="fi" id="cf-email" name="email" type="email" required autocomplete="email"></div>
+        <div style="margin-bottom:14px"><label class="fl2" for="cf-service">Servicio de interés</label>
+          <div data-dd style="position:relative">
+                <input type="hidden" name="service" value="{{cf.val}}">
+                <button type="button" class="fi ddb" id="cf-service" aria-haspopup="listbox" aria-expanded="{{cf.open}}" onClick="{{cf.toggle}}" onKeyDown="{{cf.key}}"><span style="flex:1;text-align:left;color:{{cf.fg}}">{{cf.label}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1);transform:rotate({{cf.chev}})"><path d="M6 9l6 6 6-6"/></svg></button>
+                <sc-if value="{{cf.open}}" hint-placeholder-val="{{ true }}">
+                  <ul class="ddl" role="listbox" aria-label="Servicio de interés">
+                    <sc-for list="{{cf.items}}" as="o" hint-placeholder-count="6">
+                      <li role="option" aria-selected="{{o.on}}" class="ddo" onMouseDown="{{cf.keep}}" onClick="{{o.pick}}" style="background:{{o.bg}};font-weight:{{o.fw}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5c1f2e" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg><span style="flex:1">{{o.t}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c1f2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:{{o.ck}}"><path d="M5 12.5l4.5 4.5L19 7"/></svg></li>
+                    </sc-for>
+                  </ul>
+                </sc-if>
+              </div></div>
+        <div style="margin-bottom:16px"><label class="fl2" for="cf-message">Mensaje</label><textarea class="fi" id="cf-message" name="message" rows="4" required style="resize:vertical"></textarea></div>
+        <button type="submit" class="btn" style="width:100%;justify-content:center;border:0;cursor:pointer;background:var(--maroon);color:#fcfbf9;font-family:inherit">{{inlineLabel}}</button>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--mute)">Uso tus datos solo para responder tu consulta. No los comparto con nadie.</p>
+        <p role="status" aria-live="polite" style="margin:8px 0 0;min-height:20px;font-size:14px;font-weight:600;color:{{inlineColor}}">{{inlineMsg}}</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONTACTO -->
+  <div style="display:{{formShow}};position:fixed;inset:0;z-index:200;overflow:auto;align-items:safe center;justify-content:center;padding:24px;background:rgba(30,22,32,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)">
+    <button type="button" onClick="{{closeForm}}" aria-label="Cerrar formulario" style="position:absolute;inset:0;border:0;background:transparent;cursor:default"></button>
+    <div class="hv" role="dialog" aria-modal="true" aria-labelledby="cm-title" style="position:relative;width:min(92%,480px);animation:mdl .25s cubic-bezier(.2,.8,.2,1)">
+      <div style="position:relative;background:var(--bg);border-radius:20px;padding:32px;box-shadow:0 24px 60px rgba(30,22,32,.32)">
+        <button type="button" onClick="{{closeForm}}" aria-label="Cerrar" style="position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--mute)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div style="display:{{formBody}}">
+          <form onSubmit="{{submitForm}}" novalidate style="display:block">
+            <div class="lab" style="color:var(--accent)">Escribime</div>
+            <h2 id="cm-title" class="hd" style="margin:8px 0 8px;font-size:36px;line-height:1.05">Conversemos.</h2>
+            <p style="margin:0 0 20px;color:var(--mute);font-size:15px">Contame sobre tu proyecto y te respondo en menos de 48 horas.</p>
+            <div style="margin-bottom:14px"><label class="fl2" for="cm-nombre">Nombre</label><input class="fi" id="cm-nombre" name="name" type="text" required autocomplete="name"></div>
+            <div style="margin-bottom:14px"><label class="fl2" for="cm-email">Email</label><input class="fi" id="cm-email" name="email" type="email" required autocomplete="email"></div>
+            <div style="margin-bottom:14px"><label class="fl2" for="cm-servicio">Servicio de interés</label>
+              <div data-dd style="position:relative">
+                <input type="hidden" name="service" value="{{cm.val}}">
+                <button type="button" class="fi ddb" id="cm-servicio" aria-haspopup="listbox" aria-expanded="{{cm.open}}" onClick="{{cm.toggle}}" onKeyDown="{{cm.key}}"><span style="flex:1;text-align:left;color:{{cm.fg}}">{{cm.label}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1);transform:rotate({{cm.chev}})"><path d="M6 9l6 6 6-6"/></svg></button>
+                <sc-if value="{{cm.open}}" hint-placeholder-val="{{ true }}">
+                  <ul class="ddl" role="listbox" aria-label="Servicio de interés">
+                    <sc-for list="{{cm.items}}" as="o" hint-placeholder-count="6">
+                      <li role="option" aria-selected="{{o.on}}" class="ddo" onMouseDown="{{cm.keep}}" onClick="{{o.pick}}" style="background:{{o.bg}};font-weight:{{o.fw}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5c1f2e" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg><span style="flex:1">{{o.t}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c1f2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:{{o.ck}}"><path d="M5 12.5l4.5 4.5L19 7"/></svg></li>
+                    </sc-for>
+                  </ul>
+                </sc-if>
+              </div></div>
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+            <div style="margin-bottom:14px"><label class="fl2" for="cm-mensaje">Mensaje</label><textarea class="fi" id="cm-mensaje" name="message" rows="4" required style="resize:vertical"></textarea></div>
+            <button type="submit" class="btn" style="width:100%;justify-content:center;border:0;cursor:pointer;background:var(--maroon);color:#fcfbf9;font-family:inherit">{{sendLabel}}</button>
+            <p role="alert" style="margin:10px 0 0;min-height:20px;font-size:14px;font-weight:600;color:#8e2f44">{{formError}}</p>
+            <p style="margin:6px 0 0;font-size:13px;color:var(--mute)">Uso tus datos solo para responder tu consulta. No los comparto con nadie.</p>
+            <p style="margin:10px 0 0;font-size:14px;color:var(--mute)">O escribime directo a <a href="mailto:hola@ayelenec.com" style="font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--ink)">hola@ayelenec.com</a></p>
+          </form>
+        </div>
+        <div role="status" aria-live="polite" style="display:{{formOk}};text-align:center;padding:24px 0 8px">
+          <div style="width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:var(--bluesoft);display:grid;place-items:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5c1f2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+          <h2 class="hd" style="margin:0 0 8px;font-size:30px;line-height:1.1">¡Gracias!</h2>
+          <p style="margin:0 0 24px;color:var(--mute)">Te voy a responder a la brevedad.</p>
+          <button type="button" onClick="{{closeForm}}" class="btn" style="border:0;cursor:pointer;background:var(--maroon);color:#fcfbf9;font-family:inherit">Cerrar</button>
+        </div>
+      </div>
+      <span class="sel" data-n="Modal / Contacto" aria-hidden="true" style="inset:-1px"><i></i><i></i><i></i><i></i><b>480 × Hug</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#1e1620;color:#d8c9d2;padding:64px 32px 32px">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-wrap:wrap;gap:40px 64px;justify-content:space-between">
+      <div style="max-width:280px"><img src="assets/monograma-ac-nube.svg" alt="" width="107" height="72" style="display:block;margin-bottom:16px"><p style="margin:0;font-size:14px;display:flex;flex-direction:column;gap:2px"><span>Diseñadora UX/UI y web</span><span>Resistencia, Chaco / Argentina</span></p></div>
+      <nav aria-label="Navegación" style="display:flex;flex-direction:column;gap:10px"><h3 class="lab" style="margin:0 0 4px;color:#9db3d3">Navegación</h3><a class="fl3" href="#top">Inicio</a><a class="fl3" href="#servicios">Servicios</a><a class="fl3" href="#proceso">Proceso</a><a class="fl3" href="#proyectos">Proyectos</a><a class="fl3" href="#sobre-mi">Sobre mí</a></nav>
+      <div style="display:flex;flex-direction:column;gap:10px"><h3 class="lab" style="margin:0 0 4px;color:#9db3d3">Contacto</h3><a class="fl3" href="mailto:hola@ayelenec.com">hola@ayelenec.com</a><a class="fl3" href="#contacto">Escribime</a></div>
+      <div style="display:flex;flex-direction:column;gap:10px"><h3 class="lab" style="margin:0 0 4px;color:#9db3d3">Redes</h3><ul style="display:flex;gap:10px;margin:0;padding:0;list-style:none"><li><a href="https://www.linkedin.com/in/ayelenecuxui/" target="_blank" rel="me noopener" aria-label="LinkedIn" class="so" style="color:#fcfbf9;background:rgba(252,251,249,.12)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.64h.05c.53-.96 1.84-1.97 3.78-1.97 4.04 0 4.37 2.5 4.37 5.76V21h-4v-5.3c0-1.26-.02-2.9-1.9-2.9-1.9 0-2.2 1.38-2.2 2.8V21H9V9Z" fill="currentColor"/></svg></a></li><li><a href="https://www.instagram.com/ayelenec.uxui/" target="_blank" rel="me noopener" aria-label="Instagram" class="so" style="color:#fcfbf9;background:rgba(252,251,249,.12)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a></li></ul></div>
+    </div>
+    <div class="hd" aria-hidden="true" style="font-size:clamp(52px,10.5vw,150px);line-height:.92;letter-spacing:-.05em;color:#fcfbf9">Ayelen <span style="color:#ebd3d9">Caceres</span></div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;font-size:14px"><span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px"><a class="fl3" href="cookies.html" style="font-size:14px">Política de cookies</a><button type="button" class="fl3" data-cookie-prefs style="background:none;border:0;padding:0;font:inherit;font-size:14px;cursor:pointer">Preferencias de cookies</button></span><span>© 2026 Ayelen Caceres / Diseño UX/UI / Web</span></div>
+  </div>
+</footer>
+
+</div>
+</template>
+<script>
+const SEND_ERROR='No se pudo enviar. Probá de nuevo o escribime a hola@ayelenec.com.';
+async function sendForm(fm){const data=new FormData(fm);data.set('access_key',window.WEB3FORMS_KEY);data.set('subject','Contacto desde ayelenec.com');
+ const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:data});const json=await res.json();if(!json.success)throw new Error(json.message);}
+class DCLogic{constructor(){this.state={};}
+ setState(p){this.state=Object.assign({},this.state,p);schedule();}}
+class Component extends DCLogic {
+  componentDidMount() {
+    document.addEventListener('click', (e) => { if (this.state.dd && !(e.target.closest && e.target.closest('[data-dd]'))) this.setState({ dd: null, hi: null }); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state.dd) this.setState({ dd: null, hi: null }); });
+    this._t = setInterval(() => {
+      if (!this._hold) this.setState({ step: ((((this.state && this.state.step) || 0) + 1) % 4) });
+    }, 4200);
+  }
+  componentWillUnmount() { clearInterval(this._t); clearTimeout(this._h); clearTimeout(this._s); }
+  renderVals() {
+    const s = this.state || {};
+    const tool = s.tool || 0;
+    const step = s.step || 0;
+    const pickStep = (i) => () => {
+      this._hold = true; clearTimeout(this._h);
+      this._h = setTimeout(() => { this._hold = false; }, 12000);
+      this.setState({ step: i });
+    };
+    const defs = [
+      { name: 'Mover', d: 'M5 3l14 7-6 2-2 6z' },
+      { name: 'Marco', d: 'M7 3v18M17 3v18M3 7h18M3 17h18' },
+      { name: 'Forma', d: 'M5 5h14v14H5z' },
+      { name: 'Pluma', d: 'M12 19l7-7-3-3-7 7v3zM4 20l4-1' },
+      { name: 'Texto', d: 'M5 6V4h14v2M12 4v16M9 20h6' },
+      { name: 'Comentario', d: 'M4 5h16v11H9l-5 4z' }
+    ];
+    const tools = defs.map((t, i) => ({ ...t, on: tool === i, bg: tool === i ? '#9db3d3' : 'transparent', fg: tool === i ? '#1e1620' : '#fcfbf9', pick: () => this.setState({ tool: i }) }));
+    const base = ['Diseño UX/UI', 'Figma', 'WordPress', 'Shopify', 'Diseño gráfico', 'No-code'];
+    const marquee = [...base, ...base];
+    const services = [
+      { a1: true, sk: '', n: '01', t: 'Diseño UX/UI', d: 'Investigación, arquitectura de información, wireframes y prototipos en Figma.', tools: ['Figma', 'Prototipado', 'Design systems'], bg: '#5c1f2e', fg: '#fcfbf9', c1: '#ebd3d9', c2: '#fcfbf9', chip: 'rgba(252,251,249,.4)' },
+      { a2: true, sk: '', n: '02', t: 'Diseño y desarrollo web', d: 'Sitios institucionales y e-commerce.', tools: ['WordPress', 'Elementor', 'Shopify', 'WooCommerce'], bg: '#54405c', fg: '#fcfbf9', c1: '#9db3d3', c2: '#fcfbf9', chip: 'rgba(252,251,249,.4)' },
+      { a3: true, sk: '', n: '03', t: 'Diseño gráfico', d: 'Identidad visual, piezas para redes y material gráfico, con la misma intención que una interfaz.', tools: ['Illustrator', 'Photoshop', 'Branding'], bg: '#2e1f33', fg: '#fcfbf9', c1: '#ebd3d9', c2: '#fcfbf9', chip: 'rgba(252,251,249,.4)' },
+      { a4: true, sk: '', n: '04', t: 'Producto no-code', d: 'MVPs y herramientas internas con no-code e IA.', tools: ['Bubble', 'Lovable', 'Supabase', 'Softr'], bg: '#1e1620', fg: '#fcfbf9', c1: '#9db3d3', c2: '#fcfbf9', chip: 'rgba(252,251,249,.4)' }
+    ];
+    const sd = [
+      ['Entender', 'Escucho al negocio y a las personas; defino el problema antes que la solución.'],
+      ['Ordenar', 'Arquitectura, flujos y wireframes; la estructura se valida antes del color.'],
+      ['Diseñar', 'Interfaz, sistema visual y prototipo; cada decisión tiene una razón.'],
+      ['Construir y medir', 'Desarrollo el sitio o acompaño la implementación, y después mido el resultado.']
+    ];
+    const fills = ['#F1E4E7', '#E3D3D8', '#DCE5F2', '#9DB3D3'];
+    const layers = sd.map(([t], i) => ({ t, n: '0' + (i + 1), on: step === i, bg: step === i ? 'var(--soft)' : 'transparent', pick: pickStep(i) }));
+    const frames = sd.map(([t], i) => ({ t, n: '0' + (i + 1), on: step === i, op: step === i ? 1 : 0.5, sc: step === i ? 1 : 0.97, sop: step === i ? 1 : 0, ssc: step === i ? 1 : 0.96, k1: i === 0, k2: i === 1, k3: i === 2, k4: i === 3, pick: pickStep(i) }));
+    const cur = { par: step % 2, t: sd[step][0], d: sd[step][1], n: '0' + (step + 1), fill: fills[step], hex: fills[step] };
+    const f = s.form || 'closed';
+    const svcNames = ['Diseño UX/UI', 'Diseño y desarrollo web', 'Diseño gráfico', 'Producto no-code', 'Trabajo en conjunto', 'Otro'];
+    const sv = s.svc === undefined ? -1 : s.svc;
+    const opts = svcNames.map(t => ({ t }));
+    const svcsUnused = svcNames.map((t, i) => { const on = sv === i; return { t, on, bg: on ? '#5c1f2e' : '#fff', fg: on ? '#fcfbf9' : '#1e1620', bd: on ? '#5c1f2e' : '#d9c1c9', ic: on ? '#ebd3d9' : '#5c1f2e', pick: () => this.setState({ svc: on ? -1 : i }) }; });
+    const openForm = (e) => { if (e) e.preventDefault(); this.setState({ form: 'open', err: '' }); };
+    const closeForm = () => { clearTimeout(this._s); this.setState({ form: 'closed', err: '' }); };
+    const submitForm = (e) => {
+      e.preventDefault();
+      const fm = e.currentTarget;
+      if (!fm.checkValidity()) {
+        const bad = fm.querySelector(':invalid');
+        this.setState({ err: bad && bad.type === 'email' ? 'Revisá que el email esté bien escrito.' : 'Completá nombre, email y mensaje.' });
+        if (bad) bad.focus();
+        return;
+      }
+      this.setState({ form: 'sending', err: '' });
+      sendForm(fm).then(() => { fm.reset(); this.setState({ form: 'ok', cmSel: -1, dd: null }); }, () => this.setState({ form: 'open', err: SEND_ERROR }));
+    };
+    const mk = (k) => {
+      const sel = s[k + 'Sel'] == null ? -1 : s[k + 'Sel'];
+      const open = s.dd === k;
+      const hi = s.hi == null ? sel : s.hi;
+      const n = svcNames.length;
+      const pick = (i) => () => this.setState({ [k + 'Sel']: i, dd: null, hi: null });
+      return {
+        open, val: sel >= 0 ? svcNames[sel] : '', label: sel >= 0 ? svcNames[sel] : 'Elegí una opción (opcional)', fg: sel >= 0 ? 'var(--ink)' : 'var(--mute2)',
+        chev: open ? '180deg' : '0deg',
+        keep: (e) => e.preventDefault(),
+        toggle: () => this.setState(open ? { dd: null, hi: null } : { dd: k, hi: sel }),
+        key: (e) => {
+          const kk = e.key;
+          if (kk === 'Escape') { if (open) { e.preventDefault(); this.setState({ dd: null, hi: null }); } return; }
+          if (kk === 'ArrowDown' || kk === 'ArrowUp') { e.preventDefault(); const d = kk === 'ArrowDown' ? 1 : -1; const cur = open ? (hi < 0 ? (d > 0 ? -1 : 0) : hi) : sel; this.setState({ dd: k, hi: ((cur + d) % n + n) % n }); return; }
+          if ((kk === 'Enter' || kk === ' ') && open) { e.preventDefault(); if (hi >= 0) this.setState({ [k + 'Sel']: hi, dd: null, hi: null }); else this.setState({ dd: null }); }
+        },
+        items: svcNames.map((t, i) => ({ t, on: sel === i, ck: sel === i ? 1 : 0, fw: sel === i ? 700 : 400, bg: open && hi === i ? 'var(--soft)' : (sel === i ? 'var(--soft2)' : 'transparent'), pick: pick(i) }))
+      };
+    };
+    const inl = s.inl || 'idle';
+    const submitInline = (e) => {
+      e.preventDefault();
+      const fm = e.currentTarget;
+      if (!fm.checkValidity()) {
+        const bad = fm.querySelector(':invalid');
+        this.setState({ inl: 'err', inlErr: bad && bad.type === 'email' ? 'Revisá que el email esté bien escrito.' : 'Completá nombre, email y mensaje.' });
+        if (bad) bad.focus();
+        return;
+      }
+      this.setState({ inl: 'sending' });
+      sendForm(fm).then(() => { fm.reset(); this.setState({ inl: 'ok', cfSel: -1, dd: null }); }, () => this.setState({ inl: 'err', inlErr: SEND_ERROR }));
+    };
+    return { opts, submitInline, cf: mk('cf'), cm: mk('cm'),
+      inlineLabel: inl === 'sending' ? 'Enviando…' : 'Enviar mensaje',
+      inlineMsg: inl === 'ok' ? '¡Gracias! Te voy a responder a la brevedad.' : inl === 'err' ? s.inlErr : '',
+      inlineColor: inl === 'ok' ? '#2f7a55' : '#8e2f44',
+      tools, marquee, services, layers, frames, cur, openForm, closeForm, submitForm,
+      formShow: f === 'closed' ? 'none' : 'flex',
+      formBody: f === 'ok' ? 'none' : 'block',
+      formOk: f === 'ok' ? 'block' : 'none',
+      sendLabel: f === 'sending' ? 'Enviando…' : 'Enviar mensaje',
+      formError: s.err || '' };
+  }
+}
+
+const comp=new Component();
+const tplEl=document.getElementById('tpl'),app=document.getElementById('app');
+const look=(ctx,p)=>p.trim().split('.').reduce((o,k)=>o==null?o:o[k],ctx);
+const hole=/\{\{\s*([\w.$]+)\s*\}\}/g;
+function sub(str,ctx){const whole=str.match(/^\{\{\s*([\w.$]+)\s*\}\}$/);if(whole){const v=look(ctx,whole[1]);return v;}return str.replace(hole,(m,p)=>{const v=look(ctx,p);return v==null?'':v;});}
+function proc(node,ctx,parent){
+ for(const ch of Array.from(node.childNodes)){
+  if(ch.nodeType===3){parent.appendChild(document.createTextNode(sub(ch.textContent,ctx)));continue;}
+  if(ch.nodeType!==1)continue;
+  const tag=ch.tagName.toLowerCase();
+  if(tag==='sc-for'){const list=look(ctx,ch.getAttribute('list').replace(/[{}]/g,''))||[];const as=ch.getAttribute('as');list.forEach(it=>proc(ch,Object.assign({},ctx,{[as]:it}),parent));continue;}
+  if(tag==='sc-if'){const v=look(ctx,ch.getAttribute('value').replace(/[{}]/g,''));if(v)proc(ch,ctx,parent);continue;}
+  const el=document.createElementNS(ch.namespaceURI,ch.localName);
+  for(const a of Array.from(ch.attributes)){
+   if(a.name.startsWith('hint-'))continue;
+   if(/^on/i.test(a.name)){const fn=look(ctx,a.value.replace(/[{}]/g,''));if(fn){const ev=a.name.slice(2).toLowerCase();(el.__h=el.__h||{})[ev]=fn;el.addEventListener(ev,fn);}continue;}
+   const v=sub(a.value,ctx);el.setAttribute(a.name,v==null?'':String(v));
+  }
+  proc(ch,ctx,el);parent.appendChild(el);
+ }
+}
+let pending=false;function schedule(){if(pending)return;pending=true;queueMicrotask(()=>{pending=false;render();});}
+function render(){
+ const keep={},act=document.activeElement&&document.activeElement.id;
+ app.querySelectorAll('input[id],textarea[id],select[id]').forEach(e=>keep[e.id]=e.value);
+ const vals=comp.renderVals();const frag=document.createDocumentFragment();proc(tplEl.content,vals,frag);
+ const sy=window.scrollY;
+ if(!app.firstChild)app.appendChild(frag);else morph(app,frag);
+ for(const id in keep){const e=document.getElementById(id);if(e&&e.value!==keep[id])e.value=keep[id];}
+ if(act){const e=document.getElementById(act);if(e&&document.activeElement!==e)e.focus();}
+ if(window.scrollY!==sy)window.scrollTo(0,sy);
+}
+function setH(o,n){if(o.__h)for(const k in o.__h)o.removeEventListener(k,o.__h[k]);if(n.__h)for(const k in n.__h)o.addEventListener(k,n.__h[k]);o.__h=n.__h;}
+function morph(op,np){
+ const oc=Array.from(op.childNodes),nc=Array.from(np.childNodes);
+ const n=Math.max(oc.length,nc.length);
+ for(let i=0;i<n;i++){
+  const o=oc[i],w=nc[i];
+  if(!w){op.removeChild(o);continue;}
+  if(!o){op.appendChild(w);continue;}
+  if(o.nodeType!==w.nodeType||o.nodeName!==w.nodeName||o.namespaceURI!==w.namespaceURI){op.replaceChild(w,o);continue;}
+  if(w.nodeType===3){if(o.data!==w.data)o.data=w.data;continue;}
+  for(const at of Array.from(o.attributes))if(!w.hasAttribute(at.name))o.removeAttribute(at.name);
+  for(const at of Array.from(w.attributes))if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value);
+  setH(o,w);
+  morph(o,w);
+ }
+}
+render();if(comp.componentDidMount)comp.componentDidMount();
+</script>
+<script>
+(function(){var r=document.documentElement;
+function sync(){var d=r.getAttribute('data-theme')==='dark';document.querySelectorAll('.theme-switch input').forEach(function(i){i.checked=d;});}
+document.addEventListener('change',function(e){var t=e.target;if(!t.matches||!t.matches('.theme-switch input'))return;var n=t.checked?'dark':'light';r.classList.add('theming');r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(x){}sync();setTimeout(function(){r.classList.remove('theming')},450);});
+sync();new MutationObserver(sync).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});})();
+</script><style id="cp-css">
+#cp{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;justify-content:center;padding:24px;background:rgba(30,22,32,.38)}
+#cp.on{display:flex}
+#cp .box{width:min(440px,100%);background:var(--card);color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 24px 60px -20px rgba(30,22,32,.55);font-family:"Adwaita Sans",Arial,sans-serif}
+#cp h2{margin:0 0 8px;font-size:22px;letter-spacing:-.03em;line-height:1.15}
+#cp p{margin:0 0 20px;font-size:15px;line-height:1.55;color:var(--mute)}
+#cp p a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#cp .row{display:flex;flex-wrap:wrap;gap:10px}
+#cp button{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:700 15px "Adwaita Sans",Arial,sans-serif;cursor:pointer}
+#cp .ok{background:#5c1f2e;color:#fcfbf9}
+#cp .no{background:var(--soft);color:var(--ink)}
+#cp .st{margin:16px 0 0;font-size:13px;color:var(--mute)}
+</style><div id="cp" role="dialog" aria-modal="true" aria-labelledby="cp-t"><div class="box"><h2 id="cp-t">Preferencias de cookies</h2><p>Uso cookies de analítica (Microsoft Clarity) para entender cómo se usa el sitio y mejorarlo. Solo se activan si las aceptás. <a href="cookies.html">Ver política de cookies</a></p><div class="row"><button type="button" class="ok" data-cp="accepted">Aceptar</button><button type="button" class="no" data-cp="rejected">Rechazar</button></div><p class="st" id="cp-s"></p></div></div><script>(function(){var d=document,cp=function(){return d.getElementById('cp')},K='cookie-consent';
+function st(){var v=null;try{v=localStorage.getItem(K)}catch(e){}var s=d.getElementById('cp-s');if(s)s.textContent=v==='accepted'?'Ahora: aceptadas.':v==='rejected'?'Ahora: rechazadas.':'Todavía no elegiste.'}
+function open(){st();cp().classList.add('on');var b=cp().querySelector('.ok');b&&b.focus()}
+function close(){cp().classList.remove('on')}
+d.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('[data-cookie-prefs]')){e.preventDefault();open();return}
+var c=t.closest&&t.closest('[data-cp]');if(c){try{localStorage.setItem(K,c.getAttribute('data-cp'))}catch(x){}st();setTimeout(close,500);return}
+if(t.id==='cp')close()});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&cp()&&cp().classList.contains('on'))close()});})();</script>
+<style id="up-css">
+#up{position:fixed;right:24px;bottom:24px;z-index:150;width:48px;height:48px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:#5c1f2e;color:#fcfbf9;cursor:pointer;box-shadow:0 12px 28px -10px rgba(30,22,32,.55);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background-color .2s}
+#up.on{opacity:1;transform:none;pointer-events:auto}
+#up:hover{background:#7a2a3e;transform:translateY(-3px)}
+#up:focus-visible{outline:2px solid #9db3d3;outline-offset:3px}
+:root[data-theme=dark] #up{background:#ebd3d9;color:#1e1620}
+:root[data-theme=dark] #up:hover{background:#f1e4e7}
+</style><button type="button" id="up" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><script>(function(){var b=document.getElementById('up');function t(){b.classList.toggle('on',(window.pageYOffset||document.documentElement.scrollTop)>500)}
+window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
+<style id="menu-cursor">
+header .nl .sel{display:none!important}
+#yo{position:fixed;left:0;top:0;z-index:300;display:flex;align-items:flex-start;pointer-events:none;opacity:0;transition:transform .18s ease-out,opacity .2s}
+#yo.on{opacity:1}
+#yo b{background:#5c1f2e;color:#fcfbf9;border-radius:4px;padding:0 7px;margin:11px 0 0 -3px;font:700 11px/17px "Adwaita Sans",Arial,sans-serif}
+:root[data-theme=dark] #yo{filter:brightness(1.7)}
+</style>
+<div id="yo" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#5c1f2e"><path d="M3 2l18 9-8 2-3 8z"/></svg><b></b></div>
+<script>(function(){var y=document.getElementById('yo'),t=y.querySelector('b');
+if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+document.addEventListener('mousemove',function(e){var on=!!(e.target.closest&&e.target.closest('header nav'));
+if(on){var s=document.documentElement.lang==='en'?'You':'Vos';if(t.textContent!==s)t.textContent=s;
+var v='translate('+(e.clientX+10)+'px,'+(e.clientY+10)+'px)';
+if(!y.classList.contains('on')){y.style.transition='opacity .2s';y.style.transform=v;y.offsetWidth;y.style.transition=''}else y.style.transform=v}
+y.classList.toggle('on',on)});
+document.addEventListener('mouseleave',function(){y.classList.remove('on')});})();</script>
+<script src="i18n.js"></script>
+<style id="menu-claro">
+header{background:transparent!important;color:var(--ink)!important;border:0;border-radius:0!important;box-shadow:none!important}
+header > a:not(.btn),header > a:not(.btn) *,header .nl{color:var(--ink)!important}
+header > i.hh{display:none;position:absolute;width:8px;height:8px;background:var(--card);border:1px solid #0d99ff;pointer-events:none}
+header > i.h1{left:-5px;top:-5px}header > i.h2{right:-5px;top:-5px}header > i.h3{left:-5px;bottom:-5px}header > i.h4{right:-5px;bottom:-5px}
+header .nl.on::after{background:var(--accent)}
+header .lang-switch{background:var(--soft)}
+header .lang-thumb{background:#5c1f2e}
+header .lang-opt{color:var(--mute)}
+header .lang-switch input:not(:checked) + .lang-track .lo-es,header .lang-switch input:checked + .lang-track .lo-en{color:#fcfbf9}
+header .lang-switch input:checked + .lang-track .lo-es{color:var(--mute)}
+header .btn{background:#5c1f2e!important;color:#fcfbf9!important}
+</style>
+</body></html>

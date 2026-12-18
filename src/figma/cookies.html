@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<title>Política de cookies · Ayelen Caceres — estética Figma</title>
+<style>
+:root{--bg:#fcfbf9;--card:#ffffff;--soft:#f1e4e7;--soft2:#f7eef1;--pink:#ebd3d9;--bluesoft:#dce5f2;--maroon:#5c1f2e;--g1:#ece9ea;--g2:#d9d4d6;--g3:#cfc9cc;--g4:#e3dfe0;--line:#e3d3d8;--line2:#d9c1c9;--line3:#eadde1;--ink:#1e1620;--mute:#54405c;--mute2:#6b5a70;--accent:#5c1f2e;--accentline:#5c1f2e;--dot1:#d4c4cb;--dot2:#d9c1c9;--dot3:#e0cbd2}
+:root[data-theme=dark]{--bg:#17101a;--card:#241a28;--soft:#2d2030;--soft2:#271c2b;--pink:#4b2b39;--bluesoft:#26334d;--maroon:#8a2d47;--g1:#30263a;--g2:#3a3040;--g3:#4a3e50;--g4:#3a3040;--line:#3b2a40;--line2:#4a3550;--line3:#33243a;--ink:#f1e4e7;--mute:#b9a6c0;--mute2:#a893b0;--accent:#e7a9b8;--accentline:#b5526b;--dot1:#2d2231;--dot2:#34263a;--dot3:#2f2335;color-scheme:dark}
+html{background:var(--bg);scroll-behavior:smooth}
+html.theming *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+:root[data-theme=dark] [style*="background:#9db3d3"]{color:#1e1620!important}
+:root[data-theme=dark] header .btn{background:#fcfbf9!important;color:#1e1620!important}
+:root[data-theme=dark] svg[stroke="#5c1f2e"],:root[data-theme=dark] svg [stroke="#5c1f2e"]{stroke:#e7a9b8}
+:root[data-theme=dark] svg[fill="#5c1f2e"],:root[data-theme=dark] svg [fill="#5c1f2e"]{fill:#e7a9b8}
+:root[data-theme=dark] header{box-shadow:0 0 0 1px #3b2a40}
+:root[data-theme=dark] img{filter:brightness(.92)}
+body{margin:0}
+.root{width:100%;overflow:hidden;color:var(--ink);font:400 16px/1.6 "Adwaita Sans",Arial,sans-serif;background:var(--bg)}
+.root *{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accentline);outline-offset:3px}
+.hd{font-weight:800;letter-spacing:-.04em}
+.lab{font:700 12px/16px "Adwaita Sans",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.nl{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-weight:600;font-size:15px;color:#fcfbf9}
+.nl .sel,.nl .sel::before,.nl .sel::after{transition:opacity .18s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.nl .sel{transform:scale(.9)}.nl:hover .sel,.nl:focus-visible .sel{transform:none}
+.nl .sel::before,.nl .sel::after{display:none}
+.nl.on::after{content:"";position:absolute;left:16px;right:16px;bottom:5px;height:2px;border-radius:2px;background:#ebd3d9;transition:opacity .2s}
+.nl.on:hover::after{opacity:0}
+.lang-switch{position:relative;display:inline-block;width:64px;height:30px;flex:none;border-radius:999px;background:rgba(252,251,249,.14);cursor:pointer}
+.lang-switch input,.theme-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:5}
+.lang-track{position:relative;display:flex;width:100%;height:100%}
+.lang-thumb{position:absolute;top:3px;left:3px;width:calc(50% - 3px);height:calc(100% - 6px);border-radius:999px;background:#fcfbf9;transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:0}
+.lang-opt{position:relative;z-index:1;flex:1;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;letter-spacing:.08em;color:#d8c9d2;transition:color .4s cubic-bezier(.2,.8,.2,1)}
+.lo-es{color:#1e1620}
+.lang-switch input:checked + .lang-track .lang-thumb{transform:translateX(100%)}
+.lang-switch input:checked + .lang-track .lo-es{color:#d8c9d2}
+.lang-switch input:checked + .lang-track .lo-en{color:#1e1620}
+.lang-switch input:focus-visible + .lang-track,.theme-switch input:focus-visible + .slider{outline:2px solid #9db3d3;outline-offset:2px;border-radius:999px}
+.theme-switch{position:relative;display:inline-block;width:56px;height:30px;flex:none}
+.slider{position:absolute;inset:0;border-radius:999px;background:#8197c9;transition:background-color .4s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.sun-moon{position:absolute;height:22px;width:22px;left:4px;bottom:4px;border-radius:50%;background:#f2ce73;box-shadow:0 0 0 3px rgba(242,206,115,.3);transition:transform .4s cubic-bezier(.2,.8,.2,1),background-color .4s cubic-bezier(.2,.8,.2,1)}
+.slider svg{position:absolute;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.moon-dot{opacity:0;fill:#a99cb5;z-index:4}.md1{left:10px;top:3px;width:6px;height:6px}.md2{left:2px;top:10px;width:10px;height:10px}.md3{left:16px;top:18px;width:3px;height:3px}
+.light-ray{z-index:-1;fill:#fff;opacity:.12}.lr1{left:-8px;top:-8px;width:38px;height:38px}.lr2{left:-50%;top:-50%;width:48px;height:48px}.lr3{left:-18px;top:-18px;width:52px;height:52px}
+.cloud-d,.cloud-l{animation:cmove 6s infinite}.cloud-d{fill:rgba(255,255,255,.5);animation-delay:1s}.cloud-l{fill:rgba(255,255,255,.85)}
+.c1{left:30px;top:15px;width:24px}.c2{left:42px;top:11px;width:12px}.c3{left:22px;top:22px;width:18px}.c4{left:34px;top:19px;width:24px}.c5{left:46px;top:14px;width:12px}.c6{left:26px;top:25px;width:18px}
+@keyframes cmove{0%{transform:translateX(0)}40%{transform:translateX(4px)}80%{transform:translateX(-4px)}100%{transform:translateX(0)}}
+.stars{position:absolute;inset:0;transform:translateY(-32px);opacity:0;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.star{fill:#f7f9ec;animation:twk 2s infinite}.s1{width:18px;top:2px;left:3px;animation-delay:.3s}.s2{width:6px;top:14px;left:3px}.s3{width:11px;top:18px;left:9px;animation-delay:.6s}.s4{width:16px;top:0;left:16px;animation-delay:1.3s}
+@keyframes twk{0%{transform:scale(1)}40%{transform:scale(1.2)}80%{transform:scale(.8)}100%{transform:scale(1)}}
+.theme-switch input:checked + .slider{background:#1c1726}
+.theme-switch input:checked + .slider .sun-moon{transform:translateX(26px);background:#f4f2e6;box-shadow:0 0 0 3px rgba(244,242,230,.18)}
+.theme-switch input:checked + .slider .moon-dot{opacity:1}
+.theme-switch input:checked + .slider .stars{transform:none;opacity:1}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font-weight:700;font-size:16px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:active{transform:scale(.98)}
+.sel{position:absolute;border:2px solid #5c1f2e;pointer-events:none}
+.sel i{position:absolute;width:10px;height:10px;background:var(--card);border:1.5px solid #5c1f2e;border-radius:2px}
+.sel i:nth-child(1){left:-6px;top:-6px}.sel i:nth-child(2){right:-6px;top:-6px}.sel i:nth-child(3){left:-6px;bottom:-6px}.sel i:nth-child(4){right:-6px;bottom:-6px}
+.sel b,.sel::before{letter-spacing:0}
+.sel b{position:absolute;padding:2px 8px;background:var(--maroon);color:#fcfbf9;border-radius:4px;font:700 12px/18px "Adwaita Sans",sans-serif;white-space:nowrap}
+.hv .sel{opacity:0;transition:opacity .15s;border:1px solid #0d99ff;border-radius:0!important}
+.hv:hover .sel,.hv:focus-visible .sel{opacity:1}
+.hv .sel i{width:8px;height:8px;border:1px solid #0d99ff;border-radius:0;background:var(--card)}
+.hv .sel i:nth-child(1){left:-5px;top:-5px}.hv .sel i:nth-child(2){right:-5px;top:-5px}.hv .sel i:nth-child(3){left:-5px;bottom:-5px}.hv .sel i:nth-child(4){right:-5px;bottom:-5px}
+.hv .sel::before{content:attr(data-n);position:absolute;left:-1px;top:-23px;color:#0d99ff;font:500 12px/16px "Adwaita Sans",Arial,sans-serif;white-space:nowrap}
+.hv .sel::after{content:"";position:absolute;right:-1px;top:-22px;width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d99ff' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.hv .sel b{left:50%!important;right:auto!important;top:calc(100% + 8px)!important;transform:translateX(-50%);background:#0d99ff;border-radius:3px;font-weight:600;font-size:11px;padding:1px 7px}
+.dec{position:absolute;animation:fl 6s ease-in-out infinite}
+.hbp{animation:hbp 9s cubic-bezier(.34,1.3,.5,1) var(--dl,0s) infinite backwards}
+.cur{position:absolute;display:flex;align-items:flex-start;z-index:6;pointer-events:none}
+.tag{position:absolute;z-index:5;padding:10px 20px;border-radius:99px;font-weight:700;font-size:15px;white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.in{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.card:hover{transform:translateY(-6px)}
+.fa{animation:act 8s ease-in-out var(--dl,0s) infinite}
+.fan img{position:absolute;border-radius:10px;border:3px solid #fff;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 14px 28px -12px rgba(30,22,32,.5)}
+.fanw img{width:64%;top:2%;left:0}.fanw img:nth-child(2){top:30%;left:18%;z-index:2}.fanw img:nth-child(3){top:58%;left:36%;z-index:3}
+.fanw img:nth-child(1){transform:rotate(-2deg)}.fanw img:nth-child(3){transform:rotate(2deg)}
+.door:hover .fanw img:nth-child(1){transform:translate(-10px,-6px) rotate(-3deg)}.door:hover .fanw img:nth-child(2){transform:translateY(-6px) scale(1.03)}.door:hover .fanw img:nth-child(3){transform:translate(10px,6px) rotate(3deg)}
+.fang img{width:42%;top:50%;margin-top:-26%}.fang img:nth-child(1){left:0;transform:rotate(-7deg);margin-top:-22%}.fang img:nth-child(2){left:29%;z-index:2;margin-top:-30%}.fang img:nth-child(3){right:0;transform:rotate(7deg);margin-top:-22%}
+.door:hover .fang img:nth-child(1){transform:rotate(-12deg) translate(-12px,0)}.door:hover .fang img:nth-child(2){transform:translateY(-12px) scale(1.04)}.door:hover .fang img:nth-child(3){transform:rotate(12deg) translate(12px,0)}
+.fi{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--card);font:400 16px/1.4 "Adwaita Sans",Arial,sans-serif;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.fi:focus{outline:none;border-color:#5c1f2e;box-shadow:0 0 0 3px rgba(92,31,46,.18)}
+.so{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:transform .2s}.so:hover{transform:translateY(-3px)}
+.chip{padding:6px 12px;border:1px solid rgba(252,251,249,.28);border-radius:999px;font-size:13px;font-weight:600;color:#ebd3d9}
+.fl3{color:#fcfbf9;font-size:15px;opacity:.85}.fl3:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.fl2{display:block;margin:0 0 6px;font-weight:700;font-size:14px}
+@keyframes mdl{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-22px) rotate(calc(var(--r,0deg) + 9deg))}}
+@keyframes hbp{0%,3%{opacity:0;transform:translateY(16px) scale(.94)}9%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 4.5s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:1}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes cs1{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,34px)}}
+@keyframes cs2{0%,100%{transform:translate(0,0)}50%{transform:translate(28px,-30px)}}
+@keyframes dspin{to{transform:rotate(360deg)}}
+.dsp{animation:dspin 14s linear infinite}
+.dbob{animation:bob 6s ease-in-out infinite}
+@keyframes pen{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(-14px,8px) rotate(-8deg)}50%{transform:translate(8px,-6px) rotate(6deg)}75%{transform:translate(-6px,-2px) rotate(-4deg)}}
+.dpen{animation:pen 3.2s ease-in-out infinite;transform-origin:10px 54px}
+@media(max-width:900px){.dd{display:none!important}}
+@keyframes cm1{0%,100%{transform:translate(0,0)}30%{transform:translate(-120px,-60px)}60%{transform:translate(-30px,70px)}}
+@keyframes cm2{0%,100%{transform:translate(0,0)}35%{transform:translate(120px,-90px)}70%{transform:translate(40px,-30px)}}
+@keyframes cm3{0%,100%{transform:translate(0,0)}30%{transform:translate(150px,46px)}60%{transform:translate(70px,160px)}80%{transform:translate(-46px,70px)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes act{0%,22%{outline:2px solid #5c1f2e;outline-offset:5px;transform:translateY(-5px)}25%,100%{outline:2px solid transparent;outline-offset:5px;transform:none}}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@keyframes blink{50%{opacity:0}}
+@keyframes wig{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(2deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(47,122,85,.18)}}
+@media(max-width:900px){.dec{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hbp{opacity:1}}
+
+@font-face{font-family:"Adwaita Sans";font-weight:200 800;src:url(/fonts/adwaita-sans-Regular.ttf) format("truetype")}
+.ly{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:8px;font-weight:600;font-size:14px;transition:background .2s}.ly:hover{background:var(--soft)}
+.fl{position:absolute;animation:bob 6s ease-in-out infinite}
+.secw{position:relative;margin-top:40px}
+.sectab{position:absolute;left:0;top:-28px;padding:0;background:none;font:700 13px/20px "Adwaita Sans",Arial,sans-serif;color:var(--mute);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.secbox{background:var(--card);box-shadow:0 14px 36px -18px rgba(30,22,32,.34);border-radius:16px;padding:28px}
+.fr{position:relative}
+.frn{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.frn{transition:opacity .15s}.hv:hover > .frn,.hv:focus-within > .frn{opacity:0}
+.hv img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.so{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:transform .2s}.so:hover{transform:translateY(-3px)}
+.fl3{color:#fcfbf9;font-size:15px;opacity:.85}.fl3:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@keyframes cm1{0%,100%{transform:translate(0,0)}35%{transform:translate(-110px,-60px)}70%{transform:translate(-30px,70px)}}
+@media(max-width:900px){.rail{position:static!important;max-width:none!important}}
+</style>
+</head><body><div class="root">
+<section style="position:relative;overflow:hidden;background-image:radial-gradient(var(--dot1) 1.3px,transparent 1.4px);background-size:24px 24px;padding:24px 32px 72px">
+  <header style="position:relative;z-index:8;max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 24px;background:#1e1620;border-radius:999px;color:#fcfbf9"><i class="hh h1" aria-hidden="true"></i><i class="hh h2" aria-hidden="true"></i><i class="hh h3" aria-hidden="true"></i><i class="hh h4" aria-hidden="true"></i>
+    <a href="index.html" style="font-weight:800;font-size:17px;letter-spacing:-.02em;min-height:44px;display:flex;align-items:center">Ayelen Caceres</a>
+    <nav aria-label="Principal" style="display:flex;flex-wrap:wrap;align-items:center;gap:2px">
+      <a class="nl hv" href="index.html#sobre-mi">Sobre mí<span class="sel" aria-hidden="true" style="inset:8px 6px"><i></i><i></i><i></i><i></i></span></a><a class="nl hv" href="index.html#servicios">Servicios<span class="sel" aria-hidden="true" style="inset:8px 6px"><i></i><i></i><i></i><i></i></span></a><a class="nl hv" href="index.html#proceso">Proceso<span class="sel" aria-hidden="true" style="inset:8px 6px"><i></i><i></i><i></i><i></i></span></a><a class="nl hv" href="index.html#proyectos">Proyectos<span class="sel" aria-hidden="true" style="inset:8px 6px"><i></i><i></i><i></i><i></i></span></a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px">
+      <label class="lang-switch" title="Idioma / Language"><input type="checkbox" aria-label="Cambiar idioma / Switch language"><span class="lang-track"><span class="lang-opt lo-es">ES</span><span class="lang-opt lo-en">EN</span><span class="lang-thumb" aria-hidden="true"></span></span></label>
+      <label class="theme-switch" title="Cambiar tema"><input type="checkbox" aria-label="Cambiar entre tema claro y oscuro"><span class="slider"><span class="sun-moon"><svg class="moon-dot md1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="moon-dot md2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="moon-dot md3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="light-ray lr1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="light-ray lr2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="light-ray lr3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-d c1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-d c2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-d c3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-l c4" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-l c5" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg><svg class="cloud-l c6" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></svg></span><span class="stars"><svg class="star s1" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"/></svg><svg class="star s2" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"/></svg><svg class="star s3" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"/></svg><svg class="star s4" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"/></svg></span></span></label>
+      <a class="btn" href="index.html#contacto" style="min-height:44px;padding:0 22px;border-radius:999px;background:var(--bg);color:var(--ink);font-size:15px">Escribime</a>
+    </div>
+  </header>
+  <div style="position:relative;z-index:3;max-width:1200px;margin:0 auto;padding-top:40px;min-height:340px">
+    <a href="index.html" class="in" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:4px">← Volver al inicio</a>
+    <div style="text-align:center;padding:24px 0 8px">
+      <div class="lab in" style="color:var(--mute);animation-delay:.08s">◇ Legal</div>
+      <h1 class="hd in" style="animation-delay:.14s;margin:20px auto 0;max-width:900px;font-size:clamp(40px,5.2vw,76px);line-height:1;letter-spacing:-.045em">Política de cookies <span style="color:var(--accent)">y privacidad</span></h1>
+      <p class="in" style="animation-delay:.28s;margin:28px auto 0;color:var(--mute)">Última actualización: 24 de noviembre de 2026</p>
+    </div>
+  </div>
+</section>
+<section style="max-width:820px;margin:0 auto;padding:40px 32px 112px;font-size:17px;line-height:1.7">
+  <h2 class="hd" style="margin:44px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.03em">Quién es responsable</h2><p style="margin:0 0 14px">Este sitio es de Ayelen Caceres, diseñadora UX/UI y web con base en Resistencia, Chaco, Argentina. Podés escribirme a <a href="mailto:hola@ayelenec.com" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">hola@ayelenec.com</a> por cualquier duda sobre tus datos.</p>
+  <h2 class="hd" style="margin:44px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.03em">Qué son las cookies</h2><p style="margin:0 0 14px">Son archivos pequeños que un sitio guarda en tu navegador para recordar algo. Este sitio usa además el almacenamiento local del navegador (localStorage), que funciona de forma parecida.</p>
+  <h2 class="hd" style="margin:44px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.03em">Qué guarda este sitio</h2><div style="margin:12px 0 0;display:grid;gap:8px">
+  <div class="lab" style="display:grid;grid-template-columns:1.1fr 1.4fr 2.4fr 1.2fr 1.4fr;gap:12px;padding:0 16px;color:var(--mute);font-size:11px"><span>Nombre</span><span>Quién la pone</span><span>Para qué sirve</span><span>Duración</span><span>Tipo</span></div>
+  <div style="display:grid;grid-template-columns:1.1fr 1.4fr 2.4fr 1.2fr 1.4fr;gap:12px;padding:14px 16px;background:var(--soft);border-radius:12px;font-size:14px;line-height:1.5"><b>theme</b><span>Este sitio (localStorage)</span><span>Recordar si elegiste tema claro u oscuro.</span><span>Hasta que lo borres</span><span>Necesaria</span></div>
+  <div style="display:grid;grid-template-columns:1.1fr 1.4fr 2.4fr 1.2fr 1.4fr;gap:12px;padding:14px 16px;background:var(--card);border-radius:12px;font-size:14px;line-height:1.5"><b>lang</b><span>Este sitio (localStorage)</span><span>Recordar el idioma que elegiste.</span><span>Hasta que lo borres</span><span>Necesaria</span></div>
+  <div style="display:grid;grid-template-columns:1.1fr 1.4fr 2.4fr 1.2fr 1.4fr;gap:12px;padding:14px 16px;background:var(--card);border-radius:12px;font-size:14px;line-height:1.5"><b>cookie-consent</b><span>Este sitio (localStorage)</span><span>Recordar tu decisión sobre las cookies.</span><span>Hasta que lo borres</span><span>Necesaria</span></div>
+  <div style="display:grid;grid-template-columns:1.1fr 1.4fr 2.4fr 1.2fr 1.4fr;gap:12px;padding:14px 16px;background:var(--soft);border-radius:12px;font-size:14px;line-height:1.5"><b>_clck</b><span>Microsoft Clarity</span><span>Identificador anónimo para reconocer un mismo navegador entre visitas.</span><span>Hasta 1 año</span><span>Analítica (con tu permiso)</span></div>
+  <div style="display:grid;grid-template-columns:1.1fr 1.4fr 2.4fr 1.2fr 1.4fr;gap:12px;padding:14px 16px;background:var(--card);border-radius:12px;font-size:14px;line-height:1.5"><b>_clsk</b><span>Microsoft Clarity</span><span>Une las páginas que ves en una misma visita.</span><span>1 día</span><span>Analítica (con tu permiso)</span></div>
+</div>
+  <h2 class="hd" style="margin:44px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.03em">Analítica con Microsoft Clarity</h2><p style="margin:0 0 14px">Uso Microsoft Clarity para ver cómo se navega el sitio: mapas de calor y grabaciones de la sesión. Me sirve para detectar partes confusas y mejorar el diseño. No lo uso para identificarte ni para publicidad.</p><p style="margin:0 0 14px">Clarity solo se carga si aceptás las cookies. Si rechazás, no se instala ninguna cookie de analítica. Microsoft procesa estos datos según su propia política de privacidad: privacy.microsoft.com/privacystatement.</p>
+  <h2 class="hd" style="margin:44px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.03em">Cómo cambiar tu decisión</h2><p style="margin:0 0 14px">Podés cambiar de opinión cuando quieras con el botón "Preferencias de cookies" que está en el pie de cada página.</p><p style="margin:0 0 14px">Si rechazás después de haber aceptado, dejo de usar Clarity y se borran sus cookies. También podés borrarlas desde la configuración de tu navegador.</p>
+  <h2 class="hd" style="margin:44px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.03em">Formulario de contacto</h2><p style="margin:0 0 14px">Si me escribís desde el formulario, uso tu nombre, email y mensaje solo para responderte. El envío pasa por el servicio Web3Forms. No comparto tus datos con nadie más ni los uso para otra cosa.</p>
+  <h2 class="hd" style="margin:44px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.03em">Tus derechos</h2><p style="margin:0 0 14px">Podés pedirme acceso, corrección o eliminación de tus datos escribiendo a mi email. En Argentina rige la Ley 25.326 de Protección de Datos Personales; su autoridad de control es la Agencia de Acceso a la Información Pública (AAIP). Si estás en la Unión Europea o el Reino Unido, también te corresponden los derechos del RGPD, incluido el de retirar tu consentimiento en cualquier momento.</p>
+  <h2 class="hd" style="margin:44px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.03em">Cambios en esta política</h2><p style="margin:0 0 14px">Si cambio algo (por ejemplo, sumo una herramienta nueva), actualizo esta página y la fecha de arriba.</p>
+</section>
+<footer style="background:#1e1620;color:#d8c9d2;padding:64px 32px 32px">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-wrap:wrap;gap:40px 64px;justify-content:space-between">
+      <div style="max-width:280px"><img src="assets/monograma-ac-nube.svg" alt="" width="107" height="72" style="display:block;margin-bottom:16px"><p style="margin:0;font-size:14px;display:flex;flex-direction:column;gap:2px"><span>Diseñadora UX/UI y web</span><span>Resistencia, Chaco / Argentina</span></p></div>
+      <nav aria-label="Navegación" style="display:flex;flex-direction:column;gap:10px"><h3 class="lab" style="margin:0 0 4px;color:#9db3d3">Navegación</h3><a class="fl3" href="index.html">Inicio</a><a class="fl3" href="index.html#servicios">Servicios</a><a class="fl3" href="index.html#proceso">Proceso</a><a class="fl3" href="index.html#proyectos">Proyectos</a><a class="fl3" href="index.html#sobre-mi">Sobre mí</a></nav>
+      <div style="display:flex;flex-direction:column;gap:10px"><h3 class="lab" style="margin:0 0 4px;color:#9db3d3">Contacto</h3><a class="fl3" href="mailto:hola@ayelenec.com">hola@ayelenec.com</a><a class="fl3" href="index.html#contacto">Escribime</a></div>
+      <div style="display:flex;flex-direction:column;gap:10px"><h3 class="lab" style="margin:0 0 4px;color:#9db3d3">Redes</h3><ul style="display:flex;gap:10px;margin:0;padding:0;list-style:none"><li><a href="https://www.linkedin.com/in/ayelenecuxui/" target="_blank" rel="me noopener" aria-label="LinkedIn" class="so" style="color:#fcfbf9;background:rgba(252,251,249,.12)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1-.02 5 2.5 2.5 0 0 1 .02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.64h.05c.53-.96 1.84-1.97 3.78-1.97 4.04 0 4.37 2.5 4.37 5.76V21h-4v-5.3c0-1.26-.02-2.9-1.9-2.9-1.9 0-2.2 1.38-2.2 2.8V21H9V9Z" fill="currentColor"/></svg></a></li><li><a href="https://www.instagram.com/ayelenec.uxui/" target="_blank" rel="me noopener" aria-label="Instagram" class="so" style="color:#fcfbf9;background:rgba(252,251,249,.12)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a></li></ul></div>
+    </div>
+    <div class="hd" aria-hidden="true" style="font-size:clamp(52px,10.5vw,150px);line-height:.92;letter-spacing:-.05em;color:#fcfbf9">Ayelen <span style="color:#ebd3d9">Caceres</span></div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;font-size:14px"><span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px"><a class="fl3" href="cookies.html" style="font-size:14px">Política de cookies</a><button type="button" class="fl3" data-cookie-prefs style="background:none;border:0;padding:0;font:inherit;font-size:14px;cursor:pointer">Preferencias de cookies</button></span><span>© 2026 Ayelen Caceres / Diseño UX/UI / Web</span></div>
+  </div>
+</footer>
+</div><script>
+(function(){var r=document.documentElement;
+function sync(){var d=r.getAttribute('data-theme')==='dark';document.querySelectorAll('.theme-switch input').forEach(function(i){i.checked=d;});}
+document.addEventListener('change',function(e){var t=e.target;if(!t.matches||!t.matches('.theme-switch input'))return;var n=t.checked?'dark':'light';r.classList.add('theming');r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(x){}sync();setTimeout(function(){r.classList.remove('theming')},450);});
+sync();new MutationObserver(sync).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});})();
+</script><style id="cp-css">
+#cp{position:fixed;inset:0;z-index:200;display:none;align-items:flex-end;justify-content:center;padding:24px;background:rgba(30,22,32,.38)}
+#cp.on{display:flex}
+#cp .box{width:min(440px,100%);background:var(--card);color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 24px 60px -20px rgba(30,22,32,.55);font-family:"Adwaita Sans",Arial,sans-serif}
+#cp h2{margin:0 0 8px;font-size:22px;letter-spacing:-.03em;line-height:1.15}
+#cp p{margin:0 0 20px;font-size:15px;line-height:1.55;color:var(--mute)}
+#cp p a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#cp .row{display:flex;flex-wrap:wrap;gap:10px}
+#cp button{min-height:44px;padding:0 20px;border-radius:999px;border:0;font:700 15px "Adwaita Sans",Arial,sans-serif;cursor:pointer}
+#cp .ok{background:#5c1f2e;color:#fcfbf9}
+#cp .no{background:var(--soft);color:var(--ink)}
+#cp .st{margin:16px 0 0;font-size:13px;color:var(--mute)}
+</style><div id="cp" role="dialog" aria-modal="true" aria-labelledby="cp-t"><div class="box"><h2 id="cp-t">Preferencias de cookies</h2><p>Uso cookies de analítica (Microsoft Clarity) para entender cómo se usa el sitio y mejorarlo. Solo se activan si las aceptás. <a href="cookies.html">Ver política de cookies</a></p><div class="row"><button type="button" class="ok" data-cp="accepted">Aceptar</button><button type="button" class="no" data-cp="rejected">Rechazar</button></div><p class="st" id="cp-s"></p></div></div><script>(function(){var d=document,cp=function(){return d.getElementById('cp')},K='cookie-consent';
+function st(){var v=null;try{v=localStorage.getItem(K)}catch(e){}var s=d.getElementById('cp-s');if(s)s.textContent=v==='accepted'?'Ahora: aceptadas.':v==='rejected'?'Ahora: rechazadas.':'Todavía no elegiste.'}
+function open(){st();cp().classList.add('on');var b=cp().querySelector('.ok');b&&b.focus()}
+function close(){cp().classList.remove('on')}
+d.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('[data-cookie-prefs]')){e.preventDefault();open();return}
+var c=t.closest&&t.closest('[data-cp]');if(c){try{localStorage.setItem(K,c.getAttribute('data-cp'))}catch(x){}st();setTimeout(close,500);return}
+if(t.id==='cp')close()});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&cp()&&cp().classList.contains('on'))close()});})();</script>
+<style id="up-css">
+#up{position:fixed;right:24px;bottom:24px;z-index:150;width:48px;height:48px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:#5c1f2e;color:#fcfbf9;cursor:pointer;box-shadow:0 12px 28px -10px rgba(30,22,32,.55);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background-color .2s}
+#up.on{opacity:1;transform:none;pointer-events:auto}
+#up:hover{background:#7a2a3e;transform:translateY(-3px)}
+#up:focus-visible{outline:2px solid #9db3d3;outline-offset:3px}
+:root[data-theme=dark] #up{background:#ebd3d9;color:#1e1620}
+:root[data-theme=dark] #up:hover{background:#f1e4e7}
+</style><button type="button" id="up" aria-label="Volver arriba"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><script>(function(){var b=document.getElementById('up');function t(){b.classList.toggle('on',(window.pageYOffset||document.documentElement.scrollTop)>500)}
+window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
+<style id="menu-cursor">
+header .nl .sel{display:none!important}
+#yo{position:fixed;left:0;top:0;z-index:300;display:flex;align-items:flex-start;pointer-events:none;opacity:0;transition:transform .18s ease-out,opacity .2s}
+#yo.on{opacity:1}
+#yo b{background:#5c1f2e;color:#fcfbf9;border-radius:4px;padding:0 7px;margin:11px 0 0 -3px;font:700 11px/17px "Adwaita Sans",Arial,sans-serif}
+:root[data-theme=dark] #yo{filter:brightness(1.7)}
+</style>
+<div id="yo" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#5c1f2e"><path d="M3 2l18 9-8 2-3 8z"/></svg><b></b></div>
+<script>(function(){var y=document.getElementById('yo'),t=y.querySelector('b');
+if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+document.addEventListener('mousemove',function(e){var on=!!(e.target.closest&&e.target.closest('header nav'));
+if(on){var s=document.documentElement.lang==='en'?'You':'Vos';if(t.textContent!==s)t.textContent=s;
+var v='translate('+(e.clientX+10)+'px,'+(e.clientY+10)+'px)';
+if(!y.classList.contains('on')){y.style.transition='opacity .2s';y.style.transform=v;y.offsetWidth;y.style.transition=''}else y.style.transform=v}
+y.classList.toggle('on',on)});
+document.addEventListener('mouseleave',function(){y.classList.remove('on')});})();</script>
+<script src="i18n.js"></script>
+<style id="menu-claro">
+header{background:transparent!important;color:var(--ink)!important;border:0;border-radius:0!important;box-shadow:none!important}
+header > a:not(.btn),header > a:not(.btn) *,header .nl{color:var(--ink)!important}
+header > i.hh{display:none;position:absolute;width:8px;height:8px;background:var(--card);border:1px solid #0d99ff;pointer-events:none}
+header > i.h1{left:-5px;top:-5px}header > i.h2{right:-5px;top:-5px}header > i.h3{left:-5px;bottom:-5px}header > i.h4{right:-5px;bottom:-5px}
+header .nl.on::after{background:var(--accent)}
+header .lang-switch{background:var(--soft)}
+header .lang-thumb{background:#5c1f2e}
+header .lang-opt{color:var(--mute)}
+header .lang-switch input:not(:checked) + .lang-track .lo-es,header .lang-switch input:checked + .lang-track .lo-en{color:#fcfbf9}
+header .lang-switch input:checked + .lang-track .lo-es{color:var(--mute)}
+header .btn{background:#5c1f2e!important;color:#fcfbf9!important}
+</style>
+</body></html>

@@ -1,28 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
-import Services from '../components/Services.astro';
-import ProjectDoors from '../components/ProjectDoors.astro';
-import Process from '../components/Process.astro';
-import About from '../components/About.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
-import ContactModal from '../components/ContactModal.astro';
----
+import { render } from '../figma/render';
 
-<BaseLayout>
-  <Header />
-  <main id="contenido">
-    <Hero />
-    <Marquee />
-    <Services />
-    <Process />
-    <ProjectDoors />
-    <About />
-    <Contact />
-  </main>
-  <Footer />
-  <ContactModal />
-</BaseLayout>
+return render('index', 'es');
+---
