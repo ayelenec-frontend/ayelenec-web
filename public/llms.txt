@@ -18,7 +18,7 @@ Portfolio bilingüe: la versión en español está en la raíz y la versión en 
 
 ## Proyectos (sitios publicados de clientes)
 
-- [Termas de Chillán](https://termaschillan.cl/)
+- [Termas Chillán](https://termaschillan.cl/)
 - [La Butiq](https://labutiq.cl/)
 - [YoProfe](https://yoprofe.cl/)
 - [BCD Travel](https://bcdtravel.es/)

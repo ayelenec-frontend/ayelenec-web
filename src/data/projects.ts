@@ -33,7 +33,7 @@ export const projects: Project[] = [
   {
     slug: 'termas-de-chillan',
     image: '/work/termas-de-chillan.webp',
-    client: 'Hotel Termas de Chillán',
+    client: 'Hotel Termas Chillán',
     country: 'Chile',
     kind: 'redesign',
     title: {
