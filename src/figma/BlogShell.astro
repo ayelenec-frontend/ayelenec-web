@@ -1,0 +1,105 @@
+---
+// Marco del blog con el diseño "Figma": usa el mismo encabezado, pie y estilos que el
+// resto del sitio, y traduce las variables que ya usaban los componentes del blog.
+import { renderHtml } from './render';
+import { site } from '../data/site';
+import { altPath, getLang } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const lang = getLang(Astro.url);
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const head = `<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>window.ALT_PATH=${JSON.stringify(altPath(Astro.url.pathname))};window.WEB3FORMS_KEY=${JSON.stringify(site.web3formsKey)}</script>`;
+
+const html = renderHtml('cookies', lang, head);
+const headInner = html.slice(html.indexOf('<head>') + 6, html.indexOf('</head>'));
+const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>'));
+const before = body.slice(0, body.indexOf('</header>') + 9) + '</section>';
+const after = body.slice(body.indexOf('<footer'));
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Fragment set:html={headInner} />
+  </head>
+  <body>
+    <Fragment set:html={before} />
+    <div class="blog-main"><slot /></div>
+    <Fragment set:html={after} />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --surface: var(--bg);
+    --surface-raised: var(--card);
+    --surface-sunken: var(--soft);
+    --text-body: var(--mute);
+    --ink-muted: var(--mute2);
+    --plume: var(--accent);
+    --on-plume: var(--bg);
+    --plume-tint: var(--soft);
+    --sky: #9db3d3;
+    --egg: #dce5f2;
+    --rust: #8e2f44;
+    --moss: #54405c;
+    --panel: #2e1f33;
+    --panel-ink: #fcfbf9;
+    --font-display: 'Adwaita Sans', Arial, sans-serif;
+    --font-sans: 'Adwaita Sans', Arial, sans-serif;
+    --font-mono: 'Adwaita Sans', Arial, sans-serif;
+    --paper-grain-light: none;
+    --radius-pill: 999px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-24: 6rem;
+  }
+  .blog-main .container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 32px;
+  }
+  .blog-main :where(h1, h2, h3, p, ul, ol, figure, blockquote) {
+    margin: 0;
+    padding: 0;
+  }
+  .blog-main :where(ul) {
+    list-style: none;
+  }
+  .blog-main :where(button) {
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .blog-main h1,
+  .blog-main h2,
+  .blog-main h3 {
+    letter-spacing: -0.035em;
+  }
+  .blog-main img {
+    max-width: 100%;
+  }
+  .blog-dots {
+    background-image: radial-gradient(var(--dot1) 1.3px, transparent 1.4px);
+    background-size: 24px 24px;
+  }
+</style>

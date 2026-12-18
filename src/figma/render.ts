@@ -39,6 +39,10 @@ const meta: Record<Page, Record<Lang, [string, string]>> = {
 const localize = (path: string, lang: Lang) => (lang === 'en' ? '/en' + path : path);
 
 export function render(page: Page, lang: Lang = 'es'): Response {
+  return new Response(renderHtml(page, lang), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
+export function renderHtml(page: Page, lang: Lang, customHead?: string): string {
   const { html, path } = pages[page];
   const [title, description] = meta[page][lang];
   const url = (p: string, l: Lang) => new URL(localize(p, l), site.url).href;
@@ -85,7 +89,7 @@ if(location.hash==='#escribime'){var b=document.querySelector('header a.btn');if
   let out = html
     .replace(/\r\n/g, '\n')
     .replace(/<html lang="es"/, `<html lang="${lang}"`)
-    .replace(/<title>[^<]*<\/title>/, () => head)
+    .replace(/<title>[^<]*<\/title>/, () => customHead ?? head)
     // En las paginas internas no hay formulario emergente: se abre el de la portada.
     .replaceAll('href="index.html#contacto"', `href="${home}#escribime"`)
     .replace(/(["'])(index|web|grafico|cookies)\.html(#[\w-]*)?\1/g, (_m, q, name, hash = '') => `${q}${routes[name]}${hash}${q}`)
@@ -95,8 +99,9 @@ if(location.hash==='#escribime'){var b=document.querySelector('header a.btn');if
       /href="#contacto"( style="[^"]*">Descargar CV)/,
       `href="/cv/cv-ayelen-caceres-${lang}.pdf" download$1`,
     )
-    // Blog en el menu y en el pie
-    .replace(/(<nav aria-label="(?:Principal|Navegación)"[\s\S]*?)(<\/nav>)/g, '$1<a class="nl" href="/blog/">Blog</a>$2')
+    // Blog en el menu y en el pie, cada uno con el estilo de sus vecinos
+    .replace(/(<nav aria-label="Principal"[\s\S]*?)(<\/nav>)/, '$1<a class="nl" href="/blog/">Blog</a>$2')
+    .replace(/(<nav aria-label="Navegación"[\s\S]*?)(<\/nav>)/, '$1<a class="fl3" href="/blog/">Blog</a>$2')
     // Mismos valores de consentimiento que ya guardaba el sitio
     .replaceAll('data-cp="accepted"', 'data-cp="granted"')
     .replaceAll('data-cp="rejected"', 'data-cp="denied"')
@@ -104,5 +109,5 @@ if(location.hash==='#escribime'){var b=document.querySelector('header a.btn');if
     .replaceAll("v==='rejected'", "v==='denied'")
     .replace('</body>', () => `${tail}\n</body>`);
 
-  return new Response(out, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  return out;
 }

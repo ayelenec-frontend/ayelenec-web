@@ -1,8 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { t, type Lang } from '../i18n';
-import CtaButton from './CtaButton.astro';
-import { sel } from '../lib/ig';
 
 
 interface Props {
@@ -16,7 +14,7 @@ const d = post.data;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const words = d.title.trim().split(/\s+/);
 const tail = words.splice(Math.max(words.length - 2, 1)).join(' ');
-const titleHtml = (words.length ? esc(words.join(' ')) + ' ' : '') + sel(esc(tail));
+const titleHtml = (words.length ? esc(words.join(' ')) + ' ' : '') + `<span class="post-mark">${esc(tail)}<span class="sel" aria-hidden="true" style="inset:0 -8px"><i></i><i></i><i></i><i></i></span></span>`;
 const backHref = lang === 'en' ? '/en/blog/' : '/blog/';
 const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
   day: 'numeric',
@@ -27,7 +25,7 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
 ---
 
 <article class="post">
-  <header class:list={['post-hero', { 'has-cover': !!d.cover }]} style={d.cover ? `--cover: url('${d.cover}')` : undefined}>
+  <header class:list={['post-hero', d.cover ? 'has-cover' : 'blog-dots']} style={d.cover ? `--cover: url('${d.cover}')` : undefined}>
     <div class="container post-head">
       <h1 class="post-title" set:html={titleHtml} />
       {d.description && <p class="post-sub">{d.description}</p>}
@@ -50,7 +48,7 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
   <section class="post-foot">
     <div class="container post-cta">
       {d.cta && d.cta.length > 0 ? d.cta.map((line) => <p>{line}</p>) : <p>{s.cta}</p>}
-      <CtaButton label={s.ctaBtn} data-open-contact onDark />
+      <a class="btn post-btn" href={lang === 'en' ? '/en/#escribime' : '/#escribime'}>{s.ctaBtn}</a>
     </div>
   </section>
 </article>
@@ -64,8 +62,8 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
     overflow-x: clip; /* los bloques full-bleed no generan scroll horizontal */
   }
   :global(:root[data-theme='dark']) .post {
-    --read: #f6f1e4;
-    --read-soft: #f6f1e4;
+    --read: #f1e4e7;
+    --read-soft: #f1e4e7;
   }
 
   /* Franja de titulo: foto de fondo oscurecida con filtro (sin capas translucidas) */
@@ -74,20 +72,10 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
     isolation: isolate;
     display: flex;
     align-items: center;
-    min-height: 520px;
-    padding: 190px 0 var(--space-16);
-    background-color: #2e2a24;
-    color: #f6efe2;
+    min-height: 380px;
+    padding: 72px 0 var(--space-12);
+    color: var(--ink);
     text-align: center;
-  }
-  /* Textura de papel (el grano claro que usan las franjas oscuras del sitio) + una luz suave */
-  .post-hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: var(--paper-grain-light), radial-gradient(ellipse at 50% 0%, rgba(246, 239, 226, 0.1), transparent 65%);
-    pointer-events: none;
   }
   .post-hero.has-cover::before {
     content: '';
@@ -99,14 +87,29 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
     background-position: center;
     filter: brightness(0.5) saturate(1.1);
   }
+  .post-title :global(.post-mark) {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.1em;
+    color: var(--accent);
+  }
+  .has-cover {
+    color: #fcfbf9;
+  }
+  .has-cover .post-title,
+  .has-cover .post-title :global(.post-mark),
+  .has-cover .post-sub,
+  .has-cover .post-meta {
+    color: #fcfbf9;
+  }
   .post-head {
     max-width: 900px;
   }
   .post-title {
     font-size: clamp(2rem, 5vw, 3.25rem);
-    font-weight: 500;
+    font-weight: 800;
     line-height: 1.1;
-    color: #f6efe2;
+    color: var(--ink);
     text-wrap: balance;
   }
   .post-sub {
@@ -115,7 +118,7 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
     font-family: var(--font-sans);
     font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
     line-height: 1.6;
-    color: #e6dcc6;
+    color: var(--mute);
     text-wrap: balance;
   }
   .post-meta {
@@ -126,7 +129,7 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #d8cfbe;
+    color: var(--mute2);
   }
 
   /* ---- Cuerpo ---- */
@@ -161,9 +164,16 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
   }
 
   /* ---- Cierre: banda oscura con llamado a escribir ---- */
+  .post-btn {
+    background: #fcfbf9;
+    color: #1e1620;
+  }
   .post-foot {
-    background-color: #2e2a24;
-    color: #f6efe2;
+    max-width: 1136px;
+    margin: 0 auto var(--space-16);
+    border-radius: 28px;
+    background-color: #2e1f33;
+    color: #fcfbf9;
     text-align: center;
   }
   .post-cta {
@@ -178,12 +188,12 @@ const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
     font-family: var(--font-display);
     font-size: 1.5rem;
     line-height: 1.4;
-    color: #f6efe2;
+    color: #fcfbf9;
   }
   .post-cta p + p {
     font-family: var(--font-sans);
     font-size: 1.0625rem;
-    color: #d8cfbe;
+    color: #d8c9d2;
   }
 
   /* ---- Prose (contenido markdown) ---- */

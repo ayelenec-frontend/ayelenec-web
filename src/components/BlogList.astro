@@ -3,7 +3,6 @@
 // Lo usan /blog y /en/blog.
 import type { CollectionEntry } from 'astro:content';
 import { t, type Lang } from '../i18n';
-import { sel } from '../lib/ig';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
@@ -21,10 +20,10 @@ const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-AR', {
 const hrefOf = (slug: string) => `${lang === 'en' ? '/en' : ''}/blog/${slug}/`;
 ---
 
-<main id="contenido" class="blog-index">
+<main id="contenido" class="blog-index blog-dots">
   <div class="container">
     <header class="bl-head">
-      <h1 set:html={sel(s.title)} />
+      <h1><span class="bl-mark">{s.title}<span class="sel" aria-hidden="true" style="inset:0 -8px"><i></i><i></i><i></i><i></i></span></span></h1>
       <p class="bl-lead">{s.intro}</p>
     </header>
 
@@ -107,7 +106,7 @@ const hrefOf = (slug: string) => `${lang === 'en' ? '/en' : ''}/blog/${slug}/`;
 
 <style>
   .blog-index {
-    padding-top: 172px;
+    padding-top: 72px;
     padding-bottom: var(--space-24);
     background-color: var(--surface);
   }
@@ -117,10 +116,15 @@ const hrefOf = (slug: string) => `${lang === 'en' ? '/en' : ''}/blog/${slug}/`;
     margin-bottom: var(--space-8);
   }
   .bl-head h1 {
-    font-style: italic;
-    font-weight: 400;
+    font-weight: 800;
     font-size: clamp(2.75rem, 8vw, 4.5rem);
     line-height: 1.05;
+  }
+  .bl-mark {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.1em;
+    color: var(--accent);
   }
   .bl-lead {
     margin: var(--space-3) auto 0;
@@ -326,7 +330,7 @@ const hrefOf = (slug: string) => `${lang === 'en' ? '/en' : ''}/blog/${slug}/`;
   }
 
   .bl-title {
-    font-family: var(--font-display);
+    font-weight: 800;
     font-size: 1.375rem;
     line-height: 1.2;
     display: -webkit-box;

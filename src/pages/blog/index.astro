@@ -1,9 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import ContactModal from '../../components/ContactModal.astro';
+import BlogShell from '../../figma/BlogShell.astro';
 import BlogList from '../../components/BlogList.astro';
 import { getLang, t } from '../../i18n';
 import { site } from '../../data/site';
@@ -15,9 +12,6 @@ const posts = (await getCollection('blog', (e) => e.data.lang === lang && !e.dat
 );
 ---
 
-<BaseLayout noindex title={`${s.title} · ${site.name}`} description={s.intro}>
-  <Header />
+<BlogShell title={`${s.title} · ${site.name}`} description={s.intro}>
   <BlogList posts={posts} lang={lang} />
-  <Footer />
-  <ContactModal />
-</BaseLayout>
+</BlogShell>
