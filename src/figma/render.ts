@@ -151,7 +151,7 @@ if(location.hash==='#escribime'){var b=document.querySelector('header a.btn');if
 
   if (lang !== 'en') return out;
 
-  out = out.replaceAll('href="/servicios/"', 'href="/en/servicios/"');
+  out = out.replaceAll('href="/servicios/diseno-ux-ui-y-web/"', 'href="/en/servicios/diseno-ux-ui-y-web/"');
   // Solo el cuerpo: el <head> ya se arma en el idioma que corresponde.
 
   const body = out.indexOf('<body');

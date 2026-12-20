@@ -28,6 +28,7 @@ export const services: Record<Lang, Service> = {
       "al sitio en línea"
     ],
     "intro": [
+      "Diseño interfaces y sitios que se entienden, se usan y pueden crecer.",
       "Tu sitio es, muchas veces, el primer contacto con tu negocio. Tiene que cargar rápido, explicar qué ofrecés y dejar claro el siguiente paso: reservar, comprar, pedir un presupuesto o escribirte. Diseño y desarrollo sitios institucionales y tiendas en línea, y también me ocupo de que sigan funcionando y mejorando después de publicados.",
       "Una interfaz clara no se nota: la persona llega, encuentra lo que busca y hace lo que vino a hacer. Cuando eso no pasa, aparecen las consultas repetidas, los formularios a medio completar y las ventas que se caen en el último paso. Mi trabajo es diseñar ese recorrido antes de que se construya, para que las decisiones se tomen sobre algo que ya se puede ver y probar.",
       "Soy diseñadora UX/UI y web. Vivo en Resistencia, Chaco, y trabajo de forma remota con personas y equipos de Argentina, Chile y España, en español y en inglés."
@@ -148,6 +149,7 @@ export const services: Record<Lang, Service> = {
       "to live site"
     ],
     "intro": [
+      "I design interfaces and websites that are easy to understand, use and grow.",
       "Your website is often the first contact with your business. It needs to load fast, explain what you offer and make the next step clear: book, buy, ask for a quote or get in touch. I design and build company websites and online stores, and I also make sure they keep working and improving after launch.",
       "A clear interface goes unnoticed: people arrive, find what they are looking for and do what they came to do. When that does not happen, you get the same questions again and again, half-filled forms and sales lost at the last step. My job is to design that journey before it is built, so decisions are made on something you can already see and try.",
       "I am a UX/UI and web designer. I live in Resistencia, Chaco, and work remotely with people and teams in Argentina, Chile and Spain, in Spanish and English."
