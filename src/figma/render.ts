@@ -6,6 +6,7 @@ import grafico from './grafico.html?raw';
 import cookies from './cookies.html?raw';
 import { site } from '../data/site';
 import { popup } from './popup';
+import { toEnglish } from './translate';
 import { t, type Lang } from '../i18n';
 
 const CLARITY_ID = 'zgn29u60lh';
@@ -148,5 +149,11 @@ if(location.hash==='#escribime'){var b=document.querySelector('header a.btn');if
     .replaceAll("v==='rejected'", "v==='denied'")
     .replace('</body>', () => `${page === 'index' ? '' : popup}${tail}\n</body>`);
 
-  return out;
+  if (lang !== 'en') return out;
+
+  // Solo el cuerpo: el <head> ya se arma en el idioma que corresponde.
+
+  const body = out.indexOf('<body');
+
+  return out.slice(0, body) + toEnglish(out.slice(body));
 }
