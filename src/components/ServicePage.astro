@@ -11,19 +11,9 @@ const lang = getLang(Astro.url);
 const base = lang === 'en' ? '/en' : '';
 const ui =
   lang === 'en'
-    ? { label: 'Services', see: 'See cases ↓', tools: 'Tools', offer: 'Web', process: 'Process', deliver: 'Deliverables', work: 'Projects', faq: 'Questions' }
-    : { label: 'Servicios', see: 'Ver casos ↓', tools: 'Herramientas', offer: 'Web', process: 'Proceso', deliver: 'Entregables', work: 'Proyectos', faq: 'Dudas' };
+    ? { label: 'Services', tools: 'Tools', offer: 'Web', process: 'Process', deliver: 'Deliverables', work: 'Projects', faq: 'Questions' }
+    : { label: 'Servicios', tools: 'Herramientas', offer: 'Web', process: 'Proceso', deliver: 'Entregables', work: 'Proyectos', faq: 'Dudas' };
 const tools = ['Figma', 'WordPress', 'Elementor', 'Shopify', 'WooCommerce', 'Search Console'];
-const shots: Record<string, string> = {
-  'Hotel Termas': 'termas-de-chillan',
-  YoProfe: 'yoprofe',
-  'La Butiq': 'la-butiq',
-  'TW Log': 'tw-logistica',
-  BCD: 'bcd-travel',
-  Aldea: 'aldea-nativa',
-  Auto360: 'auto360',
-};
-const shot = (client: string) => Object.entries(shots).find(([name]) => client.startsWith(name))?.[1];
 const tints = ['#5c1f2e', '#54405c'];
 ---
 
@@ -38,7 +28,6 @@ const tints = ['#5c1f2e', '#54405c'];
         <p class="lead">{s.intro[0]}</p>
         <div class="actions">
           <a class="btn solid" href={`${base}/#escribime`}>{s.cta.button}</a>
-          <a class="btn ghost" href="#casos">{ui.see}</a>
         </div>
         <ul class="chips" aria-label={ui.tools}>{tools.map((t) => <li>{t}</li>)}</ul>
       </div>
@@ -102,21 +91,10 @@ const tints = ['#5c1f2e', '#54405c'];
       {s.deliverables.note && <p class="note">{s.deliverables.note}</p>}
     </section>
 
-    <section class="wrap block" id="casos">
+    <section class="wrap block work">
       <p class="lab kicker">{ui.work}</p>
       <h2>{s.casesTitle}</h2>
-      <div class="cases">
-        {s.cases.map(([client, text]) => (
-          <div class="case">
-            {shot(client) && <img src={`/work/${shot(client)}.webp`} alt="" loading="lazy" />}
-            <div>
-              <h3>{client}</h3>
-              <p>{text}</p>
-            </div>
-          </div>
-        ))}
-        <a class="case all" href={`${base}/proyectos/web/`}>{s.casesLink} →</a>
-      </div>
+      <a class="btn solid" href={`${base}/proyectos/web/`}>{s.casesLink} →</a>
     </section>
 
     <section class="wrap block faq">
@@ -213,9 +191,6 @@ const tints = ['#5c1f2e', '#54405c'];
   .solid {
     background: var(--maroon);
     color: #fcfbf9;
-  }
-  .ghost {
-    border: 1.5px solid var(--ink);
   }
   .light {
     background: #fcfbf9;
@@ -345,41 +320,7 @@ const tints = ['#5c1f2e', '#54405c'];
     color: #9db3d3;
   }
 
-  .cases {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: 16px;
-  }
-  .case {
-    overflow: hidden;
-    border-radius: 24px;
-    background: var(--card);
-  }
-  .case img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
-  }
-  .case > div {
-    padding: 24px;
-  }
-  .srv .case p {
-    margin-top: 10px;
-    font-size: 0.9375rem;
-    line-height: 1.65;
-    color: var(--mute);
-  }
-  .srv .all {
-    display: grid;
-    place-items: center;
-    min-height: 200px;
-    padding: 24px;
-    background: #2e1f33;
-    color: #fcfbf9;
-    font-size: 1.5rem;
-    font-weight: 800;
+  .work {
     text-align: center;
   }
 

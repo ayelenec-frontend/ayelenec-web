@@ -13,7 +13,6 @@ export interface Service {
   steps: [string, string][];
   deliverables: { title: string; groups: { title: string; items: string[] }[]; note?: string };
   casesTitle: string;
-  cases: [string, string][];
   casesLink: string;
   faqTitle: string;
   faq: [string, string][];
@@ -106,37 +105,7 @@ export const services: Record<Lang, Service> = {
       ],
       "note": "El alcance se ajusta a cada proyecto. A veces alcanza con revisar un flujo puntual, y otras veces hace falta diseñar todo desde cero."
     },
-    "casesTitle": "Casos relacionados",
-    "cases": [
-      [
-        "Hotel Termas Chillán (Chile)",
-        "Un hotel de montaña que ofrece cosas muy distintas según la temporada. El desafío era mostrar ski, termas y naturaleza y llevar a la reserva sin que la persona se pierda. Usé fotos grandes para mostrar primero la montaña, dejé el buscador de reservas visible desde el inicio y sumé el clima en un botón flotante."
-      ],
-      [
-        "YoProfe (Chile)",
-        "Una plataforma que conecta docentes con colegios, con un modelo que muchos no conocían. Ordené el contenido como un recorrido: qué es, cómo funciona, beneficios, testimonios y pasos para registrarse."
-      ],
-      [
-        "TW Logística (Chile y Perú)",
-        "Un operador logístico con casi 30 años que casi no aparecía en búsquedas generales. Hice el rediseño en WordPress y la estrategia SEO y de contenidos para los dos países, con texto propio para Perú."
-      ],
-      [
-        "La Butiq (Chile)",
-        "Además del rediseño en WooCommerce, la tienda se caía con Error 524. Encontré la causa en unos bots de un plugin que saturaban el servidor, mejoré la relevancia del buscador y acompañé la migración de hosting."
-      ],
-      [
-        "BCD Travel (España)",
-        "Participé en la implementación del sitio en WordPress: llevé a Elementor el diseño que ya estaba hecho en Figma y ajusté los textos."
-      ],
-      [
-        "Aldea Nativa (Chile)",
-        "Una tienda Shopify de productos naturales. Cargo y actualizo productos, hago ajustes de diseño, trabajo el SEO y preparo reportes periódicos."
-      ],
-      [
-        "Auto360 (Chile)",
-        "Mantenimiento en WordPress de una plataforma de autos usados: contenidos, diseño y secciones nuevas a medida que el negocio las necesita."
-      ]
-    ],
+    "casesTitle": "Casos reales",
     "casesLink": "Ver todos los proyectos web",
     "faqTitle": "Preguntas frecuentes",
     "faq": [
@@ -150,7 +119,7 @@ export const services: Record<Lang, Service> = {
       ],
       [
         "¿Te ocupás del sitio después de publicarlo?",
-        "Sí, si lo necesitás. Varios de los proyectos de arriba son de mantenimiento continuo."
+        "Sí, si lo necesitás. Varios de mis proyectos web son de mantenimiento continuo."
       ],
       [
         "¿Necesito tener los textos listos?",
@@ -256,37 +225,7 @@ export const services: Record<Lang, Service> = {
       ],
       "note": "The scope is adjusted to each project. Sometimes reviewing a single flow is enough, and other times everything needs to be designed from scratch."
     },
-    "casesTitle": "Related work",
-    "cases": [
-      [
-        "Hotel Termas Chillán (Chile)",
-        "A mountain hotel that offers very different things each season. The challenge was to show skiing, hot springs and nature and lead to booking without the visitor getting lost. I used large photos to show the mountain first, kept the booking search visible from the start and added the weather in a floating button."
-      ],
-      [
-        "YoProfe (Chile)",
-        "A platform that connects teachers with schools, with a model many did not know. I arranged the content as a journey: what it is, how it works, benefits, testimonials and sign-up steps."
-      ],
-      [
-        "TW Logística (Chile and Peru)",
-        "A logistics operator with almost 30 years that barely showed up in general searches. I did the WordPress redesign and the SEO and content strategy for both countries, with its own copy for Peru."
-      ],
-      [
-        "La Butiq (Chile)",
-        "Besides the WooCommerce redesign, the store kept going down with Error 524. I traced it to bots from a plugin that were overloading the server, improved search relevance and supported the hosting migration."
-      ],
-      [
-        "BCD Travel (Spain)",
-        "I took part in building the site in WordPress: I brought the existing Figma design into Elementor and adjusted the copy."
-      ],
-      [
-        "Aldea Nativa (Chile)",
-        "A Shopify store for natural products. I upload and update products, make design tweaks, work on SEO and prepare regular reports."
-      ],
-      [
-        "Auto360 (Chile)",
-        "WordPress maintenance for a used car platform: content, design and new sections as the business needs them."
-      ]
-    ],
+    "casesTitle": "Real cases",
     "casesLink": "See all web projects",
     "faqTitle": "Frequently asked questions",
     "faq": [
@@ -300,7 +239,7 @@ export const services: Record<Lang, Service> = {
       ],
       [
         "Do you look after the site after launch?",
-        "Yes, if you need it. Several of the projects above are ongoing maintenance."
+        "Yes, if you need it. Several of my web projects are ongoing maintenance."
       ],
       [
         "Do I need to have the copy ready?",
