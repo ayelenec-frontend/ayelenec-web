@@ -9,76 +9,131 @@ interface Props {
 const { service: s } = Astro.props;
 const lang = getLang(Astro.url);
 const base = lang === 'en' ? '/en' : '';
-const lists = [s.when, s.offer].filter((l) => l !== undefined);
+const ui =
+  lang === 'en'
+    ? { label: 'Services', see: 'See cases ↓', tools: 'Tools', offer: 'Web', process: 'Process', deliver: 'Deliverables', work: 'Projects', faq: 'Questions' }
+    : { label: 'Servicios', see: 'Ver casos ↓', tools: 'Herramientas', offer: 'Web', process: 'Proceso', deliver: 'Entregables', work: 'Proyectos', faq: 'Dudas' };
+const tools = ['Figma', 'WordPress', 'Elementor', 'Shopify', 'WooCommerce', 'Search Console'];
+const shots: Record<string, string> = {
+  'Hotel Termas': 'termas-de-chillan',
+  YoProfe: 'yoprofe',
+  'La Butiq': 'la-butiq',
+  'TW Log': 'tw-logistica',
+  BCD: 'bcd-travel',
+  Aldea: 'aldea-nativa',
+  Auto360: 'auto360',
+};
+const shot = (client: string) => Object.entries(shots).find(([name]) => client.startsWith(name))?.[1];
+const tints = ['#5c1f2e', '#54405c'];
 ---
 
 <BlogShell title={s.title} description={s.description} service={s.h1.join(' ')}>
   <article class="srv">
-    <header class="srv-hero blog-dots">
-      <div class="container">
+    <section class="hero blog-dots">
+      <div class="wrap">
+        <p class="pill lab">{ui.label}</p>
         <h1>
-          {s.h1[0]} <span class="srv-mark">{s.h1[1]}<span class="sel" aria-hidden="true" style="inset:0 -8px"><i></i><i></i><i></i><i></i></span></span>
+          {s.h1[0]} <span class="mark">{s.h1[1]}<span class="sel" aria-hidden="true" style="inset:0 -8px"><i></i><i></i><i></i><i></i></span></span>
         </h1>
+        <p class="lead">{s.intro[0]}</p>
+        <div class="actions">
+          <a class="btn solid" href={`${base}/#escribime`}>{s.cta.button}</a>
+          <a class="btn ghost" href="#casos">{ui.see}</a>
+        </div>
+        <ul class="chips" aria-label={ui.tools}>{tools.map((t) => <li>{t}</li>)}</ul>
       </div>
-    </header>
+    </section>
 
-    <div class="container srv-body">
-      {s.intro.map((p) => <p>{p}</p>)}
+    <section class="wrap block split">
+      <div>{s.intro.slice(1).map((p) => <p class="about">{p}</p>)}</div>
+      {s.when && (
+        <div>
+          <h2>{s.when.title}</h2>
+          <ul class="when">{s.when.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      )}
+    </section>
 
-      {lists.map((list) => (
-        <section>
-          <h2>{list.title}</h2>
-          <ul>{list.items.map((i) => <li set:html={i} />)}</ul>
-        </section>
-      ))}
+    {s.offer && (
+      <section class="wrap block">
+        <p class="lab kicker">{ui.offer}</p>
+        <h2>{s.offer.title}</h2>
+        <ul class="offer">{s.offer.items.map((i) => <li set:html={i} />)}</ul>
+      </section>
+    )}
 
-      {s.compare && <h2>{s.compare.title}</h2>}
-      {s.compare?.paragraphs.map((p) => <p set:html={p} />)}
+    {s.compare && (
+      <section class="wrap block">
+        <h2>{s.compare.title}</h2>
+        <div class="two">
+          {s.compare.paragraphs.slice(0, 2).map((p, i) => <p class="tint" style={`background:${tints[i]}`} set:html={p} />)}
+        </div>
+        {s.compare.paragraphs.slice(2).map((p) => <p class="note" set:html={p} />)}
+      </section>
+    )}
 
-      <h2>{s.processTitle}</h2>
-      <ol class="srv-steps">
-        {s.steps.map(([title, text], i) => (
-          <li>
-            <span class="srv-n" aria-hidden="true">0{i + 1}</span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ol>
+    <section class="band blog-dots">
+      <div class="wrap">
+        <p class="lab kicker">{ui.process}</p>
+        <h2>{s.processTitle}</h2>
+        <ol class="steps">
+          {s.steps.map(([title, text], i) => (
+            <li>
+              <span class="num" aria-hidden="true">0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
 
+    <section class="wrap block">
+      <p class="lab kicker">{ui.deliver}</p>
       <h2>{s.deliverables.title}</h2>
-      {s.deliverables.groups.map((g) => (
-        <section>
-          <h3>{g.title}</h3>
-          <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
-        </section>
-      ))}
-      {s.deliverables.note && <p>{s.deliverables.note}</p>}
-
-      <h2>{s.casesTitle}</h2>
-      <div class="srv-cases">
-        {s.cases.map(([client, text]) => (
-          <div>
-            <h3>{client}</h3>
-            <p>{text}</p>
+      <div class="two">
+        {s.deliverables.groups.map((g, i) => (
+          <div class="tint" style={`background:${tints[i]}`}>
+            <h3>{g.title}</h3>
+            <ul class="checks">{g.items.map((item) => <li>{item}</li>)}</ul>
           </div>
         ))}
       </div>
-      <p><a href={`${base}/proyectos/web/`}>{s.casesLink} →</a></p>
+      {s.deliverables.note && <p class="note">{s.deliverables.note}</p>}
+    </section>
 
+    <section class="wrap block" id="casos">
+      <p class="lab kicker">{ui.work}</p>
+      <h2>{s.casesTitle}</h2>
+      <div class="cases">
+        {s.cases.map(([client, text]) => (
+          <div class="case">
+            {shot(client) && <img src={`/work/${shot(client)}.webp`} alt="" loading="lazy" />}
+            <div>
+              <h3>{client}</h3>
+              <p>{text}</p>
+            </div>
+          </div>
+        ))}
+        <a class="case all" href={`${base}/proyectos/web/`}>{s.casesLink} →</a>
+      </div>
+    </section>
+
+    <section class="wrap block faq">
+      <p class="lab kicker">{ui.faq}</p>
       <h2>{s.faqTitle}</h2>
       {s.faq.map(([q, a]) => (
-        <section>
-          <h3>{q}</h3>
+        <details>
+          <summary>{q}</summary>
           <p set:html={a} />
-        </section>
+        </details>
       ))}
-    </div>
+    </section>
 
-    <section class="srv-cta">
+    <section class="cta">
       <h2>{s.cta.title}</h2>
       <p>{s.cta.text}</p>
-      <a class="btn" href={`${base}/#escribime`}>{s.cta.button}</a>
+      <a class="btn light" href={`${base}/#escribime`}>{s.cta.button}</a>
     </section>
   </article>
 </BlogShell>
@@ -87,113 +142,302 @@ const lists = [s.when, s.offer].filter((l) => l !== undefined);
   .srv {
     overflow-x: clip;
   }
-  .srv-hero {
-    padding: 48px 0;
-    text-align: center;
-  }
-  .srv-hero h1 {
-    max-width: 880px;
+  .wrap {
+    max-width: 1200px;
     margin-inline: auto;
-    font-size: clamp(2rem, 5vw, 3.25rem);
+    padding-inline: 32px;
+  }
+  .block {
+    padding-top: 88px;
+  }
+  .srv h2 {
+    margin-bottom: 28px;
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
     font-weight: 800;
-    line-height: 1.12;
+    line-height: 1.1;
     text-wrap: balance;
   }
-  .srv-mark {
+  .srv h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .srv .kicker {
+    margin-bottom: 10px;
+    color: var(--accent);
+  }
+
+  .hero {
+    padding: 56px 0 64px;
+    text-align: center;
+  }
+  .srv .pill {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 8px 16px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+  }
+  .hero h1 {
+    max-width: 960px;
+    margin-inline: auto;
+    font-size: clamp(2.25rem, 6vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .mark {
     position: relative;
     display: inline-block;
     padding: 0 0.1em;
     color: var(--accent);
   }
-  .srv-body {
-    max-width: 784px;
-    padding-top: 32px;
-    padding-bottom: 64px;
+  .srv .lead {
+    max-width: 700px;
+    margin: 28px auto 0;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--mute);
   }
-  .srv-body p,
-  .srv-body li {
-    font-size: 1.0625rem;
-    line-height: 1.75;
+  .actions,
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
   }
-  .srv-body p {
-    margin: 20px 0;
+  .srv .btn {
+    border-radius: 999px;
   }
-  .srv-body h2 {
-    margin: 56px 0 16px;
-    font-size: 1.75rem;
-    font-weight: 800;
+  .solid {
+    background: var(--maroon);
+    color: #fcfbf9;
+  }
+  .ghost {
+    border: 1.5px solid var(--ink);
+  }
+  .light {
+    background: #fcfbf9;
+    color: #1e1620;
+  }
+  .srv .chips {
+    gap: 8px;
+  }
+  .chips li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--soft);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .split,
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 16px;
+  }
+  .split {
+    gap: 40px 56px;
+  }
+  .srv .about {
+    margin-bottom: 20px;
+    font-size: 1.375rem;
+    line-height: 1.55;
+  }
+  .when li {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 10px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--card);
+    line-height: 1.55;
+  }
+  .when li::before {
+    content: '◇';
+    color: var(--accent);
+  }
+
+  .offer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+  }
+  .offer li {
+    padding: 28px;
+    border-radius: 24px;
+    background: var(--soft);
+    line-height: 1.6;
+  }
+  .offer li :global(strong) {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.25rem;
     line-height: 1.2;
   }
-  .srv-body h3 {
-    margin: 28px 0 4px;
-    font-size: 1.1875rem;
-    font-weight: 800;
+
+  .srv .tint {
+    padding: 32px;
+    border-radius: 24px;
+    color: #fcfbf9;
+    line-height: 1.7;
   }
-  .srv-body ul {
-    list-style: disc;
-    padding-left: 1.25rem;
+  .srv .tint :global(strong) {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    color: #ebd3d9;
   }
-  .srv-body li {
-    margin: 8px 0;
+  .srv .note {
+    max-width: 680px;
+    margin-top: 24px;
+    color: var(--mute);
+    line-height: 1.7;
   }
-  .srv-body li::marker {
-    color: var(--accent);
+
+  .band {
+    margin-top: 96px;
+    padding-block: 80px;
+    background-color: var(--soft);
   }
-  .srv-body :global(a) {
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .srv-body .srv-steps {
-    list-style: none;
+  .srv .steps {
     padding: 0;
+    list-style: none;
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     gap: 16px;
   }
-  .srv-body .srv-steps li,
-  .srv-cases > div {
-    padding: 24px;
-    border-radius: 20px;
+  .steps li {
+    padding: 28px;
+    border-radius: 24px;
     background: var(--card);
   }
-  .srv-body .srv-steps h3,
-  .srv-body .srv-cases h3 {
-    margin: 0;
+  .num {
+    display: block;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
   }
-  .srv-body .srv-steps p,
-  .srv-body .srv-cases p {
-    margin: 8px 0 0;
+  .srv .steps p {
+    margin-top: 12px;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--mute);
   }
-  .srv-n {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--mute2);
+
+  .srv .tint h3 {
+    margin-bottom: 18px;
+    color: #ebd3d9;
   }
-  .srv-cases {
+  .checks li {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    line-height: 1.55;
+  }
+  .checks li::before {
+    content: '✓';
+    font-weight: 800;
+    color: #9db3d3;
+  }
+
+  .cases {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: 16px;
   }
-  .srv-cta {
+  .case {
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--card);
+  }
+  .case img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+  .case > div {
+    padding: 24px;
+  }
+  .srv .case p {
+    margin-top: 10px;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--mute);
+  }
+  .srv .all {
+    display: grid;
+    place-items: center;
+    min-height: 200px;
+    padding: 24px;
+    background: #2e1f33;
+    color: #fcfbf9;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .srv .faq {
+    max-width: 860px;
+  }
+  .faq details {
+    margin-bottom: 10px;
+    border-radius: 16px;
+    background: var(--card);
+  }
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+    padding: 14px 24px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+  .faq details[open] summary::after {
+    content: '−';
+  }
+  .srv .faq details p {
+    padding: 0 24px 22px;
+    line-height: 1.7;
+    color: var(--mute);
+  }
+  .faq p :global(a) {
+    font-weight: 700;
+    text-decoration: underline;
+    color: var(--accent);
+  }
+
+  .cta {
     max-width: 1136px;
-    margin: 0 auto 64px;
-    padding: 64px 24px;
+    margin: 96px auto 64px;
+    padding: 72px 24px;
     border-radius: 28px;
     background: #2e1f33;
     color: #fcfbf9;
     text-align: center;
   }
-  .srv-cta h2 {
-    font-size: 1.75rem;
-    font-weight: 800;
+  .srv .cta h2 {
+    margin-bottom: 12px;
   }
-  .srv-cta p {
-    margin: 12px 0 24px;
+  .srv .cta p {
+    margin-bottom: 28px;
     color: #d8c9d2;
-  }
-  .srv-cta .btn {
-    background: #fcfbf9;
-    color: #1e1620;
   }
 </style>
