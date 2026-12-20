@@ -1,7 +1,7 @@
 /* ES/EN del concepto. El español es el texto de la página; acá están las versiones en inglés. */
 (function () {
   var D = {
-    'Ver diseño UX/UI →': 'See UX/UI design →', 'Ver diseño web →': 'See web design →',
+    'Ver diseño UX/UI y web →': 'See UX/UI and web design →',
     'Retrato de Ayelen Caceres': 'Portrait of Ayelen Caceres', 'paso {{cur.n}} de 04': 'step {{cur.n}} of 04',
     '© 2026 Ayelen Caceres / Diseño UX/UI / Web': '© 2026 Ayelen Caceres / UX/UI Design / Web',
     'Tienda online de vinos y licores La Butiq': 'La Butiq wine and spirits online store',

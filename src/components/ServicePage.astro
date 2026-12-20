@@ -25,8 +25,12 @@ const lists = [s.when, s.offer].filter((l) => l !== undefined);
     <div class="container srv-body">
       {s.intro.map((p) => <p>{p}</p>)}
 
-      {lists.map((list) => <h2>{list.title}</h2>)}
-      {lists.map((list) => <ul>{list.items.map((i) => <li set:html={i} />)}</ul>)}
+      {lists.map((list) => (
+        <section>
+          <h2>{list.title}</h2>
+          <ul>{list.items.map((i) => <li set:html={i} />)}</ul>
+        </section>
+      ))}
 
       {s.compare && <h2>{s.compare.title}</h2>}
       {s.compare?.paragraphs.map((p) => <p set:html={p} />)}
@@ -43,7 +47,12 @@ const lists = [s.when, s.offer].filter((l) => l !== undefined);
       </ol>
 
       <h2>{s.deliverables.title}</h2>
-      <ul>{s.deliverables.items.map((i) => <li>{i}</li>)}</ul>
+      {s.deliverables.groups.map((g) => (
+        <section>
+          <h3>{g.title}</h3>
+          <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+        </section>
+      ))}
       {s.deliverables.note && <p>{s.deliverables.note}</p>}
 
       <h2>{s.casesTitle}</h2>
