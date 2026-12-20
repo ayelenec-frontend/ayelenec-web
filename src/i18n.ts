@@ -9,7 +9,7 @@ export function getLang(url: URL): Lang {
 
 // Rutas con version en los dos idiomas (en espanol, con barra final).
 // Al sumar una pagina traducida, agregarla aca: el layout genera su hreflang solo.
-export const translatedRoutes = ['/', '/blog/', '/cookies/', '/proyectos/web/', '/proyectos/grafico/'];
+export const translatedRoutes = ['/', '/blog/', '/cookies/', '/proyectos/web/', '/proyectos/grafico/', '/servicios/diseno-ux-ui/', '/servicios/diseno-web-wordpress-shopify/'];
 
 function withSlash(p: string): string {
   return p.endsWith('/') ? p : p + '/';

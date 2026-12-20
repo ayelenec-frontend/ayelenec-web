@@ -245,6 +245,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accentline);outline
           <div style="display:flex;flex-wrap:wrap;gap:6px">
             <sc-for list="{{s.tools}}" as="tl" hint-placeholder-count="3"><span style="padding:5px 11px;border-radius:99px;border:1px solid {{s.chip}};font-size:13px;font-weight:600">{{tl}}</span></sc-for>
           </div>
+          <sc-if value="{{s.url}}"><a href="{{s.url}}" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px">{{s.more}}</a></sc-if>
         </div>
         <span class="sel" data-n="Servicios / {{s.n}}" aria-hidden="true" style="inset:-7px;border-radius:28px"><i></i><i></i><i></i><i></i><b style="right:-1px;top:calc(100% + 8px)">Fill × 400</b></span>
       </article></div>
@@ -495,8 +496,8 @@ class Component extends DCLogic {
     const base = ['Diseño UX/UI', 'Figma', 'WordPress', 'Shopify', 'Diseño gráfico', 'No-code'];
     const marquee = [...base, ...base];
     const services = [
-      { a1: true, sk: '', n: '01', t: 'Diseño UX/UI', d: 'Investigación, arquitectura de información, wireframes y prototipos en Figma.', tools: ['Figma', 'Prototipado', 'Design systems'], bg: '#5c1f2e', fg: '#fcfbf9', c1: '#ebd3d9', c2: '#fcfbf9', chip: 'rgba(252,251,249,.4)' },
-      { a2: true, sk: '', n: '02', t: 'Diseño y desarrollo web', d: 'Sitios institucionales y e-commerce.', tools: ['WordPress', 'Elementor', 'Shopify', 'WooCommerce'], bg: '#54405c', fg: '#fcfbf9', c1: '#9db3d3', c2: '#fcfbf9', chip: 'rgba(252,251,249,.4)' },
+      { a1: true, sk: '', url: '/servicios/diseno-ux-ui/', more: 'Ver diseño UX/UI →', n: '01', t: 'Diseño UX/UI', d: 'Investigación, arquitectura de información, wireframes y prototipos en Figma.', tools: ['Figma', 'Prototipado', 'Design systems'], bg: '#5c1f2e', fg: '#fcfbf9', c1: '#ebd3d9', c2: '#fcfbf9', chip: 'rgba(252,251,249,.4)' },
+      { a2: true, sk: '', url: '/servicios/diseno-web-wordpress-shopify/', more: 'Ver diseño web →', n: '02', t: 'Diseño y desarrollo web', d: 'Sitios institucionales y e-commerce.', tools: ['WordPress', 'Elementor', 'Shopify', 'WooCommerce'], bg: '#54405c', fg: '#fcfbf9', c1: '#9db3d3', c2: '#fcfbf9', chip: 'rgba(252,251,249,.4)' },
       { a3: true, sk: '', n: '03', t: 'Diseño gráfico', d: 'Identidad visual, piezas para redes y material gráfico, con la misma intención que una interfaz.', tools: ['Illustrator', 'Photoshop', 'Branding'], bg: '#2e1f33', fg: '#fcfbf9', c1: '#ebd3d9', c2: '#fcfbf9', chip: 'rgba(252,251,249,.4)' },
       { a4: true, sk: '', n: '04', t: 'Producto no-code', d: 'MVPs y herramientas internas con no-code e IA.', tools: ['Bubble', 'Lovable', 'Supabase', 'Softr'], bg: '#1e1620', fg: '#fcfbf9', c1: '#9db3d3', c2: '#fcfbf9', chip: 'rgba(252,251,249,.4)' }
     ];

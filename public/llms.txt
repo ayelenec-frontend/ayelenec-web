@@ -19,6 +19,9 @@ Portfolio bilingüe: la versión en español está en la raíz y la versión en 
 - Diseño gráfico: identidad visual y piezas para redes y campañas
 - Producto no-code: MVPs y herramientas internas con no-code e IA
 
+- [Diseño UX/UI](https://ayelenec.com/servicios/diseno-ux-ui/): proceso, entregables y casos
+- [Diseño web en WordPress y Shopify](https://ayelenec.com/servicios/diseno-web-wordpress-shopify/): proceso, entregables y casos
+
 ## Proyectos (sitios publicados de clientes)
 
 - [Termas Chillán](https://termaschillan.cl/)
