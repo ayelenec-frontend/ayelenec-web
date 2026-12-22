@@ -9,8 +9,8 @@ export const popup = `<style>
 #escribir .caja{background:var(--bg);border-radius:20px;padding:32px;box-shadow:0 24px 60px rgba(30,22,32,.32)}
 #escribir .fl2{display:block;margin:0 0 6px;font-weight:700;font-size:14px}
 #escribir .campo{margin-bottom:14px}
-#escribir .fi{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--card);font:400 16px/1.4 "Adwaita Sans",Arial,sans-serif;color:var(--ink);transition:border-color .15s,box-shadow .15s}
-#escribir .fi:focus{outline:none;border-color:#5c1f2e;box-shadow:0 0 0 3px rgba(92,31,46,.18)}
+#escribir .fi{width:100%;min-height:46px;padding:10px 14px;border:0;border-radius:10px;background:var(--card);box-shadow:0 1px 3px rgba(30,22,32,.16),0 4px 14px -6px rgba(30,22,32,.2);font:400 16px/1.4 "Adwaita Sans",Arial,sans-serif;color:var(--ink);transition:box-shadow .15s}
+#escribir .fi:focus{outline:none;box-shadow:0 0 0 2px var(--ink)}
 #escribir .ddb{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer}
 #escribir .ddb span{flex:1;color:var(--mute2)}
 #escribir .ddb.ok span{color:var(--ink)}
