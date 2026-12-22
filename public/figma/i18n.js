@@ -16,7 +16,7 @@
     'Diseño gráfico · Ayelen Caceres — estética Figma': 'Graphic design · Ayelen Caceres — Figma style',
     'Política de cookies · Ayelen Caceres — estética Figma': 'Cookie policy · Ayelen Caceres — Figma style',
     'Diseño web': 'Web design', 'Ayelen Caceres — estética Figma': 'Ayelen Caceres — Figma style',
-    'Sobre mí': 'About', 'Servicios': 'Services', 'Proceso': 'Process', 'Proyectos': 'Projects', 'Escribime': 'Get in touch',
+    'Sobre mí': 'About', 'Menú': 'Menu', 'Servicios': 'Services', 'Proceso': 'Process', 'Proyectos': 'Projects', 'Escribime': 'Get in touch',
     'Producto': 'Product', 'Disponible': 'Available', 'Interfaces claras,': 'Clear interfaces,', 'diseñadas con': 'designed with', 'intención.': 'intention.', 'intención': 'intention',
     'Diseño interfaces claras para productos digitales y sitios web. Acompaño a marcas y equipos desde la investigación hasta la entrega en Figma, WordPress o Shopify.': 'I design clear interfaces for digital products and websites. I work with brands and teams from research to delivery in Figma, WordPress or Shopify.',
     'Ver proyectos →': 'See projects →', 'Descargar CV ↓': 'Download CV ↓', 'Tu equipo': 'Your team',

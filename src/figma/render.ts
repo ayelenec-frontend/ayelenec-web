@@ -6,6 +6,7 @@ import grafico from './grafico.html?raw';
 import cookies from './cookies.html?raw';
 import { site } from '../data/site';
 import { popup } from './popup';
+import { menu, menuButton } from './menu';
 import { toEnglish } from './translate';
 import { t, type Lang } from '../i18n';
 
@@ -142,12 +143,13 @@ if(location.hash==='#escribime'){var b=document.querySelector('header a.btn');if
     // Blog en el menu y en el pie, cada uno con el estilo de sus vecinos
     .replace(/(<nav aria-label="Principal"[\s\S]*?)(<\/nav>)/, '$1<a class="nl" href="/blog/">Blog</a>$2')
     .replace(/(<nav aria-label="Navegación"[\s\S]*?)(<\/nav>)/, '$1<a class="fl3" href="/blog/">Blog</a>$2')
+    .replace('</header>', () => `${menuButton}</header>`)
     // Mismos valores de consentimiento que ya guardaba el sitio
     .replaceAll('data-cp="accepted"', 'data-cp="granted"')
     .replaceAll('data-cp="rejected"', 'data-cp="denied"')
     .replaceAll("v==='accepted'", "v==='granted'")
     .replaceAll("v==='rejected'", "v==='denied'")
-    .replace('</body>', () => `${page === 'index' ? '' : popup}${tail}\n</body>`);
+    .replace('</body>', () => `${page === 'index' ? '' : popup}${menu}${tail}\n</body>`);
 
   if (lang !== 'en') return out;
 
