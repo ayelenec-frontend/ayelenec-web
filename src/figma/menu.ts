@@ -1,24 +1,27 @@
 // Menu hamburguesa para celular y tablet: en la barra quedan el nombre, "Escribime" y el boton;
-// los links, ES/EN y el cambio de tema se despliegan debajo.
+// los links, ES/EN y el cambio de tema van en una cajita debajo del boton.
 // El estado va en <html data-menu> porque la portada vuelve a dibujar el encabezado sola.
 export const menuButton = `<button type="button" class="burger" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button>`;
 
 export const menu = `<style>
 header .burger{display:none}
 @media(max-width:1023px){
-header{flex-wrap:wrap!important;gap:8px!important;padding:4px 0!important}
+header{flex-wrap:nowrap!important;gap:8px!important;padding:4px 0!important}
 header > a:first-of-type{margin-right:auto;white-space:nowrap;font-size:19px!important}
 header > div:has(.lang-switch){display:contents!important}
 header a.btn{order:1}
 header .burger{display:grid;place-content:center;gap:5px;order:2;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:var(--soft);color:var(--ink);cursor:pointer}
 header .burger i{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}
-header nav{display:none!important;order:3;width:100%;flex-direction:column;align-items:stretch!important}
-header .lang-switch,header .theme-switch{display:none!important;order:4;margin:8px 6px!important}
-header .nl{align-self:center;padding:0 4px;font-size:17px}
-header .nl.on::after{left:4px;right:4px}
-:root[data-menu] header{justify-content:center!important;padding:8px 12px!important;margin:-4px -12px 0!important;background:var(--card)!important;border-radius:20px!important;box-shadow:0 24px 48px -24px rgba(30,22,32,.35)!important}
-:root[data-menu] header nav{display:flex!important;padding:4px 0}
+/* Menu abierto: una cajita debajo del boton. Cinco links de 44px y abajo ES/EN y el tema */
+header nav{display:none!important;position:absolute;top:calc(100% + 8px);right:0;z-index:20;width:220px;padding:8px 0 60px;flex-direction:column;align-items:stretch!important;gap:0!important;background:var(--card);border-radius:16px;box-shadow:0 18px 40px -12px rgba(30,22,32,.4)}
+header .lang-switch,header .theme-switch{display:none!important;position:absolute!important;top:calc(100% + 250px);z-index:21;margin:0!important}
+header .lang-switch{right:114px}
+header .theme-switch{right:42px}
+header .nl{align-self:stretch;min-height:44px;padding:0 20px;font-size:17px}
+header .nl.on::after{left:20px;right:auto;width:28px}
+:root[data-menu] header nav{display:flex!important}
 :root[data-menu] header .lang-switch,:root[data-menu] header .theme-switch{display:inline-block!important}
+:root[data-menu] section:has(> header){z-index:30;overflow-x:clip!important;overflow-y:visible!important}
 :root[data-menu] header .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 :root[data-menu] header .burger i:nth-child(2){opacity:0}
 :root[data-menu] header .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
