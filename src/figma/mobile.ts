@@ -4,7 +4,6 @@ export const mobile = `<style>
 @media(max-width:767px){
 /* Encabezado: nombre y menu arriba; abajo los controles centrados */
 header{justify-content:center!important}
-header > a:first-of-type{font-size:20px!important}
 header .theme-switch{margin-right:0!important}
 
 /* Margenes mas chicos para que la letra grande tenga lugar */
