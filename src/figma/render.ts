@@ -7,6 +7,7 @@ import cookies from './cookies.html?raw';
 import { site } from '../data/site';
 import { popup } from './popup';
 import { menu, menuButton } from './menu';
+import { mobile } from './mobile';
 import { toEnglish } from './translate';
 import { t, type Lang } from '../i18n';
 
@@ -149,7 +150,7 @@ if(location.hash==='#escribime'){var b=document.querySelector('header a.btn');if
     .replaceAll('data-cp="rejected"', 'data-cp="denied"')
     .replaceAll("v==='accepted'", "v==='granted'")
     .replaceAll("v==='rejected'", "v==='denied'")
-    .replace('</body>', () => `${page === 'index' ? '' : popup}${menu}${tail}\n</body>`);
+    .replace('</body>', () => `${page === 'index' ? '' : popup}${menu}${mobile}${tail}\n</body>`);
 
   if (lang !== 'en') return out;
 
